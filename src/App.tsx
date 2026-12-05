@@ -2,10 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { flushSync } from 'react-dom';
 import Header from './components/Header';
 import Menu from './components/Menu';
-import Preloader from './components/Preloader';
 import type { ThemeToggleOrigin } from './components/ThemeToggle';
 import Lenis from 'lenis';
-import { AnimatePresence } from 'framer-motion';
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import AppRoutes from './AppRoutes';
 
@@ -18,9 +16,6 @@ const App: React.FC = () => {
     const saved = localStorage.getItem('portfolio-theme');
     return (saved as 'light' | 'dark') || 'light';
   });
-  const [isLoading, setIsLoading] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.location.pathname === '/' : false
-  );
 
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -53,16 +48,16 @@ const App: React.FC = () => {
     };
   }, []);
 
-  // Lock scroll while preloader or menu is open
+  // Lock scroll while menu is open
   useEffect(() => {
-    if (isMenuOpen || isLoading) {
+    if (isMenuOpen) {
       document.body.style.overflow = 'hidden';
       lenisRef.current?.stop();
     } else {
       document.body.style.overflow = 'unset';
       lenisRef.current?.start();
     }
-  }, [isMenuOpen, isLoading]);
+  }, [isMenuOpen]);
 
   const toggleMenu = () => setIsMenuOpen(prev => !prev);
 
@@ -126,11 +121,6 @@ const App: React.FC = () => {
   return (
     <div className="smooth-scroll-wrapper" style={{ width: '100%', backgroundColor: 'var(--bg-color)' }}>
       <a href="#main-content" className="skip-link">Skip to main content</a>
-      <AnimatePresence>
-        {isLoading && (
-          <Preloader theme={theme} onComplete={() => setIsLoading(false)} />
-        )}
-      </AnimatePresence>
 
       <div>
         <Header
@@ -138,11 +128,10 @@ const App: React.FC = () => {
           isOpen={isMenuOpen}
           theme={theme}
           onToggleTheme={toggleTheme}
-          isInverted={isLoading}
         />
         <Menu isOpen={isMenuOpen} onClose={toggleMenu} theme={theme} />
 
-        <AppRoutes isLoading={isLoading} theme={theme} />
+        <AppRoutes theme={theme} />
       </div>
       <ScrollToTop theme={theme} />
       <SpeedInsights />

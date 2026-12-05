@@ -4,56 +4,56 @@ import { motion } from 'framer-motion';
 /* ─── DATA ─────────────────────────────────────────────────────────────────── */
 const experience = [
     {
-        period: '04/2026 – Present',
-        title: 'CMS Leader',
-        org: 'KODEVIO LIMITED',
-        location: 'Dhaka, Bangladesh',
+        period: '2025 – Present',
+        title: 'Digital Marketing & SEO Strategist',
+        org: 'INDEPENDENT GROWTH CONSULTANCY',
+        location: 'Dhaka, Bangladesh (Global Remote)',
         description:
-            'Leading the CMS division, architecting high-performance enterprise systems, and managing technical engineering lifecycles for scalable web architectures.',
-        tags: ['CMS Leadership', 'WordPress Architecture', 'Team Management'],
+            'Leading end-to-end Website SEO, Local SEO, and paid digital marketing campaigns for service businesses and e-commerce brands — scaling organic traffic, map-pack rankings, and qualified lead pipelines.',
+        tags: ['Digital Marketing', 'Website SEO', 'Local SEO'],
         current: true,
     },
     {
-        period: '04/2024 – 02/2026',
-        title: 'Business Growth Associate',
-        org: 'E-GUIDER GLOBAL',
+        period: '2024 – 2025',
+        title: 'Local SEO & Google Business Specialist',
+        org: 'LOCAL GROWTH AGENCY',
         location: 'Remote',
         description:
-            'Contractual remote role focused on business growth and client acquisition via strategic planning and technical implementation for expansion.',
-        tags: ['Strategic Planning', 'Business Growth', 'Client Acquisition'],
+            'Managed multi-location Google Business Profiles, NAP citation cleanup, local landing page architectures, and review growth strategies — consistently placing local businesses in the Google Local 3-Pack.',
+        tags: ['Google Business Profile', 'Local Citations', 'Map Pack'],
         current: false,
     },
     {
-        period: '05/2025 – 01/2026',
-        title: 'WordPress Developer',
-        org: 'Softvence Agency',
+        period: '2023 – 2024',
+        title: 'SEO & Performance Marketing Executive',
+        org: 'DIGITAL GROWTH STUDIO',
         location: 'Dhaka, Bangladesh',
         description:
-            'Specialized in web development and design solutions. Optimized application efficiency by 30% through Methodist code optimization and performance auditing.',
-        tags: ['WordPress', 'Optimization', 'Web Development'],
+            'Executed technical SEO audits, on-page content optimization, and Google/Meta Ads campaigns. Delivered measurable improvements in organic impressions, click-through rates, and conversion ROI.',
+        tags: ['Technical SEO', 'Google Ads', 'GA4 Analytics'],
         current: false,
     },
 ];
 
 const education = [
     {
-        period: '03/2021 – 04/2025',
-        title: 'BSc in CSE',
-        org: 'Daffodil International University',
-        location: 'Dhaka, Bangladesh',
+        period: '2024',
+        title: 'Technical & Local SEO Certification',
+        org: 'Semrush Academy & Google Digital Garage',
+        location: 'Certified Specialist',
         description:
-            'Currently pursuing a Bachelor of Science in Computer Science and Engineering. Focused on algorithm design and software engineering principles.',
-        tags: ['Data Structures', 'Algorithms', 'Software Engineering'],
+            'Advanced training in technical crawl optimization, Core Web Vitals, schema markup, local search ranking factors, and search intent modeling.',
+        tags: ['Technical SEO', 'Local Search', 'Search Console'],
         current: true,
     },
     {
-        period: '2018 – 2020',
-        title: 'Higher School Certificate',
-        org: 'Savar Model College',
-        location: 'Savar, Dhaka',
+        period: '2023',
+        title: 'Digital Marketing & Analytics Specialization',
+        org: 'Google Skillshop & Meta Blueprint',
+        location: 'Certified Marketer',
         description:
-            'Completed secondary education with a focus on Science. Developed strong foundational knowledge in mathematics and physics.',
-        tags: ['Science', 'Mathematics', 'Physics'],
+            'Mastered performance advertising, audience segmentation, conversion tracking with GA4 & Tag Manager, and full-funnel campaign optimization.',
+        tags: ['Google Ads', 'Meta Ads', 'GA4 & GTM'],
         current: false,
     },
 ];
@@ -285,7 +285,7 @@ const ExperienceEducation: React.FC = () => {
                             margin: 0,
                         }}
                     >
-                        Four years of professional experience across startups, agencies, and global products.
+                        Proven track record growing organic search traffic, Google Maps visibility, and digital marketing ROI for clients worldwide.
                     </motion.p>
                 </div>
 

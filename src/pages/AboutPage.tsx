@@ -22,14 +22,14 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
             style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)', width: '100%' }}
         >
             <Helmet>
-                <title>About | Sakhawat Hossain Sohan — WordPress Expert & App Developer</title>
-                <meta name="description" content="Learn about Sakhawat Hossain Sohan — a BSc CSE graduate from Daffodil International University, WordPress plugin engineer, Android developer, and full-stack architect." />
+                <title>About | Asikur Rahman — Digital Marketing, Website SEO & Local SEO Specialist</title>
+                <meta name="description" content="Learn about Asikur Rahman — a Digital Marketing, Website SEO, and Local SEO specialist helping businesses rank #1 on Google Search and Google Maps." />
                 <link rel="canonical" href="https://www.sohanux.com/about" />
-                <meta property="og:title" content="About Sakhawat Hossain Sohan" />
-                <meta property="og:description" content="BSc CSE graduate — WordPress expert, Android developer, and full-stack engineer building high-performance digital ecosystems." />
+                <meta property="og:title" content="About Asikur Rahman" />
+                <meta property="og:description" content="Digital Marketing, Website SEO, and Local SEO specialist building predictable organic growth and Map Pack dominance." />
                 <meta property="og:url" content="https://www.sohanux.com/about" />
-                <meta name="twitter:title" content="About Sakhawat Hossain Sohan" />
-                <meta name="twitter:description" content="BSc CSE graduate — WordPress expert, Android developer, and full-stack engineer building high-performance digital ecosystems." />
+                <meta name="twitter:title" content="About Asikur Rahman" />
+                <meta name="twitter:description" content="Digital Marketing, Website SEO, and Local SEO specialist building predictable organic growth and Map Pack dominance." />
             </Helmet>
             <main style={{ paddingTop: 'var(--header-height)', width: '100%' }}>
                 {/* ── HERO PROTOCOL ─────────────────────────────────────── */}
@@ -44,23 +44,19 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                             </div>
 
                             <h1 style={{ fontSize: 'clamp(2.2rem, 8vw, 5rem)', fontWeight: 900, lineHeight: 0.9, letterSpacing: '-0.05em', textTransform: 'uppercase', margin: '0 0 clamp(1.5rem, 5vw, 3rem) -0.05em' }}>
-                                The Systems <br />
+                                The Growth <br />
                                 <span style={{ color: '#ff4212' }}>Manifesto.</span>
                             </h1>
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 'clamp(1rem, 6vw, 3rem)', maxWidth: '1000px', marginBottom: '3rem' }}>
                                 <p style={{ fontSize: '1.1rem', fontWeight: 300, lineHeight: 1.7, opacity: 0.7 }}>
-                                    My journey in engineering is driven by a singular obsession: <strong>Architectural Perfection</strong>.
-                                    I started in the deep waters of <strong>C, C++, Java, and Python</strong>, where I learned that every byte is a choice and every instruction is a commitment.
-                                    This fundamental rigor is the DNA of everything I build today.
-                                    Whether operating as a deep <strong>WordPress Expert and Plugin Developer</strong>, building robust solutions as an <strong>Android App Developer</strong>, or crafting high-performance platforms as a <strong>Raw Code Website Developer</strong>, I apply the same low-level precision to high-level manifestation.
+                                    My work in search and digital growth is driven by one clear standard: <strong>Measurable Business Results</strong>.
+                                    Every business deserves to be found by customers actively searching for what they offer.
+                                    Whether executing full-funnel <strong>Digital Marketing</strong> campaigns, engineering technical & on-page <strong>Website SEO</strong>, or dominating Google Maps through <strong>Local SEO</strong>, I rely on real search data — never guesswork.
                                 </p>
                                 <p style={{ fontSize: '1.1rem', fontWeight: 300, lineHeight: 1.7, opacity: 0.7 }}>
-                                    As a <strong>BSc in CSE</strong> graduate from <strong>Daffodil International University</strong>,
-                                    I don't just develop software; I engineer ecosystems. Beyond the code, I am a <strong>Quick Learner, Creative Thinker, Tech Explorer, and an avid Gamer</strong> at heart. I believe that code should not only function
-                                    but should scale infinitely and intuitively. By merging my comprehensive language knowledge with
-                                    industrial development protocols, I transform complex business challenges into
-                                    highly optimized, SEO-friendly digital engines that dominate the market.
+                                    I combine clean analytics tracking, competitor gap analysis, high-intent keyword blueprints, and Google Business Profile optimization to turn websites into 24/7 lead-generation engines.
+                                    My goal isn't vanity impressions — it's first-page rankings, Local 3-Pack dominance, qualified calls, and compounding ROI.
                                 </p>
                             </div>
 
@@ -70,9 +66,9 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 transition={{ delay: 0.4, duration: 0.8 }}
                             >
                                 <HoverButton
-                                    href="/Sakhawat_Hossain_CV_(5.0).pdf"
+                                    href="/Asikur_Rahman_CV.pdf"
                                     variant="solid"
-                                    download="Sakhawat_Hossain_CV.pdf"
+                                    download="Asikur_Rahman_CV.pdf"
                                     style={{ height: '54px', padding: '0 40px', width: 'fit-content' }}
                                 >
                                     <span style={{ fontSize: '12px', letterSpacing: '0.15em', fontWeight: 800 }}>
@@ -109,8 +105,8 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 clipPath: 'polygon(15% 0%, 100% 0%, 100% 85%, 85% 100%, 0% 100%, 0% 15%)'
                             }}>
                                 <motion.img
-                                    src="/About_Self.png"
-                                    alt="Sakhawat Hossain Sohan — WordPress Expert & App Developer"
+                                    src="/asikur-portrait.webp"
+                                    alt="Asikur Rahman — Digital Marketing, Website SEO & Local SEO Specialist"
                                     loading="eager"
                                     fetchPriority="high"
                                     width="480"
@@ -169,7 +165,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 clipPath: 'polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)'
                             }}>
                                 <div style={{ fontSize: '9px', fontWeight: 900, color: '#ff4212', letterSpacing: '2px', marginBottom: '4px' }}>CORE_IDENTITY</div>
-                                <div style={{ fontSize: '13px', fontWeight: 800, color: 'white', textTransform: 'uppercase' }}>SAKHAWAT HOSSAIN SOHAN</div>
+                                <div style={{ fontSize: '13px', fontWeight: 800, color: 'white', textTransform: 'uppercase' }}>ASIKUR RAHMAN</div>
                             </div>
                         </motion.div>
                     </div>
@@ -200,51 +196,48 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                             }}
                             className="capabilities-swiper"
                         >
-                            {/* Systems Card */}
+                            {/* Digital Marketing Card */}
                             <SwiperSlide>
                                 <motion.div className="capability-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#ff4212', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>01_CORE_ENGINEERING</span>
-                                    <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Systems Logic</h3>
+                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#ff4212', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>01_DIGITAL_MARKETING</span>
+                                    <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Digital Marketing</h3>
                                     <p style={{ opacity: 0.5, lineHeight: 1.7, marginBottom: '2rem', fontWeight: 300 }}>
-                                        Rigorous background in <strong>C/C++ and Java</strong> from <strong>BSc in CSE</strong>.
-                                        Specializing in low-level memory architecture, multithreaded systems, and native <strong>Android Development</strong>.
+                                        Full-funnel performance campaigns across <strong>Google Ads & Meta Ads</strong> backed by GA4 conversion tracking, landing page CRO, and scalable lead generation systems.
                                     </p>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                                        {['C/C++', 'Java', 'Android SDK', 'BSc CSE'].map(t => (
+                                        {['Google Ads', 'Meta Ads', 'GA4 & GTM', 'Funnel CRO'].map(t => (
                                             <span key={t} style={{ fontSize: '8px', fontWeight: 800, padding: '4px 8px', backgroundColor: 'rgba(var(--text-color-rgb), 0.05)', borderRadius: '0', opacity: 0.4 }}>{t}</span>
                                         ))}
                                     </div>
                                 </motion.div>
                             </SwiperSlide>
 
-                            {/* Plugin Card */}
+                            {/* Website SEO Card */}
                             <SwiperSlide>
                                 <motion.div className="capability-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}>
-                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#ff4212', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>02_WP_ARCHITECTURE</span>
-                                    <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Plugin Mastery</h3>
+                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#ff4212', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>02_WEBSITE_SEO</span>
+                                    <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Website SEO</h3>
                                     <p style={{ opacity: 0.5, lineHeight: 1.7, marginBottom: '2rem', fontWeight: 300 }}>
-                                        Expert-level <strong>WordPress Plugin Engineering</strong>.
-                                        Crafting custom logic engines, API integrations, and scalable PHP architectures that power high-traffic ecosystems.
+                                        Comprehensive <strong>Technical, On-Page & Off-Page SEO</strong> — fixing crawlability, Core Web Vitals, schema markup, topical authority, and high-DR link building.
                                     </p>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                                        {['WP Plugins', 'PHP 8.x', 'Custom Hooks', 'WooCommerce'].map(t => (
+                                        {['Technical SEO', 'On-Page SEO', 'Schema Markup', 'Link Building'].map(t => (
                                             <span key={t} style={{ fontSize: '8px', fontWeight: 800, padding: '4px 8px', backgroundColor: 'rgba(var(--text-color-rgb), 0.05)', borderRadius: '0', opacity: 0.4 }}>{t}</span>
                                         ))}
                                     </div>
                                 </motion.div>
                             </SwiperSlide>
 
-                            {/* AI & Frontend Card */}
+                            {/* Local SEO Card */}
                             <SwiperSlide>
                                 <motion.div className="capability-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>
-                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#ff4212', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>03_VIBE_CODE_AI</span>
-                                    <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Hyper-Web</h3>
+                                    <span style={{ fontSize: '9px', fontWeight: 900, color: '#ff4212', letterSpacing: '0.2em', display: 'block', marginBottom: '1.2rem' }}>03_LOCAL_SEO</span>
+                                    <h3 style={{ fontSize: '2.2rem', fontWeight: 800, marginBottom: '1.5rem', letterSpacing: '-0.02em' }}>Local SEO</h3>
                                     <p style={{ opacity: 0.5, lineHeight: 1.7, marginBottom: '2rem', fontWeight: 300 }}>
-                                        High-concept <strong>React & Next.js</strong> development infused with AI Automation.
-                                        Manifesting visceral animations and hyper-efficient engineering workflows with Claude & GPT.
+                                        Proven <strong>Google Business Profile & Map Pack</strong> strategies — NAP citation consistency, geo-targeted landing pages, and review velocity that drive daily local calls.
                                     </p>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                                        {['React Ecosystem', 'TypeScript', 'AI Core', 'Framer Motion'].map(t => (
+                                        {['Google Business', 'Local 3-Pack', 'NAP Citations', 'Geo-Grid'].map(t => (
                                             <span key={t} style={{ fontSize: '8px', fontWeight: 800, padding: '4px 8px', backgroundColor: 'rgba(var(--text-color-rgb), 0.05)', borderRadius: '0', opacity: 0.4 }}>{t}</span>
                                         ))}
                                     </div>
@@ -282,7 +275,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                             >
                                 <span style={{ width: '30px', height: '1px', backgroundColor: '#ff4212' }} />
                                 <span style={{ fontSize: '10px', fontWeight: 900, color: '#ff4212', letterSpacing: '0.4em', textTransform: 'uppercase' }}>
-                                    INTERNAL_ACADEMIC_AUDIT_v4.2
+                                    GROWTH_METHODOLOGY_PROTOCOL
                                 </span>
                             </motion.div>
 
@@ -302,7 +295,7 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                     }}
                                 >
                                     The <br />
-                                    <span style={{ color: '#ff4212' }}>Daffodil</span> <br />
+                                    <span style={{ color: '#ff4212' }}>Search Growth</span> <br />
                                     Protocol.
                                 </motion.h2>
 
@@ -313,8 +306,8 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                     transition={{ delay: 0.4 }}
                                     style={{ textAlign: 'right', fontSize: '9px', fontWeight: 800, letterSpacing: '0.2em' }}
                                 >
-                                    CORE_ENGINEERING_DATA <br />
-                                    7F2-DIU / ENGINES_&_ARCH
+                                    SEARCH_GROWTH_FRAMEWORK <br />
+                                    SEO / LOCAL / PAID_ADS
                                 </motion.div>
                             </div>
                         </div>
@@ -347,9 +340,8 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 className="about-narrative-bento daffodil-item"
                             >
                                 <p style={{ fontSize: 'clamp(1.1rem, 1.5vw, 1.4rem)', fontWeight: 300, lineHeight: 1.6, opacity: 0.8, margin: 0 }}>
-                                    My engineering DNA was forged at <strong>Daffodil International University</strong>, where I specialized in Computer Science and Engineering.
-                                    This immersive 4-year cycle focused on building high-performance logic engines and scalable digital architectures.
-                                    Formal academic rigor ensures that every line of code is optimized for performance and security.
+                                    Every campaign follows a disciplined, white-hat <strong>Search & Growth Framework</strong> built around real buyer intent.
+                                    We audit technical bottlenecks, align on-page and local authority signals, and pair organic rankings with targeted paid campaigns for predictable, compounding lead flow.
                                 </p>
                             </motion.div>
 
@@ -391,37 +383,37 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 />
 
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 'clamp(2rem, 8vw, 5rem)' }}>
-                                    <div style={{ fontSize: '10px', fontWeight: 900, letterSpacing: '0.3em', opacity: 0.4 }}>CREDENTIAL_VERIFICATION</div>
+                                    <div style={{ fontSize: '10px', fontWeight: 900, letterSpacing: '0.3em', opacity: 0.4 }}>SPECIALIZATION_CORE</div>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                                         <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#22c55e', boxShadow: '0 0 10px #22c55e' }} />
-                                        <span style={{ fontSize: '8px', fontWeight: 900, letterSpacing: '0.1em' }}>LIVE_NODE</span>
+                                        <span style={{ fontSize: '8px', fontWeight: 900, letterSpacing: '0.1em' }}>ACTIVE_GROWTH</span>
                                     </div>
                                 </div>
 
                                 <div style={{ marginBottom: 'auto' }}>
-                                    <div style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1, textTransform: 'uppercase' }}>
-                                        BSc in <br />
-                                        <span style={{ color: '#ff4212' }}>CSE</span>
+                                    <div style={{ fontSize: 'clamp(2.2rem, 4.5vw, 4rem)', fontWeight: 900, letterSpacing: '-0.04em', lineHeight: 1, textTransform: 'uppercase' }}>
+                                        SEO & <br />
+                                        <span style={{ color: '#ff4212' }}>GROWTH</span>
                                     </div>
-                                    <div style={{ fontSize: '14px', fontWeight: 700, marginTop: '2rem', opacity: 0.6 }}>DAFFODIL INTERNATIONAL UNIVERSITY</div>
+                                    <div style={{ fontSize: '14px', fontWeight: 700, marginTop: '2rem', opacity: 0.6 }}>DIGITAL MARKETING · WEBSITE SEO · LOCAL SEO</div>
                                 </div>
 
                                 <div style={{ marginTop: 'clamp(2rem, 8vw, 5rem)', padding: '2rem 0', borderTop: '1px solid rgba(0,0,0,0.05)' }}>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem' }}>
                                         <div>
-                                            <div style={{ fontSize: '8px', fontWeight: 900, opacity: 0.3, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Session</div>
-                                            <div style={{ fontSize: '1.2rem', fontWeight: 900 }}>2021 – 2025</div>
+                                            <div style={{ fontSize: '8px', fontWeight: 900, opacity: 0.3, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Approach</div>
+                                            <div style={{ fontSize: '1.2rem', fontWeight: 900 }}>100% White-Hat</div>
                                         </div>
                                         <div>
-                                            <div style={{ fontSize: '8px', fontWeight: 900, opacity: 0.3, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Status</div>
-                                            <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ff4212' }}>COMPLETED</div>
+                                            <div style={{ fontSize: '8px', fontWeight: 900, opacity: 0.3, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Reporting</div>
+                                            <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ff4212' }}>WEEKLY ROI</div>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div style={{ fontSize: '8px', fontWeight: 800, opacity: 0.2, letterSpacing: '0.2em', display: 'flex', justifyContent: 'space-between' }}>
-                                    <span>TIMESTAMP_ID: 2026_SESSION</span>
-                                    <span>ARCH_MODE: PRODUCTION</span>
+                                    <span>GOOGLE & META CERTIFIED</span>
+                                    <span>STATUS: ACCEPTING CLIENTS</span>
                                 </div>
                             </motion.div>
 
@@ -430,10 +422,10 @@ const AboutPage: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 className="daffodil-item daffodil-modules"
                                 style={{ gridColumn: 'span 7', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', backgroundColor: 'var(--border-color)', border: '1px solid var(--border-color)', borderRadius: '0px', overflow: 'hidden' }}>
                                 {[
-                                    { label: 'Computational Logic', code: 'CSE_101', icon: '01' },
-                                    { label: 'Software Architecture', code: 'CSE_402', icon: '02' },
-                                    { label: 'Algorithmic Optimization', code: 'CSE_203', icon: '03' },
-                                    { label: 'System Design', code: 'CSE_301', icon: '04' }
+                                    { label: 'Technical Audits', code: 'SEO_01', icon: '01' },
+                                    { label: 'Keyword Strategy', code: 'SEO_02', icon: '02' },
+                                    { label: 'Local 3-Pack', code: 'LOC_03', icon: '03' },
+                                    { label: 'Paid Acquisition', code: 'MKT_04', icon: '04' }
                                 ].map((mod, i) => (
                                     <motion.div
                                         key={mod.code}

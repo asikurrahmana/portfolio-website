@@ -251,8 +251,8 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                             variants={itemVariants}
                             style={{ fontSize: 'clamp(1rem, 1.2vw, 1.1rem)', fontWeight: 300, lineHeight: 1.6, marginTop: '2.5rem', opacity: 0.6, maxWidth: '400px' }}
                         >
-                            Whether it's a new <span style={{ color: 'var(--accent-color)' }}>system architecture</span>, a complex <span style={{ color: 'var(--accent-color)' }}>web engine</span>, or a <span style={{ color: 'var(--accent-color)' }}>creative design discovery</span>,
-                            I'm ready to collaborate. Let's build something that <span style={{ color: 'var(--accent-color)' }}>scales</span>.
+                            Whether you need a high-ROI <span style={{ color: 'var(--accent-color)' }}>Digital Marketing</span> campaign, first-page <span style={{ color: 'var(--accent-color)' }}>Website SEO</span>, or Google Map Pack dominance with <span style={{ color: 'var(--accent-color)' }}>Local SEO</span>,
+                            I'm ready to help your business <span style={{ color: 'var(--accent-color)' }}>scale</span>.
                         </motion.p>
 
 
@@ -542,7 +542,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                         <div className="contact-links-row">
                             <motion.div whileHover={{ x: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
                                 <span style={{ fontSize: '9px', fontWeight: 800, opacity: 0.2, letterSpacing: '0.2rem', display: 'block', marginBottom: '0.6rem' }}>PRIMARY_UPLINK</span>
-                                <a href="mailto:contact@sohanux.com" style={{ fontSize: '14px', fontWeight: 700, color: '#ff4212', textDecoration: 'none', borderBottom: '1px solid currentColor', paddingBottom: '2px' }}>CONTACT@SOHANUX.COM</a>
+                                <a href="mailto:asikurrahmanasik014@gmail.com" style={{ fontSize: '14px', fontWeight: 700, color: '#ff4212', textDecoration: 'none', borderBottom: '1px solid currentColor', paddingBottom: '2px' }}>ASIKURRAHMANASIK014@GMAIL.COM</a>
                             </motion.div>
                             <motion.div whileHover={{ x: 5 }} transition={{ type: 'spring', stiffness: 400 }}>
                                 <span style={{ fontSize: '9px', fontWeight: 800, opacity: 0.2, letterSpacing: '0.2rem', display: 'block', marginBottom: '0.6rem' }}>LOCATION</span>

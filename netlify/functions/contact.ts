@@ -33,11 +33,11 @@ export default async (req: Request, context: Context) => {
     }
 
     // ─── SMTP CONFIG ──────────────────────────────────────────────────────────
-    const SMTP_USER = process.env.SMTP_USER || 'contact@sohanux.com';
+    const SMTP_USER = process.env.SMTP_USER || 'asikurrahmanasik014@gmail.com';
     const SMTP_PASS = process.env.SMTP_PASSWORD;
     const SMTP_HOST = 'smtp.hostinger.com';
     const SMTP_PORT = 465;
-    const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'hshohan1278@gmail.com';
+    const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'asikurrahmanasik014@gmail.com';
 
     if (!SMTP_PASS) {
         console.error('SMTP_PASSWORD is not set in environment variables');

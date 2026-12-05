@@ -152,9 +152,9 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                     fontWeight: 500
                                 }}>
                                     {[
-                                        { name: 'Facebook', url: 'https://www.facebook.com/sakhawat.hossain.81427' },
-                                        { name: 'LinkedIn', url: 'https://www.linkedin.com/in/sakhawathossain1278' },
-                                        { name: 'GitHub', url: 'https://github.com/Sakhawat1278' }
+                                        { name: 'Facebook', url: '#' },
+                                        { name: 'LinkedIn', url: '#' },
+                                        { name: 'GitHub', url: '#' }
                                     ].map((social) => (
                                         <a
                                             key={social.name}
@@ -175,9 +175,9 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                             {/* CV Download integrated into Menu */}
                             <div>
                                 <HoverButton
-                                    href="/Sakhawat_Hossain_CV_(5.0).pdf"
+                                    href="/Asikur_Rahman_CV.pdf"
                                     variant="outline"
-                                    download="Sakhawat_Hossain_CV.pdf"
+                                    download="Asikur_Rahman_CV.pdf"
                                     className="menu-cv-button"
                                     style={{ height: '50px', padding: '0 30px', borderColor: 'var(--border-color)', width: 'fit-content' }}
                                 >

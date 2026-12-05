@@ -17,21 +17,20 @@ const SectionFallback = () => (
 
 interface HomeProps {
     theme: 'light' | 'dark';
-    isLoading: boolean;
 }
 
-const Home: React.FC<HomeProps> = ({ theme, isLoading }) => {
+const Home: React.FC<HomeProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)' }}>
             <Helmet>
-                <title>Sakhawat Hossain Sohan | WordPress Expert & App Developer</title>
-                <meta name="description" content="Sakhawat Hossain Sohan is a top-tier WordPress expert, full-stack developer, and Android app specialist. Expert in Next.js, Flutter, and complex PHP architectures." />
+                <title>Asikur Rahman | Digital Marketing, Website SEO & Local SEO Specialist</title>
+                <meta name="description" content="Asikur Rahman is a Digital Marketing, Website SEO, and Local SEO specialist helping businesses rank #1 on Google Search, dominate Google Maps 3-Pack, and scale qualified leads." />
                 <link rel="canonical" href="https://www.sohanux.com/" />
                 <meta property="og:url" content="https://www.sohanux.com/" />
                 <meta name="twitter:card" content="summary_large_image" />
             </Helmet>
             <main id="main-content">
-                <Hero theme={theme} isLoading={isLoading} />
+                <Hero theme={theme} />
                 <Suspense fallback={<SectionFallback />}>
                     <About theme={theme} />
                 </Suspense>

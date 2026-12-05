@@ -9,47 +9,47 @@ type Skill = { name: string; icon: string };
 
 const categories: { label: string; dir: number; items: Skill[] }[] = [
     {
-        label: 'Vibe Code Apps',
+        label: 'Digital Marketing',
         dir: -1,
         items: [
-            { name: 'Vibe JS', icon: SI('javascript') },
-            { name: 'React Ultra', icon: SI('react') },
-            { name: 'Framer Motion', icon: SI('framer') },
-            { name: 'App Logic', icon: SI('simpleicons') },
-            { name: 'Motion Engine', icon: SI('greensock') },
+            { name: 'Google Ads', icon: SI('googleads') },
+            { name: 'Meta Ads', icon: SI('meta') },
+            { name: 'HubSpot CRM', icon: SI('hubspot') },
+            { name: 'Mailchimp', icon: SI('mailchimp') },
+            { name: 'TikTok Ads', icon: SI('tiktok') },
         ],
     },
     {
-        label: 'Ultra AI Usage',
+        label: 'Website SEO',
         dir: 1,
         items: [
-            { name: 'Gemini AI', icon: SI('googlegemini') },
-            { name: 'Prompt Engineering', icon: SI('anthropic') },
-            { name: 'AI Models', icon: SI('huggingface') },
-            { name: 'Automation', icon: SI('zapier') },
-            { name: 'Neural Flow', icon: SI('tensorflow') },
+            { name: 'Search Console', icon: SI('googlesearchconsole') },
+            { name: 'Semrush', icon: SI('semrush') },
+            { name: 'Yoast SEO', icon: SI('yoast') },
+            { name: 'Cloudflare', icon: SI('cloudflare') },
+            { name: 'WordPress SEO', icon: SI('wordpress') },
         ],
     },
     {
-        label: 'Business Growth',
+        label: 'Local SEO',
         dir: -1,
         items: [
-            { name: 'Growth Loops', icon: SI('buffer') },
-            { name: 'Data Analytics', icon: SI('googleanalytics') },
-            { name: 'Conversion Logic', icon: SI('hubspot') },
-            { name: 'SaaS Strategy', icon: SI('stripe') },
-            { name: 'Viral Engines', icon: SI('tiktok') },
+            { name: 'Google Maps', icon: SI('googlemaps') },
+            { name: 'Google Business', icon: SI('google') },
+            { name: 'Yelp Citations', icon: SI('yelp') },
+            { name: 'Trustpilot', icon: SI('trustpilot') },
+            { name: 'Local Schema', icon: SI('json') },
         ],
     },
     {
-        label: 'Web Core',
+        label: 'Analytics & Growth',
         dir: 1,
         items: [
-            { name: 'Vite', icon: SI('vite') },
-            { name: 'Next.js', icon: SI('nextdotjs') },
-            { name: 'TypeScript', icon: SI('typescript') },
-            { name: 'Web Architecture', icon: SI('blueprint') },
-            { name: 'Edge Performance', icon: SI('vercel') },
+            { name: 'Google Analytics 4', icon: SI('googleanalytics') },
+            { name: 'Tag Manager', icon: SI('googletagmanager') },
+            { name: 'Looker Studio', icon: SI('looker') },
+            { name: 'Hotjar', icon: SI('hotjar') },
+            { name: 'Zapier Flows', icon: SI('zapier') },
         ],
     },
 ];
@@ -172,7 +172,7 @@ const TechStack: React.FC = React.memo(() => {
                         >
                             <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.3em', opacity: 0.4, textTransform: 'uppercase' }}>
-                                03 / ARCHITECTURE
+                                03 / MARKETING & SEO STACK
                             </span>
                         </motion.div>
 
@@ -191,8 +191,8 @@ const TechStack: React.FC = React.memo(() => {
                                 textTransform: 'uppercase',
                             }}
                         >
-                            Tech<br />
-                            <span style={{ color: 'var(--accent-color)' }}>Stack.</span>
+                            Growth<br />
+                            <span style={{ color: 'var(--accent-color)' }}>Toolkit.</span>
                         </motion.h2>
                     </div>
 
@@ -210,9 +210,9 @@ const TechStack: React.FC = React.memo(() => {
                         }}
                     >
                         {[
-                            ['50+', 'Tools'],
-                            ['100%', 'Performance'],
-                            ['4.9s', 'Load Avg'],
+                            ['30+', 'SEO & Ad Tools'],
+                            ['300%', 'Avg Traffic Lift'],
+                            ['Top 3', 'Map Pack Focus'],
                         ].map(([val, label]) => (
                             <div key={label} style={{ textAlign: 'right' }}>
                                 <div style={{ fontSize: 'clamp(1.6rem, 3vw, 2.4rem)', fontWeight: 800, letterSpacing: '-0.04em', color: 'var(--accent-color)', lineHeight: 1 }}>

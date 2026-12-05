@@ -14,7 +14,7 @@ const SectionFallback = () => (
     <div style={{ minHeight: '100vh', width: '100%', backgroundColor: 'var(--bg-color)' }} aria-hidden="true" />
 );
 
-const AppRoutes: React.FC<{ isLoading: boolean, theme: 'light' | 'dark' }> = ({ isLoading, theme }) => {
+const AppRoutes: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
     const location = useLocation();
 
     // Ensure we always start at the top when navigating to a new page
@@ -31,7 +31,7 @@ const AppRoutes: React.FC<{ isLoading: boolean, theme: 'light' | 'dark' }> = ({ 
         <AnimatePresence mode="wait">
             <Suspense fallback={<SectionFallback />}>
                 <Routes location={location} key={location.pathname}>
-                    <Route path="/" element={<Home theme={theme} isLoading={isLoading} />} />
+                    <Route path="/" element={<Home theme={theme} />} />
                     <Route path="/works" element={<Works theme={theme} />} />
                     <Route path="/contact" element={<ContactPage theme={theme} />} />
                     <Route path="/about" element={<AboutPage theme={theme} />} />

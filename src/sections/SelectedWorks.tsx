@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom';
 import { projects as allProjects } from '../data/projects';
 
 /* ─── DATA ─────────────────────────────────────────────────────────────────── */
-const featuredIds = ['1', '2', '3', '4', '5', '13'];
+const featuredIds = ['1', '2', '3', '4', '5', '6'];
 const projects = allProjects.filter(p => featuredIds.includes(p.id));
 
 
 // ... (stats update in the JSX below)
-const worksStats = [['47', 'Projects'], ['03+', 'Years'], ['12+', 'Clients']];
+const worksStats = [['12+', 'Case Studies'], ['03+', 'Years'], ['250%', 'Avg Growth']];
 
 import ProjectCard from '../components/ProjectCard';
 
@@ -102,7 +102,7 @@ const SelectedWorks: React.FC = () => {
                                 textAlign: 'right',
                             }}
                         >
-                            Hover a card to play the project video and explore details.
+                            Selected Digital Marketing, Website SEO, and Local SEO growth campaigns.
                         </p>
 
                         {/* Stats row */}
@@ -167,7 +167,7 @@ const SelectedWorks: React.FC = () => {
                             textTransform: 'uppercase',
                         }}
                     >
-                        Archive v3.2 · {projects.length.toString().padStart(2, '0')} Projects · 2023–2024
+                        Case Studies · {projects.length.toString().padStart(2, '0')} Featured Campaigns · 2023–2026
                     </span>
                     <motion.div
                         whileHover={{ x: 4, opacity: 0.9 }}

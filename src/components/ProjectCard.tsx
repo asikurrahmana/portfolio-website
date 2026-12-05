@@ -89,7 +89,7 @@ const ProjectCard: React.FC<ProjectCardProps> = memo(({ project, index }) => {
                     <div style={{ width: '100%', height: '100%', overflow: 'hidden', backgroundColor: 'rgba(var(--text-color-rgb), 0.05)' }}>
                         <motion.img
                             src={project.image || '/api/placeholder/800/600'}
-                            alt={`Screenshot of ${project.title} - ${project.category} Project by Sakhawat Sohan`}
+                            alt={`Screenshot of ${project.title} - ${project.category} Project by Asikur Rahman`}
                             width="800"
                             height="500"
                             loading={index === 0 ? 'eager' : 'lazy'}

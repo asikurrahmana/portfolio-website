@@ -6,7 +6,7 @@ import Footer from '../sections/Footer';
 import ProjectCard from '../components/ProjectCard';
 import { Helmet } from 'react-helmet-async';
 
-const categories = ['All', 'Full Stack', 'Web App', 'WordPress', 'Android App', 'WP Plugin'];
+const categories = ['All', 'Digital Marketing', 'Website SEO', 'Local SEO'];
 const PROJECTS_PER_PAGE = 9;
 
 const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
@@ -14,14 +14,9 @@ const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
     const [currentPage, setCurrentPage] = useState(1);
 
     const filteredProjects = useMemo(() => {
-        let list = activeFilter === 'All'
-            ? [...projects].sort((a, b) => {
-                if (a.category === 'WordPress' && b.category !== 'WordPress') return -1;
-                if (a.category !== 'WordPress' && b.category === 'WordPress') return 1;
-                return 0;
-            })
+        return activeFilter === 'All'
+            ? projects
             : projects.filter((p) => p.category === activeFilter);
-        return list;
     }, [activeFilter]);
 
     // Pagination Logic
@@ -49,14 +44,14 @@ const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
             paddingTop: 'calc(var(--header-height) + clamp(0px, 1vw, 16px))'
         }}>
             <Helmet>
-                <title>Project Archive | Sakhawat Hossain Sohan — 47 Projects</title>
-                <meta name="description" content="Explore 47 projects by Sakhawat Hossain Sohan including WordPress websites, Full Stack apps, Android applications, and custom WP plugins." />
+                <title>Case Studies | Asikur Rahman — Digital Marketing, Website SEO & Local SEO</title>
+                <meta name="description" content="Explore Digital Marketing, Website SEO, and Local SEO case studies by Asikur Rahman — real growth results in organic traffic, Google Maps 3-Pack, and ROI." />
                 <link rel="canonical" href="https://www.sohanux.com/works" />
-                <meta property="og:title" content="Project Archive | Sakhawat Hossain Sohan" />
-                <meta property="og:description" content="Browse 47 projects spanning WordPress development, Full Stack engineering, Android apps, and custom WP plugins." />
+                <meta property="og:title" content="Case Studies | Asikur Rahman" />
+                <meta property="og:description" content="Browse Digital Marketing, Website SEO, and Local SEO case studies and measurable client results." />
                 <meta property="og:url" content="https://www.sohanux.com/works" />
-                <meta name="twitter:title" content="Project Archive | Sakhawat Hossain Sohan" />
-                <meta name="twitter:description" content="Browse 47 projects spanning WordPress development, Full Stack engineering, Android apps, and custom WP plugins." />
+                <meta name="twitter:title" content="Case Studies | Asikur Rahman" />
+                <meta name="twitter:description" content="Browse Digital Marketing, Website SEO, and Local SEO case studies and measurable client results." />
             </Helmet>
             <style>
                 {`

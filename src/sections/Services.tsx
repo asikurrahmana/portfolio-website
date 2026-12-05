@@ -8,31 +8,24 @@ interface ServicesProps {
 const services = [
     {
         num: '01',
-        title: 'SYSTEM ARCHITECTURE',
-        tag: 'Infrastructure',
-        description: 'Designing resilient backbones for high-stakes products. Bridging server ecosystems with scalable engineering for bulletproof reliability.',
-        tools: ['Microservices', 'K8s', 'AWS', 'Docker', 'Terraform'],
+        title: 'DIGITAL MARKETING',
+        tag: 'Growth & Campaigns',
+        description: 'Building high-ROI full-funnel digital marketing campaigns that turn attention into qualified leads and revenue. From Meta & Google Ads to conversion-focused content and analytics.',
+        tools: ['Google Ads', 'Meta Ads', 'GA4 Analytics', 'Conversion Funnels', 'Content Strategy'],
     },
     {
         num: '02',
-        title: 'INTERFACE DYNAMICS',
-        tag: 'Interaction',
-        description: 'Crafting immersive interfaces where every pixel serves its purpose. Merging aesthetics with rigid usability for seamless experiences.',
-        tools: ['React', 'Framer', 'GSAP', 'Three.js', 'WebGL'],
+        title: 'WEBSITE SEO',
+        tag: 'Organic Search',
+        description: 'Engineering sustainable first-page rankings through deep technical audits, on-page optimization, Core Web Vitals tuning, schema markup, and high-authority link building.',
+        tools: ['Technical SEO', 'On-Page SEO', 'Ahrefs & Semrush', 'Search Console', 'Link Building'],
     },
     {
         num: '03',
-        title: 'FULL STACK ENGINE',
-        tag: 'Performance',
-        description: 'Building blazing-fast platforms with millisecond precision. Every layer is optimized for performance and industrial reliability.',
-        tools: ['Next.js', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL'],
-    },
-    {
-        num: '04',
-        title: 'AI INTEGRATION',
-        tag: 'Intelligence',
-        description: 'Implementing intelligent agents and predictive systems into production workflows to automate and elevate business logic.',
-        tools: ['OpenAI', 'LangChain', 'Python', 'Vector DB', 'PyTorch'],
+        title: 'LOCAL SEO',
+        tag: 'Maps & Geo-Growth',
+        description: 'Dominating Google Maps and the Local 3-Pack for service businesses. Optimizing Google Business Profiles, NAP citations, local landing pages, and review velocity to drive calls and visits.',
+        tools: ['Google Business Profile', 'Local Citations', 'Map Pack SEO', 'Geo-Grid Tracking', 'Review Growth'],
     },
 ];
 
@@ -72,8 +65,8 @@ const Services: React.FC<ServicesProps> = () => {
                             margin: 0,
                         }}
                     >
-                        Precision<br />
-                        <span style={{ color: 'var(--accent-color)' }}>Dynamics.</span>
+                        Core<br />
+                        <span style={{ color: 'var(--accent-color)' }}>Services.</span>
                     </motion.h2>
                 </div>
 

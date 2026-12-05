@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import BrandLogo from '../components/BrandLogo';
 
 interface FooterProps {
     theme: 'light' | 'dark';
@@ -34,9 +35,9 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
     };
 
     const socialIcons = [
-        { name: 'Facebook', url: 'https://www.facebook.com/sakhawat.hossain.81427', icon: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path> },
-        { name: 'LinkedIn', url: 'https://www.linkedin.com/in/sakhawathossain1278', icon: <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>, extra: <><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></> },
-        { name: 'GitHub', url: 'https://github.com/Sakhawat1278', icon: <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.44 5.44 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path> }
+        { name: 'Facebook', url: '#', icon: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path> },
+        { name: 'LinkedIn', url: '#', icon: <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>, extra: <><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></> },
+        { name: 'GitHub', url: '#', icon: <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.44 5.44 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path> }
     ];
 
     return (
@@ -85,7 +86,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                     zIndex: 0
                 }}
             >
-                SOHAN UX
+                ASIKUR RAHMAN
             </motion.div>
 
             <div className="container" style={{
@@ -113,17 +114,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                         className="footer-mobile-logo"
                         variants={itemVariants}
                     >
-                        <img
-                            src={theme === 'light' ? '/New_logo_white.png' : '/New_logo_dark.png'}
-                            alt="Sakhawat Hossain Sohan - Portfolio Logo"
-                            width="160"
-                            height="35"
-                            style={{
-                                height: '35px',
-                                width: 'auto',
-                                objectFit: 'contain'
-                            }}
-                        />
+                        <BrandLogo theme={theme} height={32} />
                     </motion.div>
 
                     <div className="footer-content-wrapper">
@@ -153,7 +144,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                                 variants={itemVariants}
                             >
                                 <a
-                                    href="mailto:contact@sohanux.com"
+                                    href="mailto:asikurrahmanasik014@gmail.com"
                                     style={{
                                         fontSize: 'clamp(1.1rem, 3vw, 2.2rem)',
                                         color: 'var(--text-color)',
@@ -167,7 +158,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                                     onMouseEnter={(e) => e.currentTarget.style.color = '#ff4212'}
                                     onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-color)'}
                                 >
-                                    contact@sohanux.com
+                                    asikurrahmanasik014@gmail.com
                                 </a>
                             </motion.div>
                         </div>
@@ -181,17 +172,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                                 marginBottom: '0'
                             }}
                         >
-                            <img
-                                src={theme === 'light' ? '/New_logo_white.png' : '/New_logo_dark.png'}
-                                alt="Sakhawat Hossain Sohan - Technology & Design Portfolio"
-                                width="300"
-                                height="75"
-                                style={{
-                                    height: 'clamp(40px, 6vw, 75px)',
-                                    width: 'auto',
-                                    objectFit: 'contain'
-                                }}
-                            />
+                            <BrandLogo theme={theme} height="clamp(36px, 5vw, 60px)" />
                         </motion.div>
                     </div>
                 </motion.div>
@@ -348,7 +329,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                         }}>
 
                             <div style={{ opacity: 0.4, fontSize: '10px', letterSpacing: '0.05em' }}>
-                                @2026 SOHAN UX. ALL RIGHTS RESERVED.
+                                @2026 ASIKUR RAHMAN. ALL RIGHTS RESERVED.
                             </div>
                         </div>
 

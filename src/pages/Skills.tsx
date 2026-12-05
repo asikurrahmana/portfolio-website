@@ -20,14 +20,14 @@ const Skills: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
         >
             <main style={{ padding: 'var(--header-height) 0 0' }}>
                 <Helmet>
-                    <title>Skills | Sakhawat Hossain Sohan — Technical Capabilities</title>
-                    <meta name="description" content="A comprehensive breakdown of Sakhawat Hossain Sohan's technical skills including WordPress, PHP, React, Next.js, Flutter, Android, and more." />
+                    <title>Skills | Asikur Rahman — Digital Marketing, Website SEO & Local SEO</title>
+                    <meta name="description" content="A comprehensive breakdown of Asikur Rahman's capabilities across Digital Marketing, Technical & On-Page Website SEO, and Local SEO / Google Business Profile optimization." />
                     <link rel="canonical" href="https://www.sohanux.com/skills" />
-                    <meta property="og:title" content="Skills & Technical Capabilities | Sakhawat Hossain Sohan" />
-                    <meta property="og:description" content="Expert-level skills in WordPress, PHP, React, Next.js, Flutter, Android, and full-stack development." />
+                    <meta property="og:title" content="Skills & Capabilities | Asikur Rahman" />
+                    <meta property="og:description" content="Expert-level skills in Digital Marketing, Website SEO, Local SEO, Google Ads, Meta Ads, and GA4 analytics." />
                     <meta property="og:url" content="https://www.sohanux.com/skills" />
-                    <meta name="twitter:title" content="Skills | Sakhawat Hossain Sohan" />
-                    <meta name="twitter:description" content="Expert-level skills in WordPress, PHP, React, Next.js, Flutter, Android, and full-stack development." />
+                    <meta name="twitter:title" content="Skills | Asikur Rahman" />
+                    <meta name="twitter:description" content="Expert-level skills in Digital Marketing, Website SEO, Local SEO, Google Ads, Meta Ads, and GA4 analytics." />
                 </Helmet>
                 <section style={{ padding: 'var(--section-py) 0 0' }}>
                     <div className="container">
@@ -69,7 +69,7 @@ const Skills: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                                 transition={{ delay: 0.4 }}
                                 style={{ maxWidth: '800px', opacity: 0.6, fontSize: '1.2rem', fontWeight: 300, lineHeight: 1.6 }}
                             >
-                                A comprehensive breakdown of my engineering technical stack, design-to-code workflow, and strategic implementation methodologies.
+                                A comprehensive breakdown of my Digital Marketing, Website SEO, and Local SEO capabilities — from technical site audits to Google Maps 3-Pack dominance and paid acquisition funnels.
                             </motion.p>
                         </div>
 

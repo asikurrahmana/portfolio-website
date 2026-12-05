@@ -6,19 +6,17 @@ import { smoothScrollTo } from '../utils/lenis';
 
 interface HeroProps {
     theme?: 'light' | 'dark';
-    isLoading?: boolean;
 }
 
 const ROLE_PAIRS: ReadonlyArray<readonly [string, string]> = [
-    ['WORDPRESS', 'ENGINEER'],
-    ['RAW CODE', 'ARCHITECT'],
-    ['FULL-STACK', 'DEVELOPER'],
-    ['CREATIVE', 'ALWAYS'],
+    ['DIGITAL', 'MARKETING'],
+    ['WEBSITE', 'SEO'],
+    ['LOCAL', 'SEO'],
 ];
 
 const SLIDE_EASE = [0.16, 1, 0.3, 1] as const;
 
-const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
+const Hero: React.FC<HeroProps> = ({ theme = 'light' }) => {
     const [pairIndex, setPairIndex] = useState(0);
     const [isTouch] = useState(() =>
         typeof window !== 'undefined' ? window.matchMedia?.('(pointer: coarse)').matches ?? false : false
@@ -45,7 +43,6 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
     });
 
     useEffect(() => {
-        if (isLoading) return;
         const prefersReduced =
             typeof window !== 'undefined' &&
             window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -62,30 +59,7 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
         }, 3800);
 
         return () => clearInterval(timer);
-    }, [isLoading]);
-
-    // Allow pointer movement to stir the smoke canvas even while the preloader overlay awaits click-to-enter
-    useEffect(() => {
-        if (!isLoading) return;
-        const onWindowPointerMove = (e: PointerEvent) => {
-            if (e.pointerType === 'touch') return;
-            const rect = sectionRef.current?.getBoundingClientRect();
-            if (!rect) return;
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const ptr = pointerEventRef.current;
-
-            if (!ptr.active) {
-                ptr.px = x;
-                ptr.py = y;
-            }
-            ptr.x = x;
-            ptr.y = y;
-            ptr.active = true;
-        };
-        window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
-        return () => window.removeEventListener('pointermove', onWindowPointerMove);
-    }, [isLoading]);
+    }, []);
 
     useEffect(() => {
         const handlePointerUp = () => {
@@ -232,7 +206,7 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
 
             {/* Visually hidden accessible H1 */}
             <h1 className="sr-only">
-                Sakhawat Hossain Sohan, WordPress Expert, Raw Code Engineer and CMS Leader at Kodevio Limited in Dhaka, Bangladesh
+                Asikur Rahman, Digital Marketing, Website SEO and Local SEO Specialist in Dhaka, Bangladesh
             </h1>
 
             {/* Centerpiece: Rotating Staggered Mega Typography (with difference blend inversion on paper theme) */}
@@ -265,11 +239,7 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
                     {/* Line 1: Comes from front into left position on load, then rotates cleanly */}
                     <motion.div
                         initial={{ opacity: 0, scale: 1.24, filter: 'blur(8px)' }}
-                        animate={
-                            !isLoading
-                                ? { opacity: 1, scale: 1, filter: 'blur(0px)' }
-                                : { opacity: 0, scale: 1.24, filter: 'blur(8px)' }
-                        }
+                        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                         transition={{ duration: 0.95, delay: 0.08, ease: SLIDE_EASE }}
                         style={{
                             alignSelf: 'flex-start',
@@ -300,11 +270,7 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
                     {/* Line 2: Comes from front into right-aligned staggered position with delay */}
                     <motion.div
                         initial={{ opacity: 0, scale: 1.24, filter: 'blur(8px)' }}
-                        animate={
-                            !isLoading
-                                ? { opacity: 1, scale: 1, filter: 'blur(0px)' }
-                                : { opacity: 0, scale: 1.24, filter: 'blur(8px)' }
-                        }
+                        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
                         transition={{ duration: 0.95, delay: 0.26, ease: SLIDE_EASE }}
                         style={{
                             alignSelf: 'flex-end',
@@ -337,11 +303,7 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
             {/* Bottom Perimeter Anchors (arrive smoothly from front after headline) */}
             <motion.div
                 initial={{ opacity: 0, scale: 1.08, y: 10 }}
-                animate={
-                    !isLoading
-                        ? { opacity: 1, scale: 1, y: 0 }
-                        : { opacity: 0, scale: 1.08, y: 10 }
-                }
+                animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.85, delay: 0.42, ease: SLIDE_EASE }}
                 className="vandana-hero-bottom"
                 style={{
@@ -355,7 +317,7 @@ const Hero: React.FC<HeroProps> = ({ theme = 'light', isLoading = false }) => {
             >
                 {/* Bottom-Left: Role & Location */}
                 <div className="vandana-hero-meta">
-                    <div>CMS LEADER AT KODEVIO LIMITED</div>
+                    <div>DIGITAL MARKETING & SEO</div>
                     <div style={{ opacity: 0.72 }}>DHAKA, BANGLADESH</div>
                 </div>
 

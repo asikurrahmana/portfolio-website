@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
 import ThemeToggle, { type ThemeToggleOrigin } from './ThemeToggle';
+import BrandLogo from './BrandLogo';
 
 interface HeaderProps {
     onOpenMenu: () => void;
@@ -16,7 +17,6 @@ const HEADER_EASE = [0.16, 1, 0.3, 1] as const;
 const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleTheme, isInverted }) => {
     const location = useLocation();
     const isHome = location.pathname === '/';
-    const currentLogo = theme === 'light' ? '/New_logo_white.png' : '/New_logo_dark.png';
 
     const [isVisible, setIsVisible] = useState(true);
     const [inHeroView, setInHeroView] = useState(isHome);
@@ -98,17 +98,8 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
             >
                 {/* Left: Logo */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1 }}>
-                    <Link to="/" style={{ display: 'flex', width: 'fit-content' }} aria-label="Go to homepage">
-                        <img
-                            src={currentLogo}
-                            alt="Sakhawat Hossain Sohan - WordPress Expert Logo"
-                            width="200"
-                            height="42"
-                            loading="eager"
-                            fetchPriority="high"
-                            className="header-logo"
-                            style={{ cursor: 'pointer' }}
-                        />
+                    <Link to="/" style={{ display: 'flex', width: 'fit-content', textDecoration: 'none' }} aria-label="Asikur Rahman - Go to homepage">
+                        <BrandLogo theme={theme} height="clamp(24px, 3vw, 34px)" className="header-logo" />
                     </Link>
                 </div>
 

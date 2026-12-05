@@ -24,11 +24,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // ─── SMTP CONFIG ──────────────────────────────────────────────────────────
     // These should be set in your Vercel Dashboard (Settings > Environment Variables)
-    const SMTP_USER = process.env.SMTP_USER || 'contact@sohanux.com';
+    const SMTP_USER = process.env.SMTP_USER || 'asikurrahmanasik014@gmail.com';
     const SMTP_PASS = process.env.SMTP_PASSWORD; // CRITICAL: Need this to work
     const SMTP_HOST = 'smtp.hostinger.com';
     const SMTP_PORT = 465;
-    const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'hshohan1278@gmail.com';
+    const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'asikurrahmanasik014@gmail.com';
 
     if (!SMTP_PASS) {
         console.error('SMTP_PASSWORD is not set in environment variables');

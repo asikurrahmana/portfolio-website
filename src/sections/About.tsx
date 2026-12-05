@@ -308,7 +308,7 @@ const AnimatedHeading = ({ text }: { text: string }) => {
         >
             {words.map((word, index) => {
                 const lowerWord = word.toLowerCase();
-                const isHighlighted = lowerWord.includes("vibe") || lowerWord.includes("rigor") || lowerWord.includes("code") || lowerWord.includes("algorithmic");
+                const isHighlighted = lowerWord.includes("data") || lowerWord.includes("growth") || lowerWord.includes("search") || lowerWord.includes("visibility");
                 return (
                     <span key={index} style={{ overflow: 'hidden', display: 'inline-block', maxWidth: '100%', wordBreak: 'break-word' }}>
                         <motion.span
@@ -359,10 +359,10 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
     };
 
     const processSteps = [
-        { id: '01', title: 'DISCOVERY', desc: 'Deep diving into business goals, user needs, and technical constraints to map the path forward.', icon: <IconDiscovery /> },
-        { id: '02', title: 'ARCHITECTURE', desc: 'Designing scalable systems and intuitive interfaces that bridge the gap between code and design.', icon: <IconArchitecture /> },
-        { id: '03', title: 'ENGINEERING', desc: 'Building with precision using React, TypeScript, and Framer Motion for a seamless digital experience.', icon: <IconEngineering /> },
-        { id: '04', title: 'OPTIMIZATION', desc: 'Refining every pixel and line of code for maximum performance and global scalability.', icon: <IconOptimization /> }
+        { id: '01', title: 'AUDIT & RESEARCH', desc: 'Deep-diving into your website health, competitor rankings, keyword gaps, and local market demand to build a clear roadmap.', icon: <IconDiscovery /> },
+        { id: '02', title: 'STRATEGY BLUEPRINT', desc: 'Mapping high-intent keywords, technical SEO fixes, Google Business Profile signals, and full-funnel ad campaigns.', icon: <IconArchitecture /> },
+        { id: '03', title: 'EXECUTION & CAMPAIGNS', desc: 'Implementing on-page & technical SEO, local citations, and targeted digital marketing campaigns built to convert.', icon: <IconEngineering /> },
+        { id: '04', title: 'SCALE & REPORTING', desc: 'Tracking rankings, map-pack visibility, leads, and ROAS every week to continuously optimize and compound your growth.', icon: <IconOptimization /> }
     ];
 
     return (
@@ -400,10 +400,10 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 opacity: 0.6
                             }}
                         >
-                            01 / THE ARCHITECT
+                            01 / THE STRATEGIST
                         </motion.span>
 
-                        <AnimatedHeading text="Merging Algorithmic Rigor with Vibe Code." />
+                        <AnimatedHeading text="Turning Search Visibility into Measurable Growth." />
                     </motion.div>
 
                     <motion.div
@@ -425,8 +425,8 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                             }}
                         >
                             <motion.img
-                                src="/My_Self-2.webp"
-                                alt="Sohan Hossain Portrait"
+                                src="/asikur-portrait.webp"
+                                alt="Asikur Rahman Portrait"
                                 width="650"
                                 height="650"
                                 loading="lazy"
@@ -479,7 +479,7 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 zIndex: 5,
                                 textTransform: 'uppercase'
                             }}>
-                                SOHAN UX
+                                ASIKUR RAHMAN
                             </div>                        </motion.div>
 
                         {/* Relocated Intro Paragraph */}
@@ -494,7 +494,7 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 opacity: 0.9
                             }}
                         >
-                            I am <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Sakhawat Hossain Sohan</span>, a Full-Stack Systems Engineer and BSc CSE graduate with <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>3+ years of professional experience</span>. I bridge the gap between low-level system performance (C/C++, Java) and high-level creative manifesting through <span style={{ fontWeight: 600 }}>WordPress Plugin Engineering</span> and Vibe Code.
+                            I am <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Asikur Rahman</span>, a <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Digital Marketing, Website SEO & Local SEO Specialist</span> dedicated to helping businesses dominate search engines and turn organic traffic into loyal customers.
                         </motion.p>
 
                         <motion.p
@@ -507,7 +507,7 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 opacity: 0.9
                             }}
                         >
-                            Equipped with a degree from <span style={{ fontWeight: 600 }}>Daffodil International University</span>, my mission is to deliver industrial-grade software that scales. I transform complex problems into seamless digital ecosystems.
+                            From technical site audits and high-intent keyword blueprints to <span style={{ fontWeight: 600 }}>Google Business Profile & Map Pack dominance</span>, my mission is simple: deliver predictable, transparent, and compounding ROI.
                         </motion.p>
 
                         <motion.p
@@ -520,8 +520,8 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 opacity: 0.7
                             }}
                         >
-                            Specializing in <span style={{ color: 'var(--accent-color)' }}>C/C++</span>, <span style={{ color: 'var(--accent-color)' }}>Java</span>, and advanced
-                            <span style={{ color: 'var(--accent-color)' }}> WP Plugin Architecture</span>, I architect systems that excel in performance and reliability.
+                            Specializing in <span style={{ color: 'var(--accent-color)' }}>Digital Marketing</span>, <span style={{ color: 'var(--accent-color)' }}>Website SEO</span>, and
+                            <span style={{ color: 'var(--accent-color)' }}> Local SEO</span>, I build search-first growth systems that outrank competitors and bring qualified leads every day.
                         </motion.p>
 
                         <motion.div
@@ -536,19 +536,19 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                             <div>
                                 <h4 style={{ fontSize: '11px', fontWeight: 600, marginBottom: '1rem', opacity: 0.9, letterSpacing: '0.1em' }}>EXPERTISE</h4>
                                 <ul style={{ listStyle: 'none', padding: 0, fontSize: '13px', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                                    <li>WP PLUGIN ARCHITECTURE</li>
-                                    <li>SYSTEM CORE (C/C++, JAVA)</li>
-                                    <li>MODERN WEB ECOSYSTEMS</li>
-                                    <li>ULTRA AI AUTOMATION</li>
+                                    <li>DIGITAL MARKETING</li>
+                                    <li>WEBSITE SEO (ON & OFF-PAGE)</li>
+                                    <li>LOCAL SEO & MAP PACK</li>
+                                    <li>PAID ADS & CONVERSION</li>
                                 </ul>
                             </div>
                             <div>
                                 <h4 style={{ fontSize: '11px', fontWeight: 600, marginBottom: '1rem', opacity: 0.9, letterSpacing: '0.1em' }}>FOCUS</h4>
                                 <ul style={{ listStyle: 'none', padding: 0, fontSize: '13px', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                                    <li>SCALABLE ENGINES</li>
-                                    <li>BSc CSE RIGOR</li>
-                                    <li>INDUSTRIAL DESIGN</li>
-                                    <li>GROWTH LOOPS</li>
+                                    <li>FIRST-PAGE RANKINGS</li>
+                                    <li>QUALIFIED LEAD FLOW</li>
+                                    <li>GOOGLE BUSINESS GROWTH</li>
+                                    <li>MEASURABLE ROI</li>
                                 </ul>
                             </div>
                         </motion.div>
@@ -560,10 +560,10 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                     <div className="about-stats-container" style={{ marginTop: '8rem', marginBottom: '6rem', width: '100%' }}>
                         <div className="about-stats-grid">
                             {[
-                                { label: 'Years Experience', value: '03+' },
-                                { label: 'Efficiency Gain', value: '45%' },
-                                { label: 'Codebase Lines', value: '1.2M' },
-                                { label: 'Growth Surge', value: '250%' }
+                                { label: 'Years in SEO & Growth', value: '03+' },
+                                { label: 'Avg Organic Growth', value: '250%' },
+                                { label: 'Keywords Ranked #1', value: '500+' },
+                                { label: 'Local 3-Pack Wins', value: '80+' }
                             ].map((stat, index) => (
                                 <StatCounter key={stat.label} value={stat.value} label={stat.label} index={index} />
                             ))}

@@ -24,14 +24,14 @@ const ContactPage: React.FC<PageProps> = ({ theme }) => {
         >
             <main style={{ padding: 'var(--header-height) 0 0', backgroundColor: 'var(--bg-color)' }}>
                 <Helmet>
-                    <title>Contact | Sakhawat Hossain Sohan — Get In Touch</title>
-                    <meta name="description" content="Reach out to Sakhawat Hossain Sohan for WordPress development, full-stack engineering, Android apps, or any project collaboration. Let's build something great." />
+                    <title>Contact | Asikur Rahman — Digital Marketing & SEO Consultation</title>
+                    <meta name="description" content="Reach out to Asikur Rahman for Digital Marketing campaigns, Website SEO audits, or Local SEO & Google Business Profile growth. Let's scale your rankings and leads." />
                     <link rel="canonical" href="https://www.sohanux.com/contact" />
-                    <meta property="og:title" content="Contact Sakhawat Hossain Sohan" />
-                    <meta property="og:description" content="Reach out for WordPress development, full-stack engineering, Android apps, or any project collaboration." />
+                    <meta property="og:title" content="Contact Asikur Rahman" />
+                    <meta property="og:description" content="Reach out for Digital Marketing, Website SEO, and Local SEO growth strategies." />
                     <meta property="og:url" content="https://www.sohanux.com/contact" />
-                    <meta name="twitter:title" content="Contact Sakhawat Hossain Sohan" />
-                    <meta name="twitter:description" content="Reach out for WordPress development, full-stack engineering, Android apps, or any project collaboration." />
+                    <meta name="twitter:title" content="Contact Asikur Rahman" />
+                    <meta name="twitter:description" content="Reach out for Digital Marketing, Website SEO, and Local SEO growth strategies." />
                 </Helmet>
                 <Suspense fallback={<SectionFallback />}>
                     <ContactSection theme={theme} variant="classic" />
