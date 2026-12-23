@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { projects as allProjects } from '../data/projects';
 
 /* ─── DATA ─────────────────────────────────────────────────────────────────── */
-const featuredIds = ['1', '2', '3', '4', '5', '6'];
+const featuredIds = ['1', '2', '4', '6', '7', '10'];
 const projects = allProjects.filter(p => featuredIds.includes(p.id));
 
 
@@ -102,7 +102,7 @@ const SelectedWorks: React.FC = () => {
                                 textAlign: 'right',
                             }}
                         >
-                            Selected Digital Marketing, Website SEO, and Local SEO growth campaigns.
+                            Selected Local SEO, Google Business Profile, and Website SEO case studies.
                         </p>
 
                         {/* Stats row */}
