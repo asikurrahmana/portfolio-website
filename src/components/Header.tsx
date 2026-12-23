@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle, { type ThemeToggleOrigin } from './ThemeToggle';
 import BrandLogo from './BrandLogo';
+import { smoothScrollTo } from '../utils/lenis';
 
 interface HeaderProps {
     onOpenMenu: () => void;
@@ -14,13 +15,52 @@ interface HeaderProps {
 
 const HEADER_EASE = [0.16, 1, 0.3, 1] as const;
 
+const SERVICE_MENU_ITEMS = [
+    'Local SEO',
+    'Google Business Profile Optimization',
+    'On-Page SEO',
+    'Off-Page SEO',
+    'Local Citations',
+    'Website Audit',
+    'Technical SEO',
+    'Keyword & Intent Strategy',
+    'AI Search & GEO Optimization',
+];
+
+const INDUSTRY_MENU_ITEMS = [
+    'Plumbing & HVAC',
+    'Roofing & Solar',
+    'Dental & Healthcare',
+    'Law Firms & Legal',
+    'Home Remodeling & Contractors',
+    'Auto Repair & Towing',
+    'Real Estate & Property',
+    'Restaurants & Hospitality',
+];
+
 const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleTheme, isInverted }) => {
     const location = useLocation();
+    const navigate = useNavigate();
     const isHome = location.pathname === '/';
 
     const [isVisible, setIsVisible] = useState(true);
     const [inHeroView, setInHeroView] = useState(isHome);
+    const [openDropdown, setOpenDropdown] = useState<'services' | 'industries' | null>(null);
     const lastScrollYRef = useRef(0);
+
+    const handleSectionLink = (sectionId: string) => {
+        setOpenDropdown(null);
+        if (isHome) {
+            const el = document.getElementById(sectionId);
+            if (el) smoothScrollTo(el);
+        } else {
+            navigate('/');
+            setTimeout(() => {
+                const el = document.getElementById(sectionId);
+                if (el) smoothScrollTo(el);
+            }, 350);
+        }
+    };
 
     useEffect(() => {
         const evaluateHeader = (forceShow = false) => {
@@ -97,11 +137,128 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                 }}
             >
                 {/* Left: Logo */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <Link to="/" style={{ display: 'flex', width: 'fit-content', textDecoration: 'none' }} aria-label="Asikur Rahman Asik - Go to homepage">
                         <BrandLogo theme={theme} height="clamp(24px, 3vw, 34px)" className="header-logo" />
                     </Link>
                 </div>
+
+                {/* Center: Desktop Horizontal Navigation */}
+                <nav aria-label="Primary Navigation" className="header-desktop-nav">
+                    {[
+                        { label: 'Home', path: '/' },
+                        { label: 'About', path: '/about' },
+                    ].map((item) => {
+                        const active = location.pathname === item.path;
+                        return (
+                            <Link
+                                key={item.path}
+                                to={item.path}
+                                className={`header-nav-link ${active ? 'is-active' : ''}`}
+                            >
+                                {item.label}
+                            </Link>
+                        );
+                    })}
+
+                    {/* Services Dropdown */}
+                    <div
+                        className="header-nav-dropdown"
+                        onMouseEnter={() => setOpenDropdown('services')}
+                        onMouseLeave={() => setOpenDropdown(null)}
+                    >
+                        <button
+                            type="button"
+                            className="header-nav-link"
+                            aria-expanded={openDropdown === 'services'}
+                            onClick={() => handleSectionLink('services')}
+                        >
+                            Services <span style={{ fontSize: '11px', marginLeft: '3px' }}>▾</span>
+                        </button>
+                        <AnimatePresence>
+                            {openDropdown === 'services' && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 6 }}
+                                    transition={{ duration: 0.18 }}
+                                    className="header-dropdown-panel"
+                                >
+                                    {SERVICE_MENU_ITEMS.map((serviceName) => (
+                                        <button
+                                            key={serviceName}
+                                            type="button"
+                                            className="header-dropdown-item"
+                                            onClick={() => handleSectionLink('services')}
+                                        >
+                                            {serviceName}
+                                        </button>
+                                    ))}
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+
+                    {/* Industries Dropdown */}
+                    <div
+                        className="header-nav-dropdown"
+                        onMouseEnter={() => setOpenDropdown('industries')}
+                        onMouseLeave={() => setOpenDropdown(null)}
+                    >
+                        <button
+                            type="button"
+                            className="header-nav-link"
+                            aria-expanded={openDropdown === 'industries'}
+                            onClick={() => handleSectionLink('services')}
+                        >
+                            Industries <span style={{ fontSize: '11px', marginLeft: '3px' }}>▾</span>
+                        </button>
+                        <AnimatePresence>
+                            {openDropdown === 'industries' && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 6 }}
+                                    transition={{ duration: 0.18 }}
+                                    className="header-dropdown-panel"
+                                >
+                                    {INDUSTRY_MENU_ITEMS.map((industryName) => (
+                                        <Link
+                                            key={industryName}
+                                            to="/contact"
+                                            className="header-dropdown-item"
+                                            onClick={() => setOpenDropdown(null)}
+                                        >
+                                            {industryName}
+                                        </Link>
+                                    ))}
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
+
+                    <Link
+                        to="/works"
+                        className={`header-nav-link ${location.pathname === '/works' ? 'is-active' : ''}`}
+                    >
+                        Case Studies
+                    </Link>
+
+                    <button
+                        type="button"
+                        className="header-nav-link"
+                        onClick={() => handleSectionLink('gbp-ranking-guide')}
+                    >
+                        Blog
+                    </button>
+
+                    <Link
+                        to="/contact"
+                        className={`header-nav-link ${location.pathname === '/contact' ? 'is-active' : ''}`}
+                    >
+                        Contact
+                    </Link>
+                </nav>
 
                 {/* Right Area: Controls */}
                 <div
@@ -170,6 +327,83 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                     </div>
                 </div>
             </div>
+
+            <style>{`
+                .header-desktop-nav {
+                    display: flex;
+                    align-items: center;
+                    gap: clamp(1rem, 2vw, 2rem);
+                }
+                .header-nav-link {
+                    background: transparent;
+                    border: none;
+                    color: var(--text-color);
+                    text-decoration: none;
+                    font-size: 14px;
+                    font-weight: 500;
+                    padding: 8px 2px;
+                    cursor: pointer;
+                    position: relative;
+                    white-space: nowrap;
+                    font-family: inherit;
+                    transition: color 0.2s ease;
+                    display: inline-flex;
+                    align-items: center;
+                }
+                .header-nav-link:hover,
+                .header-nav-link.is-active {
+                    color: var(--accent-color);
+                }
+                .header-nav-link.is-active::after {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    height: 2px;
+                    background-color: var(--accent-color);
+                }
+                .header-nav-dropdown {
+                    position: relative;
+                    display: inline-flex;
+                    align-items: center;
+                }
+                .header-dropdown-panel {
+                    position: absolute;
+                    top: calc(100% + 8px);
+                    left: 0;
+                    min-width: 260px;
+                    background-color: var(--bg-color);
+                    border: 1px solid var(--border-color);
+                    padding: 0.5rem 0;
+                    z-index: 700;
+                    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+                    display: flex;
+                    flex-direction: column;
+                }
+                .header-dropdown-item {
+                    background: transparent;
+                    border: none;
+                    color: var(--text-color);
+                    text-decoration: none;
+                    text-align: left;
+                    font-size: 13px;
+                    font-weight: 400;
+                    padding: 0.6rem 1.1rem;
+                    cursor: pointer;
+                    font-family: inherit;
+                    transition: background-color 0.2s ease, color 0.2s ease;
+                }
+                .header-dropdown-item:hover {
+                    background-color: rgba(var(--text-color-rgb), 0.06);
+                    color: var(--accent-color);
+                }
+                @media (max-width: 1024px) {
+                    .header-desktop-nav {
+                        display: none !important;
+                    }
+                }
+            `}</style>
         </motion.header>
     );
 };
