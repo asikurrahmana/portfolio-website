@@ -86,6 +86,27 @@ const IconOptimization = () => (
     </svg>
 );
 
+const IconConversion = () => (
+    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <motion.path
+            d="M12 2L4 5.5V11.5C4 16.8 7.4 21.5 12 22.8C16.6 21.5 20 16.8 20 11.5V5.5L12 2Z"
+            stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+        />
+        <motion.path
+            d="M9 12L11 14L15.5 9.5"
+            stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9, delay: 0.4 }}
+        />
+    </svg>
+);
+
 const StatCounter = ({ value, label, index }: { value: string, label: string, index: number }) => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.5 });
@@ -362,7 +383,8 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
         { id: '01', title: 'AUDIT & DISCOVERY', desc: 'Reviewing your website crawl health, Google Business Profile signals, NAP citations, and local competitors to see why customers are finding them first.', icon: <IconDiscovery /> },
         { id: '02', title: 'ON-PAGE & GBP FIXES', desc: 'Optimizing service pages for real buyer intent, fixing heading and meta structure, and tuning your Google Business Profile categories and services.', icon: <IconArchitecture /> },
         { id: '03', title: 'CITATIONS & AUTHORITY', desc: 'Building consistent local citations across trusted directories, cleaning duplicate listings, and earning relevant off-page links that raise domain trust.', icon: <IconEngineering /> },
-        { id: '04', title: 'AI SEARCH & REPORTING', desc: 'Structuring schema and FAQ content for Google AI Overviews and ChatGPT while tracking real calls, map views, and leads every month.', icon: <IconOptimization /> }
+        { id: '04', title: 'AI SEARCH & REPORTING', desc: 'Structuring schema and FAQ content for Google AI Overviews and ChatGPT while tracking real calls, map views, and leads every month.', icon: <IconOptimization /> },
+        { id: '05', title: 'CONVERSION & TRUST DEFENSE', desc: 'Turning higher website and GBP rankings into booked calls through authentic review velocity, clear landing-page CTAs, and ongoing competitor spam protection.', icon: <IconConversion /> }
     ];
 
     return (
