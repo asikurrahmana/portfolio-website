@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import ThemeToggle, { type ThemeToggleOrigin } from './ThemeToggle';
+import { type ThemeToggleOrigin } from './ThemeToggle';
 import BrandLogo from './BrandLogo';
 import { smoothScrollTo } from '../utils/lenis';
 
@@ -38,7 +38,7 @@ const INDUSTRY_MENU_ITEMS = [
     'Restaurants & Hospitality',
 ];
 
-const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleTheme, isInverted }) => {
+const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const isHome = location.pathname === '/';
@@ -260,7 +260,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                     </Link>
                 </nav>
 
-                {/* Right Area: Controls */}
+                {/* Right Area: Mobile Menu Button Only */}
                 <div
                     className="header-controls"
                     style={{
@@ -272,7 +272,6 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                     }}
                 >
                     <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(8px, 2vw, 16px)' }}>
-                        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
 
                         <motion.div
                             className="header-menu-button"
@@ -397,6 +396,11 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
                 .header-dropdown-item:hover {
                     background-color: rgba(var(--text-color-rgb), 0.06);
                     color: var(--accent-color);
+                }
+                @media (min-width: 1025px) {
+                    .header-controls {
+                        display: none !important;
+                    }
                 }
                 @media (max-width: 1024px) {
                     .header-desktop-nav {
