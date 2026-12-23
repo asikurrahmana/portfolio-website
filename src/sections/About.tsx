@@ -548,22 +548,23 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                 {/* Working Methodology Section */}
                 {showMethodology && (
                     <div style={{ marginTop: '5rem', width: '100%' }}>
-                        <motion.span
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 0.4 }}
+                        <motion.h3
+                            initial={{ opacity: 0, y: 12 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             style={{
-                                fontSize: '10px',
-                                letterSpacing: '0.4em',
+                                fontSize: 'clamp(1.75rem, 4vw, 3rem)',
+                                letterSpacing: '-0.03em',
                                 textTransform: 'uppercase',
-                                fontWeight: 600,
+                                fontWeight: 800,
                                 display: 'block',
-                                marginBottom: '4rem',
-                                textAlign: 'center'
+                                margin: '0 0 3rem 0',
+                                textAlign: 'center',
+                                lineHeight: 1.05,
                             }}
                         >
-                            Working Methodology
-                        </motion.span>
+                            Working <span style={{ color: 'var(--accent-color)' }}>Methodology</span>
+                        </motion.h3>
 
                         <div className="about-process-grid" style={{ borderTop: '1px solid var(--border-color)', borderLeft: '1px solid var(--border-color)' }}>
                             {processSteps.map((step) => (
