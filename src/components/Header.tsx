@@ -238,6 +238,13 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                     </div>
 
                     <Link
+                        to="/locations"
+                        className={`header-nav-link ${location.pathname === '/locations' ? 'is-active' : ''}`}
+                    >
+                        Locations
+                    </Link>
+
+                    <Link
                         to="/works"
                         className={`header-nav-link ${location.pathname === '/works' ? 'is-active' : ''}`}
                     >
