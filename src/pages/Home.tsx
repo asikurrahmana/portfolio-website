@@ -4,6 +4,7 @@ import Hero from '../sections/Hero';
 
 const About = lazy(() => import('../sections/About'));
 const Services = lazy(() => import('../sections/Services'));
+const GBPAndRankingGuide = lazy(() => import('../sections/GBPAndRankingGuide'));
 const TechStack = lazy(() => import('../sections/TechStack'));
 const SelectedWorks = lazy(() => import('../sections/SelectedWorks'));
 const Testimonials = lazy(() => import('../sections/Testimonials'));
@@ -34,6 +35,9 @@ const Home: React.FC<HomeProps> = ({ theme }) => {
                 <Hero theme={theme} />
                 <Suspense fallback={<SectionFallback />}>
                     <Services theme={theme} />
+                </Suspense>
+                <Suspense fallback={<SectionFallback />}>
+                    <GBPAndRankingGuide />
                 </Suspense>
                 <Suspense fallback={<SectionFallback />}>
                     <About theme={theme} />

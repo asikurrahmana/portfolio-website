@@ -400,7 +400,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                 opacity: 0.6
                             }}
                         >
-                            02 / WHY WORK WITH ASIKUR RAHAN ASIK
+                            03 / WHY WORK WITH ASIKUR RAHAN ASIK
                         </motion.span>
 
                         <AnimatedHeading text="Built for Google Rankings, AI Search & Real Leads." />
@@ -469,7 +469,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
                                     <li>LOCAL SEO &amp; MAP PACK</li>
                                     <li>GOOGLE BUSINESS PROFILE</li>
                                     <li>ON-PAGE &amp; OFF-PAGE SEO</li>
-                                    <li>LOCAL CITATIONS &amp; AI SEARCH</li>
+                                    <li>LOCAL CITATIONS &amp; WEBSITE AUDIT</li>
                                 </ul>
                             </div>
                             <div>

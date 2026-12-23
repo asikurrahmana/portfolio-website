@@ -128,15 +128,15 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                                 className="footer-available"
                                 variants={itemVariants}
                             >
-                                Available for new opportunities
+                                Local SEO Expert • localseoexpertpro.com
                             </motion.span>
 
                             <motion.h2
                                 className="footer-headline"
                                 variants={itemVariants}
                             >
-                                Let's Build<br />
-                                Something <span style={{ color: '#ff4212' }}>Great</span>.
+                                Ready to Rank #1<br />
+                                on <span style={{ color: '#ff4212' }}>Google Maps</span>?
                             </motion.h2>
 
                             <motion.div
@@ -144,7 +144,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                                 variants={itemVariants}
                             >
                                 <a
-                                    href="mailto:asikurrahmanasik014@gmail.com"
+                                    href="mailto:asikurrahmana608@gmail.com"
                                     style={{
                                         fontSize: 'clamp(1.1rem, 3vw, 2.2rem)',
                                         color: 'var(--text-color)',
@@ -158,7 +158,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                                     onMouseEnter={(e) => e.currentTarget.style.color = '#ff4212'}
                                     onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-color)'}
                                 >
-                                    asikurrahmanasik014@gmail.com
+                                    asikurrahmana608@gmail.com
                                 </a>
                             </motion.div>
                         </div>
@@ -192,7 +192,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                     <motion.div className="footer-grid-item" variants={itemVariants}>
                         <h4 className="footer-grid-title" style={{ fontSize: '11px', fontWeight: 600, opacity: 0.4, marginBottom: '1.5rem', letterSpacing: '0.15em' }}>SERVICES</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', opacity: 0.9, alignItems: 'inherit' }}>
-                            {['Local SEO', 'Google Business Profile', 'On-Page & Off-Page SEO', 'Local Citations'].map((s) => (
+                            {['Local SEO', 'Google Business Profile', 'On-Page & Off-Page SEO', 'Local Citations', 'Technical SEO', 'Website Audit'].map((s) => (
                                 <span key={s} style={{ fontSize: '14px', fontWeight: 400 }}>{s}</span>
                             ))}
                         </div>
@@ -355,8 +355,8 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                             fontSize: '10px',
                             letterSpacing: '0.1em'
                         }}>
-                            <span>DEVELOPED WITH CREATIVITY</span>
-                            <span>DHAKA // 18:25</span>
+                            <span>LOCALSEOEXPERTPRO.COM</span>
+                            <span>100% WHITE-HAT SEO</span>
                         </div>
                     </div>
                 </motion.div>
