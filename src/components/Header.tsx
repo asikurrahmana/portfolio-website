@@ -137,9 +137,9 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                 }}
             >
                 {/* Left: Logo */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flexShrink: 0 }}>
                     <Link to="/" style={{ display: 'flex', width: 'fit-content', textDecoration: 'none' }} aria-label="Asikur Rahman Asik - Go to homepage">
-                        <BrandLogo theme={theme} height="clamp(24px, 3vw, 34px)" className="header-logo" />
+                        <BrandLogo theme={theme} height="clamp(22px, 2.4vw, 30px)" className="header-logo" />
                     </Link>
                 </div>
 
@@ -340,7 +340,8 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                     align-items: center;
                     justify-content: center;
                     flex: 1;
-                    gap: clamp(1.25rem, 2.2vw, 2.4rem);
+                    gap: clamp(1rem, 1.8vw, 2.1rem);
+                    padding: 0 clamp(1rem, 2.5vw, 2.5rem);
                 }
                 .header-nav-link {
                     background: transparent;
@@ -405,14 +406,6 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                 .header-dropdown-item:hover {
                     background-color: rgba(var(--text-color-rgb), 0.06);
                     color: var(--accent-color);
-                }
-                @media (min-width: 1280px) {
-                    .header-desktop-nav {
-                        position: absolute;
-                        left: 50%;
-                        transform: translateX(-50%);
-                        flex: none;
-                    }
                 }
                 @media (min-width: 1025px) {
                     .header-controls {
