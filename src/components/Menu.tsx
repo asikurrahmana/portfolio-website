@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useLocation } from 'react-router-dom';
-import HoverButton from './HoverButton';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 interface MenuProps {
     isOpen: boolean;
@@ -9,9 +8,34 @@ interface MenuProps {
     theme: 'light' | 'dark';
 }
 
+const SERVICE_MENU_ITEMS = [
+    'Local SEO',
+    'Google Business Profile Optimization',
+    'On-Page SEO',
+    'Off-Page SEO',
+    'Local Citations',
+    'Website Audit',
+    'Technical SEO',
+    'Keyword & Intent Strategy',
+    'AI Search & GEO Optimization',
+];
+
+const INDUSTRY_MENU_ITEMS = [
+    'Plumbing & HVAC',
+    'Roofing & Solar',
+    'Dental & Healthcare',
+    'Law Firms & Legal',
+    'Home Remodeling & Contractors',
+    'Auto Repair & Towing',
+    'Real Estate & Property',
+    'Restaurants & Hospitality',
+];
+
 const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
     const location = useLocation();
-    // Close menu on ESC key
+    const navigate = useNavigate();
+    const [openGroup, setOpenGroup] = useState<'services' | 'industries' | null>(null);
+
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape' && isOpen) {
@@ -22,18 +46,53 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [isOpen, onClose]);
 
+    const handleSectionNav = (sectionId: string) => {
+        onClose();
+        setOpenGroup(null);
+        if (location.pathname === '/') {
+            const el = document.getElementById(sectionId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            navigate('/');
+            setTimeout(() => {
+                const el = document.getElementById(sectionId);
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 350);
+        }
+    };
+
+    const linkStyle = (isActive: boolean): React.CSSProperties => ({
+        textDecoration: 'none',
+        color: isActive ? 'var(--accent-color)' : 'inherit',
+        fontSize: 'clamp(22px, 5vw, 28px)',
+        fontWeight: 500,
+        display: 'flex',
+        alignItems: 'baseline',
+        gap: '12px',
+        letterSpacing: '-0.02em',
+        fontFamily: 'var(--font-primary)',
+        padding: '8px 0',
+        background: 'transparent',
+        border: 'none',
+        cursor: 'pointer',
+        width: '100%',
+        textAlign: 'left',
+    });
+
     return (
         <AnimatePresence>
             {isOpen && (
-                <div style={{
-                    position: 'fixed',
-                    inset: 0,
-                    zIndex: 500,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-end',
-                    pointerEvents: 'none'
-                }}>
+                <div
+                    style={{
+                        position: 'fixed',
+                        inset: 0,
+                        zIndex: 500,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'flex-end',
+                        pointerEvents: 'none',
+                    }}
+                >
                     {/* Backdrop */}
                     <motion.div
                         initial={{ opacity: 0 }}
@@ -43,21 +102,23 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                         style={{
                             position: 'absolute',
                             inset: 0,
-                            backgroundColor: 'rgba(var(--bg-color-rgb), 0.6)',
+                            backgroundColor: 'rgba(var(--bg-color-rgb), 0.7)',
                             cursor: 'pointer',
-                            pointerEvents: 'auto'
+                            pointerEvents: 'auto',
                         }}
                     />
 
-                    {/* Menu Sidebar */}
+                    {/* Mobile Menu Drawer */}
                     <motion.div
                         initial={{ y: '-100%', opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         exit={{ y: '-100%', opacity: 0 }}
-                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                         className="menu-container"
                         style={{
-                            height: 'auto',
+                            width: '100%',
+                            maxHeight: '100svh',
+                            overflowY: 'auto',
                             backgroundColor: 'var(--bg-color)',
                             color: 'var(--text-color)',
                             position: 'relative',
@@ -65,134 +126,179 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                             display: 'flex',
                             flexDirection: 'column',
                             pointerEvents: 'auto',
-                            boxShadow: '0 20px 60px rgba(0,0,0,0.08)',
-                            paddingTop: 'var(--header-height)'
+                            boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
+                            padding: 'calc(var(--header-height, 70px) + 1.5rem) var(--section-px, 24px) 2.5rem',
+                            boxSizing: 'border-box',
                         }}
                     >
-                        {/* Directory Section */}
-                        <div style={{
-                            marginBottom: '40px',
-                            borderBottom: '1px solid var(--border-color)',
-                            paddingBottom: '40px',
-                            paddingTop: '32px'
-                        }}>
-
-                            <nav>
-                                <ul style={{
+                        <nav aria-label="Mobile Navigation">
+                            <ul
+                                style={{
                                     listStyle: 'none',
                                     padding: 0,
                                     margin: 0,
                                     display: 'flex',
                                     flexDirection: 'column',
-                                    gap: '4px'
-                                }}>
-                                    {[
-                                        { label: 'Home', path: '/', number: '01' },
-                                        { label: 'My Works', path: '/works', number: '02' },
-                                        { label: 'About', path: '/about', number: '03' },
-                                        { label: 'Skills', path: '/skills', number: '04' },
-                                        { label: 'Contact', path: '/contact', number: '05' }
-                                    ].map((item, index) => (
-                                        <motion.li
-                                            key={item.path}
-                                            initial={{ opacity: 0, x: 15 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            transition={{ delay: 0.2 + (index * 0.05) }}
-                                        >
-                                            <Link
-                                                to={item.path}
-                                                onClick={onClose}
-                                                style={{
-                                                    textDecoration: 'none',
-                                                    color: location.pathname === item.path ? 'var(--accent-color)' : 'inherit',
-                                                    fontSize: 'clamp(24px, 4vw, 32px)',
-                                                    fontWeight: 400,
-                                                    display: 'flex',
-                                                    alignItems: 'baseline',
-                                                    gap: '12px',
-                                                    letterSpacing: '-0.02em',
-                                                    transition: 'all 0.3s ease',
-                                                    fontFamily: 'var(--font-primary)',
-                                                    padding: '6px 0',
-                                                    paddingLeft: location.pathname === item.path ? '8px' : '0'
-                                                }}
-                                                onMouseEnter={(e: any) => {
-                                                    if (location.pathname !== item.path) {
-                                                        e.currentTarget.style.color = 'var(--accent-color)';
-                                                        e.currentTarget.style.paddingLeft = '8px';
-                                                    }
-                                                }}
-                                                onMouseLeave={(e: any) => {
-                                                    if (location.pathname !== item.path) {
-                                                        e.currentTarget.style.color = 'inherit';
-                                                        e.currentTarget.style.paddingLeft = '0';
-                                                    }
-                                                }}
+                                    gap: '4px',
+                                    borderBottom: '1px solid var(--border-color)',
+                                    paddingBottom: '1.5rem',
+                                }}
+                            >
+                                <li>
+                                    <Link to="/" onClick={onClose} style={linkStyle(location.pathname === '/')}>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>01</span>
+                                        Home
+                                    </Link>
+                                </li>
+
+                                <li>
+                                    <Link to="/about" onClick={onClose} style={linkStyle(location.pathname === '/about')}>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>02</span>
+                                        About
+                                    </Link>
+                                </li>
+
+                                {/* Services Accordion */}
+                                <li>
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpenGroup((prev) => (prev === 'services' ? null : 'services'))}
+                                        aria-expanded={openGroup === 'services'}
+                                        style={{ ...linkStyle(false), justifyContent: 'space-between' }}
+                                    >
+                                        <span style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
+                                            <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>03</span>
+                                            Services
+                                        </span>
+                                        <span style={{ fontSize: '16px', color: 'var(--accent-color)' }}>
+                                            {openGroup === 'services' ? '▴' : '▾'}
+                                        </span>
+                                    </button>
+                                    <AnimatePresence initial={false}>
+                                        {openGroup === 'services' && (
+                                            <motion.div
+                                                initial={{ height: 0, opacity: 0 }}
+                                                animate={{ height: 'auto', opacity: 1 }}
+                                                exit={{ height: 0, opacity: 0 }}
+                                                style={{ overflow: 'hidden', paddingLeft: '1.75rem', paddingBottom: '0.75rem' }}
                                             >
-                                                <span style={{ fontSize: '12px', fontWeight: 600, opacity: 0.3, fontFamily: 'monospace' }}>{item.number}</span>
-                                                {item.label}
-                                            </Link>
-                                        </motion.li>
-                                    ))}
-                                </ul>
-                            </nav>
-                        </div>
+                                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                                                    {SERVICE_MENU_ITEMS.map((item) => (
+                                                        <button
+                                                            key={item}
+                                                            type="button"
+                                                            onClick={() => handleSectionNav('services')}
+                                                            style={{
+                                                                background: 'transparent',
+                                                                border: 'none',
+                                                                color: 'var(--text-color)',
+                                                                opacity: 0.78,
+                                                                fontSize: '14px',
+                                                                textAlign: 'left',
+                                                                padding: '4px 0',
+                                                                cursor: 'pointer',
+                                                            }}
+                                                        >
+                                                            • {item}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+                                </li>
 
-                        {/* Social Section & CV */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-                            <div>
-                                <span style={{ fontSize: '10px', fontWeight: 800, opacity: 0.4, letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '24px', display: 'block' }}>Socials</span>
+                                {/* Industries Accordion */}
+                                <li>
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpenGroup((prev) => (prev === 'industries' ? null : 'industries'))}
+                                        aria-expanded={openGroup === 'industries'}
+                                        style={{ ...linkStyle(false), justifyContent: 'space-between' }}
+                                    >
+                                        <span style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
+                                            <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>04</span>
+                                            Industries
+                                        </span>
+                                        <span style={{ fontSize: '16px', color: 'var(--accent-color)' }}>
+                                            {openGroup === 'industries' ? '▴' : '▾'}
+                                        </span>
+                                    </button>
+                                    <AnimatePresence initial={false}>
+                                        {openGroup === 'industries' && (
+                                            <motion.div
+                                                initial={{ height: 0, opacity: 0 }}
+                                                animate={{ height: 'auto', opacity: 1 }}
+                                                exit={{ height: 0, opacity: 0 }}
+                                                style={{ overflow: 'hidden', paddingLeft: '1.75rem', paddingBottom: '0.75rem' }}
+                                            >
+                                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                                                    {INDUSTRY_MENU_ITEMS.map((item) => (
+                                                        <Link
+                                                            key={item}
+                                                            to="/contact"
+                                                            onClick={onClose}
+                                                            style={{
+                                                                color: 'var(--text-color)',
+                                                                opacity: 0.78,
+                                                                fontSize: '14px',
+                                                                textDecoration: 'none',
+                                                                padding: '4px 0',
+                                                            }}
+                                                        >
+                                                            • {item}
+                                                        </Link>
+                                                    ))}
+                                                </div>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+                                </li>
 
-                                <div style={{
-                                    display: 'flex',
-                                    flexDirection: 'row',
-                                    flexWrap: 'wrap',
-                                    gap: '32px',
-                                    fontSize: '14px',
-                                    fontWeight: 500
-                                }}>
-                                    {[
-                                        { name: 'Facebook', url: '#' },
-                                        { name: 'LinkedIn', url: '#' },
-                                        { name: 'GitHub', url: '#' }
-                                    ].map((social) => (
-                                        <a
-                                            key={social.name}
-                                            href={social.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            style={{ color: 'inherit', textDecoration: 'none', opacity: 0.7, transition: 'opacity 0.3s' }}
-                                            onMouseEnter={(e) => e.currentTarget.style.opacity = '1'}
-                                            onMouseLeave={(e) => e.currentTarget.style.opacity = '0.7'}
-                                        >
-                                            {social.name}
-                                        </a>
-                                    ))}
-                                </div>
+                                <li>
+                                    <Link to="/locations" onClick={onClose} style={linkStyle(location.pathname === '/locations')}>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>05</span>
+                                        Locations
+                                    </Link>
+                                </li>
 
-                            </div>
+                                <li>
+                                    <Link to="/works" onClick={onClose} style={linkStyle(location.pathname === '/works')}>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>06</span>
+                                        Case Studies
+                                    </Link>
+                                </li>
 
-                            {/* CV Download integrated into Menu */}
-                            <div>
-                                <HoverButton
-                                    href="/Asikur_Rahman_CV.pdf"
-                                    variant="outline"
-                                    download="Asikur_Rahman_CV.pdf"
-                                    className="menu-cv-button"
-                                    style={{ height: '50px', padding: '0 30px', borderColor: 'var(--border-color)', width: 'fit-content' }}
-                                >
-                                    <span style={{ fontSize: '12px', letterSpacing: '0.1em', fontWeight: 600 }}>
-                                        DOWNLOAD CV
-                                    </span>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: '12px' }}>
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                                        <polyline points="14 2 14 8 20 8"></polyline>
-                                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                                        <polyline points="10 9 9 9 8 9"></polyline>
-                                    </svg>
-                                </HoverButton>
-                            </div>
+                                <li>
+                                    <button type="button" onClick={() => handleSectionNav('gbp-ranking-guide')} style={linkStyle(false)}>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>07</span>
+                                        Blog
+                                    </button>
+                                </li>
+
+                                <li>
+                                    <Link to="/contact" onClick={onClose} style={linkStyle(location.pathname === '/contact')}>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>08</span>
+                                        Contact
+                                    </Link>
+                                </li>
+                            </ul>
+                        </nav>
+
+                        {/* Quick Contact inside Mobile Menu */}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', paddingTop: '1.5rem' }}>
+                            <a
+                                href="tel:01604567736"
+                                style={{ color: 'var(--accent-color)', textDecoration: 'none', fontWeight: 700, fontSize: '15px' }}
+                            >
+                                Phone: 01604567736
+                            </a>
+                            <a
+                                href="mailto:asikurrahmana608@gmail.com"
+                                style={{ color: 'var(--text-color)', textDecoration: 'none', opacity: 0.8, fontSize: '14px' }}
+                            >
+                                Email: asikurrahmana608@gmail.com
+                            </a>
                         </div>
                     </motion.div>
                 </div>
