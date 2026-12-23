@@ -7,6 +7,7 @@ const Services = lazy(() => import('../sections/Services'));
 const TechStack = lazy(() => import('../sections/TechStack'));
 const SelectedWorks = lazy(() => import('../sections/SelectedWorks'));
 const Testimonials = lazy(() => import('../sections/Testimonials'));
+const FAQ = lazy(() => import('../sections/FAQ'));
 const ExperienceEducation = lazy(() => import('../sections/ExperienceEducation'));
 const Contact = lazy(() => import('../sections/Contact'));
 const Footer = lazy(() => import('../sections/Footer'));
@@ -23,19 +24,19 @@ const Home: React.FC<HomeProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)' }}>
             <Helmet>
-                <title>Asikur Rahman | Digital Marketing, Website SEO & Local SEO Specialist</title>
-                <meta name="description" content="Asikur Rahman is a Digital Marketing, Website SEO, and Local SEO specialist helping businesses rank #1 on Google Search, dominate Google Maps 3-Pack, and scale qualified leads." />
-                <link rel="canonical" href="https://www.sohanux.com/" />
-                <meta property="og:url" content="https://www.sohanux.com/" />
+                <title>Asikur Rahan Asik | Local SEO Expert, Google Business Profile & Website SEO</title>
+                <meta name="description" content="Asikur Rahan Asik is a Local SEO Expert helping businesses rank in the Google Maps 3-Pack and Page 1 with Local SEO, Google Business Profile optimization, On-Page, Off-Page, and Local Citations." />
+                <link rel="canonical" href="https://www.localseoexpertpro.com/" />
+                <meta property="og:url" content="https://www.localseoexpertpro.com/" />
                 <meta name="twitter:card" content="summary_large_image" />
             </Helmet>
             <main id="main-content">
                 <Hero theme={theme} />
                 <Suspense fallback={<SectionFallback />}>
-                    <About theme={theme} />
+                    <Services theme={theme} />
                 </Suspense>
                 <Suspense fallback={<SectionFallback />}>
-                    <Services theme={theme} />
+                    <About theme={theme} />
                 </Suspense>
                 <Suspense fallback={<SectionFallback />}>
                     <TechStack />
@@ -45,6 +46,9 @@ const Home: React.FC<HomeProps> = ({ theme }) => {
                 </Suspense>
                 <Suspense fallback={<SectionFallback />}>
                     <Testimonials />
+                </Suspense>
+                <Suspense fallback={<SectionFallback />}>
+                    <FAQ />
                 </Suspense>
                 <Suspense fallback={<SectionFallback />}>
                     <ExperienceEducation />

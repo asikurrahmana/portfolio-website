@@ -282,7 +282,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                     boxSizing: 'border-box'
                                 }}>
                                     <span style={{ fontSize: '9px', fontWeight: 800, opacity: 0.3, letterSpacing: '0.2rem', textTransform: 'uppercase' }}>VOICE_CHANNEL</span>
-                                    <a href="tel:+88001887695162" style={{
+                                    <a href="tel:01604567736" style={{
                                         fontSize: 'clamp(1rem, 1.5vw, 1.2rem)',
                                         fontWeight: 700,
                                         color: '#ff4212',
@@ -290,7 +290,7 @@ const Contact: React.FC<ContactProps> = ({ hideExtras = false, variant = 'step' 
                                         letterSpacing: '-0.02em',
                                         marginTop: 'auto'
                                     }}>
-                                        +880 01887695162
+                                        01604567736
                                     </a>
                                 </div>
 

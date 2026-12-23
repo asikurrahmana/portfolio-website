@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 interface ServicesProps {
     theme: 'light' | 'dark';
@@ -8,293 +9,259 @@ interface ServicesProps {
 const services = [
     {
         num: '01',
-        title: 'DIGITAL MARKETING',
-        tag: 'Growth & Campaigns',
-        description: 'Building high-ROI full-funnel digital marketing campaigns that turn attention into qualified leads and revenue. From Meta & Google Ads to conversion-focused content and analytics.',
-        tools: ['Google Ads', 'Meta Ads', 'GA4 Analytics', 'Conversion Funnels', 'Content Strategy'],
+        title: 'Local SEO Services',
+        tag: 'Google Maps 3-Pack',
+        description:
+            'Rank in the top 3 Google Maps results when local customers search for your services. I build location-targeted landing pages, track geo-grid rankings, and align local signals to drive phone calls and foot traffic.',
+        deliverables: ['Google Maps 3-Pack', 'Service-Area Pages', 'Geo-Grid Tracking', 'Local Keyword Mapping'],
     },
     {
         num: '02',
-        title: 'WEBSITE SEO',
-        tag: 'Organic Search',
-        description: 'Engineering sustainable first-page rankings through deep technical audits, on-page optimization, Core Web Vitals tuning, schema markup, and high-authority link building.',
-        tools: ['Technical SEO', 'On-Page SEO', 'Ahrefs & Semrush', 'Search Console', 'Link Building'],
+        title: 'Google Business Profile Optimization',
+        tag: 'GBP Management',
+        description:
+            'Turn your Google Business Profile into a consistent lead channel. From category tuning and service menus to weekly GBP posts, Q&A, geo-tagged photos, suspension recovery, and review growth.',
+        deliverables: ['Category & Service Setup', 'Weekly GBP Posts', 'Review Velocity System', 'Spam & Duplicate Fixes'],
     },
     {
         num: '03',
-        title: 'LOCAL SEO',
-        tag: 'Maps & Geo-Growth',
-        description: 'Dominating Google Maps and the Local 3-Pack for service businesses. Optimizing Google Business Profiles, NAP citations, local landing pages, and review velocity to drive calls and visits.',
-        tools: ['Google Business Profile', 'Local Citations', 'Map Pack SEO', 'Geo-Grid Tracking', 'Review Growth'],
+        title: 'On-Page SEO Optimization',
+        tag: 'Search-Intent Copy',
+        description:
+            'Make every page easy for Google to understand and easy for visitors to trust. Clean H1-H3 structure, high-CTR title tags and meta descriptions, smart internal linking, and intent-focused content.',
+        deliverables: ['Title & Meta Tags', 'Heading Hierarchy', 'Internal Linking', 'Content Optimization'],
+    },
+    {
+        num: '04',
+        title: 'Off-Page SEO & Link Building',
+        tag: 'Authority & Trust',
+        description:
+            'Earn safe, white-hat backlinks and brand mentions that raise your domain authority. Outrank entrenched competitors with niche guest outreach, local PR, and competitor backlink gap execution.',
+        deliverables: ['White-Hat Backlinks', 'Niche Guest Outreach', 'Brand Mentions', 'Backlink Gap Audit'],
+    },
+    {
+        num: '05',
+        title: 'Local Citations & NAP Cleanup',
+        tag: 'Directory Accuracy',
+        description:
+            'Fix inconsistent business names, addresses, and phone numbers across the web. I audit existing listings, suppress duplicates, and build accurate NAP citations on high-trust local and niche directories.',
+        deliverables: ['NAP Consistency Audit', 'Duplicate Removal', 'Top Local Directories', 'Industry Citations'],
+    },
+    {
+        num: '06',
+        title: 'Technical SEO & AI Search (GEO)',
+        tag: 'Google & AI Overviews',
+        description:
+            'Prepare your site for both traditional Google Search and AI assistants like ChatGPT, Perplexity, and Google AI Overviews. Fast Core Web Vitals, clean Schema.org markup, and crawlable architecture.',
+        deliverables: ['Schema.org JSON-LD', 'Core Web Vitals', 'Crawl & Index Fixes', 'AI Search Readiness'],
+    },
+    {
+        num: '07',
+        title: 'Full SEO Audit & Growth Roadmap',
+        tag: '90-Day Action Plan',
+        description:
+            'Get a clear, plain-English 50-point audit of your website and Google Business Profile before investing in monthly SEO. Includes a prioritized 90-day roadmap and GA4 call/lead tracking setup.',
+        deliverables: ['50-Point Site Audit', '90-Day SEO Roadmap', 'GA4 & GSC Setup', 'Monthly ROI Reporting'],
     },
 ];
 
 const Services: React.FC<ServicesProps> = () => {
-    const [activeIndex, setActiveIndex] = useState(0);
-    const activeService = services[activeIndex];
-
     return (
-        <section id="services" style={{ backgroundColor: 'var(--bg-color)', position: 'relative', zIndex: 2 }}>
+        <section
+            id="services"
+            style={{
+                backgroundColor: 'var(--bg-color)',
+                color: 'var(--text-color)',
+                position: 'relative',
+                zIndex: 2,
+                padding: 'clamp(4rem, 8vw, 7rem) 0',
+            }}
+        >
             <div className="container">
+                {/* Section Header */}
+                <div
+                    style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-end',
+                        gap: '1.5rem',
+                        marginBottom: 'clamp(2.5rem, 5vw, 4rem)',
+                    }}
+                >
+                    <div>
+                        <motion.div
+                            initial={{ opacity: 0, y: 10 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}
+                        >
+                            <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
+                            <span
+                                style={{
+                                    fontSize: '10px',
+                                    fontWeight: 800,
+                                    letterSpacing: '0.3em',
+                                    opacity: 0.7,
+                                    textTransform: 'uppercase',
+                                }}
+                            >
+                                01 / SEO SERVICES
+                            </span>
+                        </motion.div>
 
-                {/* ── Section Header ──────────────────────────────────────── */}
-                <div style={{ marginBottom: 'clamp(1.5rem, 3vw, 2.5rem)' }}>
-                    <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}
-                    >
-                        <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.3em', opacity: 0.7, textTransform: 'uppercase' }}>
-                            02 / CAPABILITIES
-                        </span>
-                    </motion.div>
+                        <motion.h2
+                            initial={{ opacity: 0, y: 18 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                            style={{
+                                fontSize: 'clamp(2rem, 5vw, 4.2rem)',
+                                fontWeight: 800,
+                                lineHeight: 0.95,
+                                letterSpacing: '-0.04em',
+                                textTransform: 'uppercase',
+                                margin: 0,
+                            }}
+                        >
+                            Local &amp; Website<br />
+                            <span style={{ color: 'var(--accent-color)' }}>SEO Services.</span>
+                        </motion.h2>
+                    </div>
 
-                    <motion.h2
-                        initial={{ opacity: 0, y: 18 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    <p
                         style={{
-                            fontSize: 'clamp(2.2rem, 6vw, 5rem)',
-                            fontWeight: 800,
-                            lineHeight: 0.9,
-                            letterSpacing: '-0.04em',
-                            textTransform: 'uppercase',
+                            maxWidth: '420px',
+                            fontSize: '0.98rem',
+                            lineHeight: 1.6,
+                            fontWeight: 300,
+                            opacity: 0.75,
                             margin: 0,
                         }}
                     >
-                        Core<br />
-                        <span style={{ color: 'var(--accent-color)' }}>Services.</span>
-                    </motion.h2>
+                        Every service is tailored to real buyer search intent—built to win Google Maps 3-Pack spots,
+                        organic Page-1 rankings, and AI Search recommendations.
+                    </p>
                 </div>
 
-                {/* ── DESKTOP/TABLET INTERACTIVE LAYOUT ────────────────────────────── */}
-                <div className="services-desktop-layout">
-                    {/* BIG CARD (Detail Focus) */}
-                    <div style={{
-                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                        minHeight: '520px',
-                        marginBottom: '2rem',
-                        padding: 'clamp(2rem, 5vw, 6rem)',
-                        position: 'relative',
-                        overflow: 'hidden',
-                        display: 'flex',
-                        alignItems: 'center'
-                    }}>
-                        <AnimatePresence mode="wait">
-                            <motion.div
-                                key={activeIndex}
-                                initial={{ opacity: 0, y: 15 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -10 }}
-                                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                                style={{ maxWidth: '850px', zIndex: 2, width: '100%' }}
-                            >
-                                <span style={{
-                                    fontSize: '11px',
-                                    fontWeight: 800,
-                                    color: 'var(--accent-color)',
-                                    letterSpacing: '0.35em',
-                                    textTransform: 'uppercase',
-                                    display: 'block',
-                                    marginBottom: '1.5rem'
-                                }}>
-                                    {activeService.tag} // {activeService.num}
-                                </span>
-
-                                <div style={{ minHeight: 'clamp(5rem, 10vw, 10rem)', display: 'flex', alignItems: 'flex-start' }}>
-                                    <h3 style={{
-                                        fontSize: 'clamp(2.5rem, 5vw, 5rem)',
-                                        fontWeight: 900,
-                                        lineHeight: 0.9,
-                                        margin: 0,
-                                        letterSpacing: '-0.05em',
-                                        textTransform: 'uppercase'
-                                    }}>
-                                        {activeService.title}
-                                    </h3>
-                                </div>
-
-                                <p style={{
-                                    fontSize: '1.1rem',
-                                    lineHeight: 1.6,
-                                    opacity: 0.6,
-                                    fontWeight: 300,
-                                    maxWidth: '600px',
-                                    margin: '2rem 0 3rem'
-                                }}>
-                                    {activeService.description}
-                                </p>
-
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
-                                    {activeService.tools.map(tool => (
-                                        <span key={tool} style={{
-                                            fontSize: '9px',
-                                            fontWeight: 800,
-                                            opacity: 0.4,
-                                            letterSpacing: '0.15em',
-                                            border: '1px solid var(--border-color)',
-                                            padding: '5px 12px',
-                                            textTransform: 'uppercase'
-                                        }}>
-                                            {tool}
-                                        </span>
-                                    ))}
-                                </div>
-                            </motion.div>
-                        </AnimatePresence>
-
-                        {/* Industrial Watermark */}
-                        <div style={{
-                            position: 'absolute',
-                            right: '-5%',
-                            bottom: '-10%',
-                            fontSize: 'min(30vw, 400px)',
-                            fontWeight: 900,
-                            opacity: 0.02,
-                            lineHeight: 1,
-                            pointerEvents: 'none'
-                        }}>
-                            {activeService.num}
-                        </div>
-                    </div>
-
-                    {/* SELECTOR GRID (4 Cards) */}
-                    <div style={{
+                {/* Scannable Service Card Grid */}
+                <div
+                    style={{
                         display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-                        gap: '1px',
-                        backgroundColor: 'var(--border-color)',
-                        border: '1px solid var(--border-color)'
-                    }}>
-                        {services.map((service, index) => {
-                            const isActive = activeIndex === index;
-                            return (
-                                <motion.div
-                                    key={service.num}
-                                    onMouseEnter={() => setActiveIndex(index)}
-                                    animate={{
-                                        backgroundColor: isActive ? 'var(--accent-color)' : 'var(--bg-color)',
-                                        color: isActive ? '#fff' : 'var(--text-color)'
-                                    }}
-                                    transition={{ duration: 0.3 }}
-                                    style={{
-                                        padding: '2.5rem 2rem',
-                                        cursor: 'pointer',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        justifyContent: 'space-between',
-                                        minHeight: '220px'
-                                    }}
-                                >
-                                    <span style={{ fontSize: '12px', fontWeight: 800, opacity: isActive ? 0.7 : 0.2 }}>{service.num}</span>
-                                    <div style={{ minHeight: '2.8rem', display: 'flex', alignItems: 'flex-end' }}>
-                                        <h4 style={{
-                                            fontSize: '1.05rem',
-                                            fontWeight: 800,
-                                            margin: 0,
-                                            lineHeight: 1.2,
-                                            textTransform: 'uppercase',
-                                            letterSpacing: '-0.02em',
-                                            width: '100%'
-                                        }}>
-                                            {service.title}
-                                        </h4>
-                                    </div>
-                                </motion.div>
-                            );
-                        })}
-                    </div>
-                </div>
-
-                {/* ── MOBILE FULLY OPEN LAYOUT ────────────────────────────── */}
-                <div className="services-mobile-layout" style={{ display: 'none', flexDirection: 'column', gap: '2rem' }}>
-                    {services.map((service) => (
-                        <div
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                        gap: '1.5rem',
+                    }}
+                >
+                    {services.map((service, idx) => (
+                        <motion.article
                             key={service.num}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, amount: 0.15 }}
+                            transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
                             style={{
+                                border: '1px solid var(--border-color)',
                                 backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                padding: '2.5rem 1.5rem',
-                                borderLeft: '3px solid var(--accent-color)',
+                                padding: 'clamp(1.75rem, 3vw, 2.25rem)',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '1.1rem',
                                 position: 'relative',
-                                overflow: 'hidden'
                             }}
                         >
-                            <span style={{
-                                fontSize: '10px',
-                                fontWeight: 800,
-                                color: 'var(--accent-color)',
-                                letterSpacing: '0.2rem',
-                                textTransform: 'uppercase',
-                                display: 'block',
-                                marginBottom: '1rem'
-                            }}>
-                                {service.tag} // {service.num}
-                            </span>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span
+                                    style={{
+                                        fontSize: '10px',
+                                        fontWeight: 800,
+                                        letterSpacing: '0.22em',
+                                        color: 'var(--accent-color)',
+                                        textTransform: 'uppercase',
+                                    }}
+                                >
+                                    {service.tag}
+                                </span>
+                                <span style={{ fontSize: '12px', fontWeight: 800, opacity: 0.35 }}>
+                                    {service.num}
+                                </span>
+                            </div>
 
-                            <h3 style={{
-                                fontSize: '1.8rem',
-                                fontWeight: 800,
-                                lineHeight: 1.1,
-                                margin: '0 0 1.2rem',
-                                textTransform: 'uppercase',
-                                letterSpacing: '-0.02em'
-                            }}>
+                            <h3
+                                style={{
+                                    fontSize: 'clamp(1.25rem, 2vw, 1.5rem)',
+                                    fontWeight: 800,
+                                    lineHeight: 1.2,
+                                    letterSpacing: '-0.02em',
+                                    margin: 0,
+                                }}
+                            >
                                 {service.title}
                             </h3>
 
-                            <p style={{
-                                fontSize: '1rem',
-                                lineHeight: 1.6,
-                                opacity: 0.6,
-                                fontWeight: 300,
-                                marginBottom: '2rem'
-                            }}>
+                            <p
+                                style={{
+                                    fontSize: '0.95rem',
+                                    lineHeight: 1.65,
+                                    fontWeight: 300,
+                                    opacity: 0.78,
+                                    margin: 0,
+                                    flex: 1,
+                                }}
+                            >
                                 {service.description}
                             </p>
 
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
-                                {service.tools.map(tool => (
-                                    <span key={tool} style={{
-                                        fontSize: '8px',
-                                        fontWeight: 800,
-                                        opacity: 0.4,
-                                        letterSpacing: '0.1em',
-                                        border: '1px solid var(--border-color)',
-                                        padding: '4px 10px',
-                                        textTransform: 'uppercase'
-                                    }}>
-                                        {tool}
+                            <div
+                                style={{
+                                    display: 'flex',
+                                    flexWrap: 'wrap',
+                                    gap: '0.45rem',
+                                    paddingTop: '0.75rem',
+                                    borderTop: '1px solid var(--border-color)',
+                                }}
+                            >
+                                {service.deliverables.map((item) => (
+                                    <span
+                                        key={item}
+                                        style={{
+                                            fontSize: '10px',
+                                            fontWeight: 700,
+                                            letterSpacing: '0.08em',
+                                            padding: '4px 9px',
+                                            border: '1px solid var(--border-color)',
+                                            opacity: 0.75,
+                                            textTransform: 'uppercase',
+                                        }}
+                                    >
+                                        {item}
                                     </span>
                                 ))}
                             </div>
-
-                            {/* Faded background number */}
-                            <div style={{
-                                position: 'absolute',
-                                right: '-5%',
-                                bottom: '-5%',
-                                fontSize: '100px',
-                                fontWeight: 900,
-                                opacity: 0.02,
-                                lineHeight: 1,
-                                pointerEvents: 'none'
-                            }}>
-                                {service.num}
-                            </div>
-                        </div>
+                        </motion.article>
                     ))}
                 </div>
 
-                <style>{`
-                    @media (max-width: 768px) {
-                        .services-desktop-layout { display: none !important; }
-                        .services-mobile-layout { display: flex !important; }
-                    }
-                `}</style>
-
+                {/* Bottom CTA */}
+                <div style={{ marginTop: '2.5rem', display: 'flex', justifyContent: 'flex-start' }}>
+                    <Link
+                        to="/contact"
+                        style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.6rem',
+                            padding: '0.9rem 1.6rem',
+                            border: '1px solid var(--accent-color)',
+                            color: 'var(--accent-color)',
+                            fontSize: '12px',
+                            fontWeight: 800,
+                            letterSpacing: '0.14em',
+                            textTransform: 'uppercase',
+                            textDecoration: 'none',
+                        }}
+                    >
+                        Request a Custom SEO Plan ↗
+                    </Link>
+                </div>
             </div>
         </section>
     );

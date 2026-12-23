@@ -86,7 +86,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                     zIndex: 0
                 }}
             >
-                ASIKUR RAHMAN
+                ASIKUR RAHAN ASIK
             </motion.div>
 
             <div className="container" style={{
@@ -192,7 +192,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                     <motion.div className="footer-grid-item" variants={itemVariants}>
                         <h4 className="footer-grid-title" style={{ fontSize: '11px', fontWeight: 600, opacity: 0.4, marginBottom: '1.5rem', letterSpacing: '0.15em' }}>SERVICES</h4>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem', opacity: 0.9, alignItems: 'inherit' }}>
-                            {['UX / UI Design', 'Visual Identity', 'Web Engineering', 'Interaction Design'].map((s) => (
+                            {['Local SEO', 'Google Business Profile', 'On-Page & Off-Page SEO', 'Local Citations'].map((s) => (
                                 <span key={s} style={{ fontSize: '14px', fontWeight: 400 }}>{s}</span>
                             ))}
                         </div>
@@ -275,11 +275,25 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
 
                     <motion.div className="footer-grid-item" variants={itemVariants}>
                         <h4 className="footer-grid-title" style={{ fontSize: '11px', fontWeight: 600, opacity: 0.4, marginBottom: '1.5rem', letterSpacing: '0.15em' }}>OFFICE</h4>
-                        <p style={{ fontSize: '14px', opacity: 0.9, lineHeight: 1.6 }}>
+                        <p style={{ fontSize: '14px', opacity: 0.9, lineHeight: 1.6, margin: 0 }}>
                             Dhaka, Bangladesh<br />
                             Remote Globally<br />
                             GMT+6
                         </p>
+                        <a
+                            href="tel:01604567736"
+                            style={{
+                                display: 'inline-block',
+                                marginTop: '0.75rem',
+                                fontSize: '14px',
+                                fontWeight: 600,
+                                color: '#ff4212',
+                                textDecoration: 'none',
+                                letterSpacing: '0.02em',
+                            }}
+                        >
+                            01604567736
+                        </a>
                     </motion.div>
                 </motion.div>
 
@@ -329,7 +343,7 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                         }}>
 
                             <div style={{ opacity: 0.4, fontSize: '10px', letterSpacing: '0.05em' }}>
-                                @2026 ASIKUR RAHMAN. ALL RIGHTS RESERVED.
+                                @2026 ASIKUR RAHAN ASIK. ALL RIGHTS RESERVED.
                             </div>
                         </div>
 

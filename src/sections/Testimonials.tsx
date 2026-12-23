@@ -8,17 +8,17 @@ const testimonials = [
     {
         id: '01',
         quote:
-            "Working with Asikur Rahman transformed our search visibility. Within 4 months of his Website SEO roadmap, our organic traffic jumped 240% and high-intent leads started coming in every single week.",
+            "Asikur Rahan Asik took our Google Business Profile from page 3 straight into the Map Pack across our main service areas. Phone calls started picking up by week six, and we now get steady local leads without spending extra on ads.",
         name: 'Marcus Ellis',
-        role: 'Founder',
-        company: 'Apex Home Services',
+        role: 'Owner',
+        company: 'Apex Plumbing & Heating',
         initial: 'M',
         rating: 5,
     },
     {
         id: '02',
         quote:
-            "Asikur Rahman took our Google Business Profile from page 3 straight into the Local 3-Pack across our entire service area. Phone calls and direction requests doubled in under 90 days.",
+            "We had messy citations and duplicate listings hurting our clinic's visibility. Asikur cleaned up every NAP record, rebuilt our service pages with proper On-Page SEO, and our appointment bookings doubled in three months.",
         name: 'Priya Sharma',
         role: 'Operations Director',
         company: 'Metro Dental Care',
@@ -28,21 +28,31 @@ const testimonials = [
     {
         id: '03',
         quote:
-            "His Digital Marketing strategy cut our cost-per-lead by 42% while scaling monthly conversions. Every campaign is backed by clean GA4 tracking and clear weekly reporting.",
-        name: 'Lena Hoffmann',
-        role: 'Co-founder',
-        company: 'Nordic Wellness Co.',
-        initial: 'L',
+            "What stood out with Asikur Rahan Asik was how clear everything felt. No confusing jargon—just a solid audit, clean technical fixes, and real Off-Page links that pushed our top 12 keywords onto Page 1.",
+        name: 'David Chen',
+        role: 'Managing Partner',
+        company: 'Crestline Roofing & Solar',
+        initial: 'D',
         rating: 5,
     },
     {
         id: '04',
         quote:
-            "Rarely do you find someone who masters both Technical Website SEO and Local SEO. Asikur fixed our crawl issues, rebuilt our local landing pages, and delivered our highest-revenue quarter ever.",
-        name: 'David Chen',
-        role: 'Managing Partner',
-        company: 'Crestline Roofing & Solar',
-        initial: 'D',
+            "Our website barely showed up for local searches before we hired Asikur. After his Local SEO and schema work, we started appearing in both Google Maps and AI search recommendations for our city.",
+        name: 'Sarah Jenkins',
+        role: 'Founder',
+        company: 'Oakridge Family Law',
+        initial: 'S',
+        rating: 5,
+    },
+    {
+        id: '05',
+        quote:
+            "Honest reporting, fast communication, and zero fluff. Every month we saw exactly which citations were built, what On-Page updates went live, and how many real customer calls came from Google.",
+        name: 'Lena Hoffmann',
+        role: 'Co-Founder',
+        company: 'Nordic Wellness Studio',
+        initial: 'L',
         rating: 5,
     },
 ];

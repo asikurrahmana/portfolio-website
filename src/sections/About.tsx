@@ -359,10 +359,10 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
     };
 
     const processSteps = [
-        { id: '01', title: 'AUDIT & RESEARCH', desc: 'Deep-diving into your website health, competitor rankings, keyword gaps, and local market demand to build a clear roadmap.', icon: <IconDiscovery /> },
-        { id: '02', title: 'STRATEGY BLUEPRINT', desc: 'Mapping high-intent keywords, technical SEO fixes, Google Business Profile signals, and full-funnel ad campaigns.', icon: <IconArchitecture /> },
-        { id: '03', title: 'EXECUTION & CAMPAIGNS', desc: 'Implementing on-page & technical SEO, local citations, and targeted digital marketing campaigns built to convert.', icon: <IconEngineering /> },
-        { id: '04', title: 'SCALE & REPORTING', desc: 'Tracking rankings, map-pack visibility, leads, and ROAS every week to continuously optimize and compound your growth.', icon: <IconOptimization /> }
+        { id: '01', title: 'AUDIT & DISCOVERY', desc: 'Reviewing your website crawl health, Google Business Profile signals, NAP citations, and local competitors to see why customers are finding them first.', icon: <IconDiscovery /> },
+        { id: '02', title: 'ON-PAGE & GBP FIXES', desc: 'Optimizing service pages for real buyer intent, fixing heading and meta structure, and tuning your Google Business Profile categories and services.', icon: <IconArchitecture /> },
+        { id: '03', title: 'CITATIONS & AUTHORITY', desc: 'Building consistent local citations across trusted directories, cleaning duplicate listings, and earning relevant off-page links that raise domain trust.', icon: <IconEngineering /> },
+        { id: '04', title: 'AI SEARCH & REPORTING', desc: 'Structuring schema and FAQ content for Google AI Overviews and ChatGPT while tracking real calls, map views, and leads every month.', icon: <IconOptimization /> }
     ];
 
     return (
@@ -400,10 +400,10 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 opacity: 0.6
                             }}
                         >
-                            01 / THE STRATEGIST
+                            02 / WHY WORK WITH ASIKUR RAHAN ASIK
                         </motion.span>
 
-                        <AnimatedHeading text="Turning Search Visibility into Measurable Growth." />
+                        <AnimatedHeading text="Built for Google Rankings, AI Search & Real Leads." />
                     </motion.div>
 
                     <motion.div
@@ -413,76 +413,7 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                         variants={containerVariants}
                         className="about-content-side"
                     >
-
-                        {/* Portrait Image Integration */}
-                        <motion.div
-                            variants={itemVariants}
-                            className="about-portrait-wrapper"
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center'
-                            }}
-                        >
-                            <motion.img
-                                src="/asikur-portrait.webp"
-                                alt="Asikur Rahman Portrait"
-                                width="650"
-                                height="650"
-                                loading="lazy"
-                                initial={{ scale: 1.1, filter: 'grayscale(1) brightness(0.4)' }}
-                                whileInView={{
-                                    scale: 1,
-                                    filter: theme === 'dark' ? 'grayscale(0.5) brightness(0.9) contrast(1.1)' : 'grayscale(0.3) brightness(1) contrast(1)'
-                                }}
-                                transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
-                                style={{
-                                    width: 'calc(100% + 4px)',
-                                    height: 'calc(100% + 4px)',
-                                    marginLeft: '-2px',
-                                    marginTop: '-2px',
-                                    objectFit: 'cover',
-                                    objectPosition: 'top center',
-                                }}
-                                whileHover={{ scale: 1.05 }}
-                            />
-
-                            {/* Creative Overlay Grid */}
-                            <div style={{
-                                position: 'absolute',
-                                inset: '3px',
-                                backgroundImage: `radial-gradient(circle, rgba(var(--text-color-rgb), 0.1) 1px, transparent 1px)`,
-                                backgroundSize: '30px 30px',
-                                opacity: 0.3,
-                                pointerEvents: 'none',
-                                zIndex: 2
-                            }} />
-
-                            {/* Cinematic Overlay */}
-                            <div style={{
-                                position: 'absolute',
-                                inset: '-2px',
-                                background: 'linear-gradient(to bottom, transparent 50%, var(--bg-color))',
-                                pointerEvents: 'none',
-                                zIndex: 4
-                            }} />
-
-                            {/* Decorative Label */}
-                            <div style={{
-                                position: 'absolute',
-                                bottom: 'var(--section-px, 20px)',
-                                left: 'var(--section-px, 20px)',
-                                fontSize: '10px',
-                                letterSpacing: '0.3em',
-                                color: '#ff4212',
-                                fontWeight: 600,
-                                zIndex: 5,
-                                textTransform: 'uppercase'
-                            }}>
-                                ASIKUR RAHMAN
-                            </div>                        </motion.div>
-
-                        {/* Relocated Intro Paragraph */}
+                        {/* Intro Narrative */}
                         <motion.p
                             variants={itemVariants}
                             style={{
@@ -494,7 +425,7 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 opacity: 0.9
                             }}
                         >
-                            I am <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Asikur Rahman</span>, a <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Digital Marketing, Website SEO & Local SEO Specialist</span> dedicated to helping businesses dominate search engines and turn organic traffic into loyal customers.
+                            Most businesses don&apos;t have a service problem—they have a visibility problem. I&apos;m <span style={{ color: 'var(--accent-color)', fontWeight: 700 }}>Asikur Rahan Asik</span>, a <span style={{ color: 'var(--accent-color)', fontWeight: 600 }}>Local SEO &amp; Website SEO Specialist</span> helping local companies earn Page-1 rankings and steady phone calls.
                         </motion.p>
 
                         <motion.p
@@ -507,7 +438,7 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 opacity: 0.9
                             }}
                         >
-                            From technical site audits and high-intent keyword blueprints to <span style={{ fontWeight: 600 }}>Google Business Profile & Map Pack dominance</span>, my mission is simple: deliver predictable, transparent, and compounding ROI.
+                            Instead of chasing vanity traffic, I focus on what brings paying customers: <span style={{ fontWeight: 600 }}>Google Business Profile optimization</span>, clean local citations, search-intent On-Page SEO, and trustworthy Off-Page authority.
                         </motion.p>
 
                         <motion.p
@@ -520,8 +451,7 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                                 opacity: 0.7
                             }}
                         >
-                            Specializing in <span style={{ color: 'var(--accent-color)' }}>Digital Marketing</span>, <span style={{ color: 'var(--accent-color)' }}>Website SEO</span>, and
-                            <span style={{ color: 'var(--accent-color)' }}> Local SEO</span>, I build search-first growth systems that outrank competitors and bring qualified leads every day.
+                            Every site I work on is structured for both traditional <span style={{ color: 'var(--accent-color)' }}>Google Search</span> and modern <span style={{ color: 'var(--accent-color)' }}>AI Search</span> (Google AI Overviews, ChatGPT, and Perplexity), so your business stays visible however people search.
                         </motion.p>
 
                         <motion.div
@@ -534,21 +464,21 @@ const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats 
                             }}
                         >
                             <div>
-                                <h4 style={{ fontSize: '11px', fontWeight: 600, marginBottom: '1rem', opacity: 0.9, letterSpacing: '0.1em' }}>EXPERTISE</h4>
+                                <h4 style={{ fontSize: '11px', fontWeight: 600, marginBottom: '1rem', opacity: 0.9, letterSpacing: '0.1em' }}>CORE SERVICES</h4>
                                 <ul style={{ listStyle: 'none', padding: 0, fontSize: '13px', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                                    <li>DIGITAL MARKETING</li>
-                                    <li>WEBSITE SEO (ON & OFF-PAGE)</li>
-                                    <li>LOCAL SEO & MAP PACK</li>
-                                    <li>PAID ADS & CONVERSION</li>
+                                    <li>LOCAL SEO &amp; MAP PACK</li>
+                                    <li>GOOGLE BUSINESS PROFILE</li>
+                                    <li>ON-PAGE &amp; OFF-PAGE SEO</li>
+                                    <li>LOCAL CITATIONS &amp; AI SEARCH</li>
                                 </ul>
                             </div>
                             <div>
-                                <h4 style={{ fontSize: '11px', fontWeight: 600, marginBottom: '1rem', opacity: 0.9, letterSpacing: '0.1em' }}>FOCUS</h4>
+                                <h4 style={{ fontSize: '11px', fontWeight: 600, marginBottom: '1rem', opacity: 0.9, letterSpacing: '0.1em' }}>CLIENT PROMISE</h4>
                                 <ul style={{ listStyle: 'none', padding: 0, fontSize: '13px', opacity: 0.7, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                                    <li>FIRST-PAGE RANKINGS</li>
-                                    <li>QUALIFIED LEAD FLOW</li>
-                                    <li>GOOGLE BUSINESS GROWTH</li>
-                                    <li>MEASURABLE ROI</li>
+                                    <li>100% WHITE-HAT METHODS</li>
+                                    <li>REAL CALLS &amp; LEAD TRACKING</li>
+                                    <li>CLEAR MONTHLY REPORTING</li>
+                                    <li>NO LONG-TERM LOCK-IN</li>
                                 </ul>
                             </div>
                         </motion.div>
