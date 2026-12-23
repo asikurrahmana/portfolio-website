@@ -334,7 +334,7 @@ interface AboutProps {
     showStats?: boolean;
 }
 
-const About: React.FC<AboutProps> = ({ theme, showMethodology = true, showStats = true }) => {
+const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true }) => {
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
