@@ -38,6 +38,24 @@ const faqs: FAQItem[] = [
         answer:
             'No. Every engagement starts with a clear audit and 90-day roadmap, with transparent monthly reporting on rankings, map calls, and organic leads. You stay because the work delivers real ROI, not because of a lock-in contract.',
     },
+    {
+        id: '06',
+        question: 'How long does it take to rank a website on Page 1 of Google?',
+        answer:
+            'Most websites see early ranking movement within 60 to 90 days after Technical SEO fixes and On-Page optimization go live, while competitive commercial keywords typically reach Page 1 within 3 to 6 months through steady Off-Page authority and content optimization.',
+    },
+    {
+        id: '07',
+        question: 'What actually improves website ranking on Google Search?',
+        answer:
+            'Sustainable website ranking comes from four pillars working together: a clean Technical SEO foundation (fast Core Web Vitals, proper indexing), search-intent On-Page SEO, consistent Local Citations, and trustworthy Off-Page backlinks from relevant sites.',
+    },
+    {
+        id: '08',
+        question: 'Why start with a Website Audit before building backlinks?',
+        answer:
+            'Sending backlinks to a slow website with crawl errors, duplicate pages, or weak heading structure wastes budget. A 50-point Website Audit fixes technical and on-page leaks first so every new link and citation delivers maximum ranking lift.',
+    },
 ];
 
 const FAQ: React.FC = () => {

@@ -123,6 +123,50 @@ const testimonials: ReviewItem[] = [
         initial: 'O',
         rating: 5,
     },
+    {
+        id: '11',
+        quote:
+            "Our website was stuck on page 4 for our main service terms. After Asikur rebuilt our On-Page structure, fixed internal linking, and added clean schema markup, we broke into the top 5 on Google Search.",
+        name: 'Kevin Morales',
+        role: 'Operations Manager',
+        company: 'Morales HVAC & Cooling',
+        service: 'Website Ranking & On-Page',
+        initial: 'K',
+        rating: 5,
+    },
+    {
+        id: '12',
+        quote:
+            "We hired Asikur Rahan Asik to fix indexation bloat and duplicate pages that were holding back our domain. His Technical SEO cleanup lifted our overall organic impressions by 220% in ten weeks.",
+        name: 'Claire Bennett',
+        role: 'Co-Founder',
+        company: 'Bennett Legal Group',
+        service: 'Technical SEO & Indexing',
+        initial: 'C',
+        rating: 5,
+    },
+    {
+        id: '13',
+        quote:
+            "His keyword research showed us high-intent service phrases our competitors completely ignored. Within three months, those new landing pages became our top source of inbound quote requests.",
+        name: 'Nathaniel Price',
+        role: 'Owner',
+        company: 'Price Tree & Landscape',
+        service: 'Keyword Strategy & SEO',
+        initial: 'N',
+        rating: 5,
+    },
+    {
+        id: '14',
+        quote:
+            "Transparent work from day one. Asikur combined a full Website Audit with steady Off-Page authority building, and we now rank on Page 1 across both organic search and Google Maps.",
+        name: 'Amira Hassan',
+        role: 'Director',
+        company: 'ClearView Optometry',
+        service: 'Website Audit & Off-Page SEO',
+        initial: 'A',
+        rating: 5,
+    },
 ];
 
 const Testimonials: React.FC = () => {
