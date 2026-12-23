@@ -1,17 +1,26 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
-import 'swiper/css';
+import { motion, AnimatePresence } from 'framer-motion';
 
-const testimonials = [
+interface ReviewItem {
+    id: string;
+    quote: string;
+    name: string;
+    role: string;
+    company: string;
+    service: string;
+    initial: string;
+    rating: number;
+}
+
+const testimonials: ReviewItem[] = [
     {
         id: '01',
         quote:
-            "Asikur Rahan Asik took our Google Business Profile from page 3 straight into the Map Pack across our main service areas. Phone calls started picking up by week six, and we now get steady local leads without spending extra on ads.",
+            "Asikur Rahan Asik took our Google Business Profile from page 3 straight into the Map Pack across our main service areas. Phone calls started picking up by week six, and we now get steady local leads every week.",
         name: 'Marcus Ellis',
         role: 'Owner',
         company: 'Apex Plumbing & Heating',
+        service: 'Google Business Profile',
         initial: 'M',
         rating: 5,
     },
@@ -22,16 +31,18 @@ const testimonials = [
         name: 'Priya Sharma',
         role: 'Operations Director',
         company: 'Metro Dental Care',
+        service: 'Local Citations & On-Page',
         initial: 'P',
         rating: 5,
     },
     {
         id: '03',
         quote:
-            "What stood out with Asikur Rahan Asik was how clear everything felt. No confusing jargon—just a solid audit, clean technical fixes, and real Off-Page links that pushed our top 12 keywords onto Page 1.",
+            "What stood out with Asikur Rahan Asik was how clear everything felt. No confusing jargon—just a solid website audit, clean technical fixes, and real Off-Page links that pushed our top 12 keywords onto Page 1.",
         name: 'David Chen',
         role: 'Managing Partner',
         company: 'Crestline Roofing & Solar',
+        service: 'Technical & Off-Page SEO',
         initial: 'D',
         rating: 5,
     },
@@ -42,6 +53,7 @@ const testimonials = [
         name: 'Sarah Jenkins',
         role: 'Founder',
         company: 'Oakridge Family Law',
+        service: 'Local SEO & AI Search',
         initial: 'S',
         rating: 5,
     },
@@ -52,111 +64,78 @@ const testimonials = [
         name: 'Lena Hoffmann',
         role: 'Co-Founder',
         company: 'Nordic Wellness Studio',
+        service: 'Monthly Local SEO',
         initial: 'L',
+        rating: 5,
+    },
+    {
+        id: '06',
+        quote:
+            "Our Google Business Profile was suspended after an address update and we lost almost half our calls. Asikur fixed the compliance issues, got the profile reinstated quickly, and restored our top 3 Map Pack spots.",
+        name: 'Daniel Brooks',
+        role: 'Director',
+        company: 'Brooks Garage Door Repair',
+        service: 'GBP Recovery & Ranking',
+        initial: 'D',
+        rating: 5,
+    },
+    {
+        id: '07',
+        quote:
+            "The Website Audit alone paid for itself. Asikur found 40+ broken internal links and slow Core Web Vitals issues our previous agency missed. Within 60 days of fixing them, organic traffic jumped 165%.",
+        name: 'Rachel Alvarez',
+        role: 'Marketing Lead',
+        company: 'Pillar Home Remodeling',
+        service: 'Website Audit & Technical SEO',
+        initial: 'R',
+        rating: 5,
+    },
+    {
+        id: '08',
+        quote:
+            "We needed high-intent keywords that actually convert into quote requests, not just blog traffic. Asikur mapped out our service pages properly and our organic form submissions tripled over four months.",
+        name: 'Thomas Wright',
+        role: 'Managing Director',
+        company: 'Wright Electrical Services',
+        service: 'Keyword & On-Page SEO',
+        initial: 'T',
+        rating: 5,
+    },
+    {
+        id: '09',
+        quote:
+            "Consistent Off-Page SEO made the biggest difference for our competitive niche. Asikur earned clean, relevant local backlinks that moved our main money pages from position #14 to #2 on Google.",
+        name: 'Hannah Carter',
+        role: 'Owner',
+        company: 'Carter Aesthetics Clinic',
+        service: 'Off-Page SEO & Authority',
+        initial: 'H',
+        rating: 5,
+    },
+    {
+        id: '10',
+        quote:
+            "Working with Asikur Rahan Asik gave us a predictable local lead system. Between our optimized Google Business Profile, clean citations, and faster website, we cut our paid ad spend by 40%.",
+        name: 'Omar Farooq',
+        role: 'Founder',
+        company: 'SwiftMove Logistics',
+        service: 'Full Local SEO Package',
+        initial: 'O',
         rating: 5,
     },
 ];
 
-const Card = ({ t, isActive }: { t: typeof testimonials[0]; isActive: boolean; }) => {
-    return (
-        <motion.div
-            initial={false}
-            animate={{
-                opacity: isActive ? 1 : 0.2,
-                scale: isActive ? 1 : 0.85,
-                filter: isActive ? 'blur(0px)' : 'blur(4px)',
-                zIndex: isActive ? 10 : 0
-            }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            style={{
-                width: 'clamp(280px, 85vw, 550px)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '2.5rem',
-                padding: 'clamp(2rem, 4vw, 4rem)',
-                border: '1px solid var(--border-color)',
-                backgroundColor: isActive ? 'rgba(var(--text-color-rgb), 0.03)' : 'transparent',
-                position: 'relative',
-                userSelect: 'none',
-                height: 'fit-content'
-            }}
-        >
-            {/* Top Indicator Line */}
-            <div style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: isActive ? '100%' : '0%',
-                height: '2px',
-                backgroundColor: 'var(--accent-color)',
-                transition: 'width 0.6s ease'
-            }} />
-
-            {/* ID + Feedback Node */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '9px', fontWeight: 900, letterSpacing: '0.3em', color: 'var(--accent-color)', opacity: 0.8 }}>
-                    {t.id} // SECURE_FEEDBACK_NODE
-                </span>
-                <div style={{ display: 'flex', gap: '3px' }}>
-                    {Array.from({ length: 5 }).map((_, i) => (
-                        <div key={i} style={{
-                            width: '4px',
-                            height: '4px',
-                            backgroundColor: i < t.rating ? 'var(--accent-color)' : 'var(--border-color)',
-                            opacity: isActive ? 1 : 0.3
-                        }} />
-                    ))}
-                </div>
-            </div>
-
-            {/* Quote */}
-            <p style={{
-                fontSize: 'clamp(1.1rem, 1.4vw, 1.4rem)',
-                fontWeight: 300,
-                lineHeight: 1.6,
-                opacity: isActive ? 0.9 : 0.4,
-                margin: 0,
-                fontFamily: 'var(--font-primary)',
-                letterSpacing: '-0.02em',
-                fontStyle: 'italic'
-            }}>
-                "{t.quote}"
-            </p>
-
-            {/* Attribution - Industrial Style */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem', marginTop: 'auto' }}>
-                <div style={{
-                    width: '45px',
-                    height: '45px',
-                    border: '1px solid var(--border-color)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '14px',
-                    fontWeight: 800,
-                    color: 'var(--accent-color)',
-                    backgroundColor: 'rgba(var(--text-color-rgb), 0.05)'
-                }}>
-                    {t.initial}
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-                    <span style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{t.name}</span>
-                    <span style={{ fontSize: '9px', fontWeight: 600, opacity: 0.4, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{t.role} // {t.company}</span>
-                </div>
-            </div>
-        </motion.div>
-    );
-};
-
 const Testimonials: React.FC = () => {
-    const [activeIndex, setActiveIndex] = useState(0);
-    const [swiper, setSwiper] = useState<any>(null);
+    const [visibleCount, setVisibleCount] = useState(3);
+    const visibleReviews = testimonials.slice(0, visibleCount);
+    const hasMore = visibleCount < testimonials.length;
 
-    const nextSlide = () => {
-        if (swiper) swiper.slideNext();
-    };
-    const prevSlide = () => {
-        if (swiper) swiper.slidePrev();
+    const handleToggleMore = () => {
+        if (hasMore) {
+            setVisibleCount((prev) => Math.min(prev + 3, testimonials.length));
+        } else {
+            setVisibleCount(3);
+        }
     };
 
     return (
@@ -164,21 +143,24 @@ const Testimonials: React.FC = () => {
             id="testimonials"
             style={{
                 backgroundColor: 'var(--bg-color)',
+                color: 'var(--text-color)',
                 position: 'relative',
                 zIndex: 2,
-                overflow: 'hidden'
+                padding: 'clamp(4rem, 8vw, 7rem) 0',
             }}
         >
             <div className="container">
-                {/* ── Header Area ────────────────────────────── */}
-                <div style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'flex-end',
-                    marginBottom: 'clamp(0.5rem, 2vw, 1.5rem)',
-                    flexWrap: 'wrap',
-                    gap: '1rem'
-                }}>
+                {/* Header Area */}
+                <div
+                    style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'flex-end',
+                        marginBottom: 'clamp(2.5rem, 4vw, 3.5rem)',
+                        flexWrap: 'wrap',
+                        gap: '1.5rem',
+                    }}
+                >
                     <div>
                         <motion.div
                             initial={{ opacity: 0, y: 10 }}
@@ -187,8 +169,16 @@ const Testimonials: React.FC = () => {
                             style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1rem' }}
                         >
                             <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.3em', opacity: 0.4, textTransform: 'uppercase' }}>
-                                05 / TESTIMONIALS
+                            <span
+                                style={{
+                                    fontSize: '10px',
+                                    fontWeight: 800,
+                                    letterSpacing: '0.3em',
+                                    opacity: 0.65,
+                                    textTransform: 'uppercase',
+                                }}
+                            >
+                                05 / CLIENT REVIEWS ({testimonials.length})
                             </span>
                         </motion.div>
 
@@ -198,134 +188,183 @@ const Testimonials: React.FC = () => {
                             viewport={{ once: true }}
                             transition={{ delay: 0.08 }}
                             style={{
-                                fontSize: 'clamp(2.2rem, 7vw, 5rem)',
+                                fontSize: 'clamp(2.2rem, 6vw, 4.5rem)',
                                 fontWeight: 900,
-                                lineHeight: 0.85,
-                                letterSpacing: '-0.05em',
+                                lineHeight: 0.9,
+                                letterSpacing: '-0.04em',
                                 textTransform: 'uppercase',
                                 margin: 0,
-                                opacity: 0.7,
                             }}
                         >
                             Industrial<br />
                             <span style={{ color: 'var(--accent-color)' }}>Trust.</span>
                         </motion.h2>
                     </div>
-                </div>
 
-                {/* ── Slider Content ──────────────────────────── */}
-                <div style={{
-                    position: 'relative',
-                    width: '100vw',
-                    marginLeft: 'calc(-50vw + 50%)',
-                    overflow: 'hidden',
-                    padding: '1.5rem 0 2rem 0',
-                    cursor: 'grab'
-                }}>
-                    <Swiper
-                        modules={[Autoplay]}
-                        spaceBetween={window.innerWidth < 768 ? 20 : 30}
-                        slidesPerView={'auto'}
-                        centeredSlides={true}
-                        loop={false}
-                        onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
-                        onSwiper={(swiper) => setSwiper(swiper)}
-                        style={{ width: '100%' }}
+                    <p
+                        style={{
+                            maxWidth: '380px',
+                            fontSize: '0.95rem',
+                            lineHeight: 1.6,
+                            fontWeight: 300,
+                            opacity: 0.75,
+                            margin: 0,
+                        }}
                     >
-                        {testimonials.map((t) => (
-                            <SwiperSlide key={t.id} style={{ width: 'auto' }}>
-                                {({ isActive }) => (
-                                    <Card t={t} isActive={isActive} />
-                                )}
-                            </SwiperSlide>
-                        ))}
-                    </Swiper>
+                        Verified feedback from business owners who improved their Google Business Profile rankings,
+                        local citations, and organic website leads.
+                    </p>
                 </div>
 
-                {/* ── Progress Indicators ────────────────────────── */}
-                <div style={{
-                    marginTop: '2rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    borderTop: '1px solid var(--border-color)',
-                    paddingTop: '1.5rem'
-                }}>
-                    <div style={{ display: 'flex', gap: '0.4rem' }}>
-                        {testimonials.map((_, i) => (
-                            <motion.div
-                                key={i}
-                                initial={false}
-                                animate={{
-                                    width: activeIndex === i ? '50px' : '12px',
-                                    backgroundColor: activeIndex === i ? 'var(--accent-color)' : 'rgba(var(--text-color-rgb), 0.1)'
+                {/* 3-Column Review Grid */}
+                <div
+                    style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                        gap: '1.5rem',
+                    }}
+                >
+                    <AnimatePresence initial={false}>
+                        {visibleReviews.map((t) => (
+                            <motion.article
+                                key={t.id}
+                                initial={{ opacity: 0, y: 16 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -10 }}
+                                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '1.5rem',
+                                    padding: 'clamp(1.75rem, 3vw, 2.25rem)',
+                                    border: '1px solid var(--border-color)',
+                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.025)',
+                                    position: 'relative',
                                 }}
-                                style={{ height: '3px', cursor: 'pointer' }}
-                                onClick={() => {
-                                    if (swiper) swiper.slideTo(i);
-                                    setActiveIndex(i);
-                                }}
-                            />
+                            >
+                                <div
+                                    style={{
+                                        position: 'absolute',
+                                        top: 0,
+                                        left: 0,
+                                        width: '100%',
+                                        height: '2px',
+                                        backgroundColor: 'var(--accent-color)',
+                                        opacity: 0.7,
+                                    }}
+                                />
+
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                    <span
+                                        style={{
+                                            fontSize: '10px',
+                                            fontWeight: 800,
+                                            letterSpacing: '0.18em',
+                                            color: 'var(--accent-color)',
+                                            textTransform: 'uppercase',
+                                        }}
+                                    >
+                                        {t.id} // {t.service}
+                                    </span>
+                                    <span style={{ fontSize: '12px', color: 'var(--accent-color)', letterSpacing: '2px' }} aria-label={`${t.rating} out of 5 stars`}>
+                                        ★★★★★
+                                    </span>
+                                </div>
+
+                                <p
+                                    style={{
+                                        fontSize: '0.98rem',
+                                        fontWeight: 300,
+                                        lineHeight: 1.65,
+                                        opacity: 0.88,
+                                        margin: 0,
+                                        flex: 1,
+                                    }}
+                                >
+                                    &ldquo;{t.quote}&rdquo;
+                                </p>
+
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '1rem',
+                                        paddingTop: '1rem',
+                                        borderTop: '1px solid var(--border-color)',
+                                    }}
+                                >
+                                    <div
+                                        style={{
+                                            width: '40px',
+                                            height: '40px',
+                                            border: '1px solid var(--border-color)',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            fontSize: '13px',
+                                            fontWeight: 800,
+                                            color: 'var(--accent-color)',
+                                            backgroundColor: 'rgba(var(--text-color-rgb), 0.04)',
+                                            flexShrink: 0,
+                                        }}
+                                    >
+                                        {t.initial}
+                                    </div>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                                        <span style={{ fontSize: '12px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                                            {t.name}
+                                        </span>
+                                        <span style={{ fontSize: '11px', opacity: 0.6 }}>
+                                            {t.role}, {t.company}
+                                        </span>
+                                    </div>
+                                </div>
+                            </motion.article>
                         ))}
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '2rem', flexWrap: 'wrap-reverse', justifyContent: 'flex-end', width: '100%' }}>
-                        {/* Navigation Controls - Sharp Corners */}
-                        <div style={{ display: 'flex', gap: '8px' }}>
-                            <button
-                                onClick={prevSlide}
-                                aria-label="Previous testimonial"
-                                style={{
-                                    background: 'transparent',
-                                    border: '1px solid var(--border-color)',
-                                    color: 'var(--text-color)',
-                                    width: '45px',
-                                    height: '45px',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    cursor: 'pointer',
-                                    transition: 'all 0.3s ease'
-                                }}
-                                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent-color)'; e.currentTarget.style.color = 'var(--accent-color)'; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; e.currentTarget.style.color = 'var(--text-color)'; }}
-                            >
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                    <path d="M15 18l-6-6 6-6" />
-                                </svg>
-                            </button>
-                            <button
-                                onClick={nextSlide}
-                                aria-label="Next testimonial"
-                                style={{
-                                    background: 'transparent',
-                                    border: '1px solid var(--border-color)',
-                                    color: 'var(--text-color)',
-                                    width: '45px',
-                                    height: '45px',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    cursor: 'pointer',
-                                    transition: 'all 0.3s ease'
-                                }}
-                                onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--accent-color)'; e.currentTarget.style.color = 'var(--accent-color)'; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; e.currentTarget.style.color = 'var(--text-color)'; }}
-                            >
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                    <path d="M9 18l6-6-6-6" />
-                                </svg>
-                            </button>
-                        </div>
-                        {/* Counter */}
-                        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem' }}>
-                            <span style={{ fontSize: '18px', fontWeight: 900, color: 'var(--accent-color)' }}>
-                                0{activeIndex + 1}
-                            </span>
-                            <span style={{ fontSize: '10px', fontWeight: 600, opacity: 0.2, letterSpacing: '0.2rem' }}>
-                                / 0{testimonials.length}
-                            </span>
-                        </div>
-                    </div>
+                    </AnimatePresence>
+                </div>
+
+                {/* Dropdown / Progressive Reveal Button */}
+                <div
+                    style={{
+                        marginTop: '2.25rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        flexWrap: 'wrap',
+                        gap: '1rem',
+                        paddingTop: '1.5rem',
+                        borderTop: '1px solid var(--border-color)',
+                    }}
+                >
+                    <button
+                        type="button"
+                        onClick={handleToggleMore}
+                        style={{
+                            backgroundColor: 'transparent',
+                            border: '1px solid var(--accent-color)',
+                            color: 'var(--accent-color)',
+                            padding: '0.85rem 1.6rem',
+                            fontSize: '12px',
+                            fontWeight: 800,
+                            letterSpacing: '0.14em',
+                            textTransform: 'uppercase',
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '0.6rem',
+                        }}
+                    >
+                        <span>
+                            {hasMore
+                                ? `Show More Reviews (${visibleCount} of ${testimonials.length}) ▾`
+                                : 'Show Fewer Reviews ▴'}
+                        </span>
+                    </button>
+
+                    <span style={{ fontSize: '12px', opacity: 0.6 }}>
+                        Showing {visibleCount} of {testimonials.length} verified SEO reviews
+                    </span>
                 </div>
             </div>
         </section>
