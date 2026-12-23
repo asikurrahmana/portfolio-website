@@ -98,8 +98,8 @@ const Hero: React.FC<HeroProps> = () => {
                                 margin: 0,
                             }}
                         >
-                            Rank #1 on Google Maps &amp;{' '}
-                            <span style={{ color: 'var(--accent-color)' }}>Get More Local Calls.</span>
+                            Rank Your Website #1 on Google &amp;{' '}
+                            <span style={{ color: 'var(--accent-color)' }}>Get More Qualified Leads.</span>
                         </h1>
 
                         {/* Natural, Buyer-Intent Subheadline */}
@@ -113,11 +113,12 @@ const Hero: React.FC<HeroProps> = () => {
                                 margin: 0,
                             }}
                         >
-                            Looking to hire a reliable <strong>Local SEO expert</strong>? I&apos;m{' '}
-                            <strong>Asikur Rahan Asik</strong>. I help local and service businesses dominate the{' '}
-                            <strong>Google Maps 3-Pack</strong>, fix <strong>On-Page</strong> &amp;{' '}
-                            <strong>Off-Page SEO</strong>, build clean <strong>Local Citations</strong>, and show up
-                            in <strong>AI Search</strong>—so ready-to-buy customers find you first.
+                            Looking to hire a reliable <strong>Website SEO &amp; Local SEO expert</strong>? I&apos;m{' '}
+                            <strong>Asikur Rahan Asik</strong>. I help businesses rank their <strong>website</strong>{' '}
+                            higher on Google Search, optimize their <strong>Google Business Profile</strong>, fix{' '}
+                            <strong>Technical &amp; On-Page SEO</strong>, build <strong>Off-Page authority</strong> and{' '}
+                            <strong>Local Citations</strong>, and show up in <strong>AI Search</strong>—so ready-to-buy
+                            customers find your website first.
                         </p>
 
                         {/* Primary & Secondary CTAs */}
