@@ -423,8 +423,18 @@ const Services: React.FC<ServicesProps> = () => {
                     >
                         Get Your Free Website &amp; GBP Audit ↗
                     </Link>
-                    <span style={{ fontSize: '13px', opacity: 0.7 }}>
-                        Or email directly: <strong>asikurrahmana608@gmail.com</strong>
+                    <span style={{ fontSize: 'clamp(1rem, 1.5vw, 1.25rem)', opacity: 0.92, lineHeight: 1.5 }}>
+                        Or email directly:{' '}
+                        <a
+                            href="mailto:asikurrahmana608@gmail.com"
+                            style={{
+                                color: 'var(--accent-color)',
+                                fontWeight: 700,
+                                textDecoration: 'underline',
+                            }}
+                        >
+                            asikurrahmana608@gmail.com
+                        </a>
                     </span>
                 </div>
             </div>
