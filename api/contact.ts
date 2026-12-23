@@ -16,7 +16,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    const { name, email, message, sent_time } = req.body;
+    const { name, email, phone, message, sent_time } = req.body;
 
     if (!name || !email || !message) {
         return res.status(400).json({ error: 'Missing required fields' });
@@ -24,11 +24,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // ─── SMTP CONFIG ──────────────────────────────────────────────────────────
     // These should be set in your Vercel Dashboard (Settings > Environment Variables)
-    const SMTP_USER = process.env.SMTP_USER || 'asikurrahmanasik014@gmail.com';
+    const SMTP_USER = process.env.SMTP_USER || 'asikurrahmana608@gmail.com';
     const SMTP_PASS = process.env.SMTP_PASSWORD; // CRITICAL: Need this to work
-    const SMTP_HOST = 'smtp.hostinger.com';
-    const SMTP_PORT = 465;
-    const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'asikurrahmanasik014@gmail.com';
+    const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com';
+    const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
+    const NOTIFICATION_EMAIL = process.env.NOTIFICATION_EMAIL || 'asikurrahmana608@gmail.com';
 
     if (!SMTP_PASS) {
         console.error('SMTP_PASSWORD is not set in environment variables');
@@ -63,7 +63,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                         <td style="padding:36px 40px 28px;">
                             <table width="100%">
                                 <tr>
-                                    <td><span style="font-size:18px;font-weight:800;color:#ffffff;text-transform:uppercase;">SOHAN<span style="color:#ff4212;">UX</span></span></td>
+                                    <td><span style="font-size:18px;font-weight:800;color:#ffffff;text-transform:uppercase;">ASIKUR RAHMAN <span style="color:#ff4212;">ASIK</span></span></td>
                                     <td align="right"><span style="font-size:10px;color:rgba(255,255,255,0.25);letter-spacing:0.2em;font-weight:600;">ADMIN UPLINK</span></td>
                                 </tr>
                             </table>
@@ -85,6 +85,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
                                         <p style="margin:0 0 14px;font-size:16px;font-weight:700;color:#ffffff;">${name}</p>
                                         <p style="margin:0 0 4px;font-size:9px;color:rgba(255,255,255,0.3);text-transform:uppercase;font-weight:700;">COMM_CHANNEL</p>
                                         <p style="margin:0 0 14px;font-size:14px;color:#ff4212;">${email}</p>
+                                        <p style="margin:0 0 4px;font-size:9px;color:rgba(255,255,255,0.3);text-transform:uppercase;font-weight:700;">PHONE_NUMBER</p>
+                                        <p style="margin:0 0 14px;font-size:14px;color:#ffffff;">${phone || 'Not provided'}</p>
                                         <p style="margin:0 0 4px;font-size:9px;color:rgba(255,255,255,0.3);text-transform:uppercase;font-weight:700;">TIMESTAMP</p>
                                         <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.55);">${sent_time}</p>
                                     </td>
