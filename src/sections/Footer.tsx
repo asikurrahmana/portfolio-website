@@ -1,13 +1,12 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import BrandLogo from '../components/BrandLogo';
 
 interface FooterProps {
     theme: 'light' | 'dark';
 }
 
-const Footer: React.FC<FooterProps> = ({ theme }) => {
+const Footer: React.FC<FooterProps> = () => {
     const footerRef = useRef<HTMLElement>(null);
 
 
@@ -97,86 +96,6 @@ const Footer: React.FC<FooterProps> = ({ theme }) => {
                 position: 'relative',
                 zIndex: 1
             }}>
-                {/* Top Section - Bold Call to Action */}
-                <motion.div
-                    className="footer-top-section"
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: false, amount: 0.3 }}
-                    variants={containerVariants}
-                    style={{
-                        position: 'relative',
-                        zIndex: 1
-                    }}
-                >
-                    {/* Mobile Logo Branding */}
-                    <motion.div
-                        className="footer-mobile-logo"
-                        variants={itemVariants}
-                    >
-                        <BrandLogo theme={theme} height={32} />
-                    </motion.div>
-
-                    <div className="footer-content-wrapper">
-                        <div style={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'inherit',
-                            flex: 1
-                        }}>
-                            <motion.span
-                                className="footer-available"
-                                variants={itemVariants}
-                            >
-                                Local SEO Expert • localseoexpertpro.com
-                            </motion.span>
-
-                            <motion.h2
-                                className="footer-headline"
-                                variants={itemVariants}
-                            >
-                                Ready to Rank #1<br />
-                                on <span style={{ color: '#ff4212' }}>Google Maps</span>?
-                            </motion.h2>
-
-                            <motion.div
-                                className="footer-email-container"
-                                variants={itemVariants}
-                            >
-                                <a
-                                    href="mailto:asikurrahmana608@gmail.com"
-                                    style={{
-                                        fontSize: 'clamp(1.1rem, 3vw, 2.2rem)',
-                                        color: 'var(--text-color)',
-                                        textDecoration: 'none',
-                                        fontWeight: 300,
-                                        borderBottom: '1px solid var(--border-color)',
-                                        paddingBottom: '0.4rem',
-                                        display: 'inline-block',
-                                        transition: 'color 0.3s ease'
-                                    }}
-                                    onMouseEnter={(e) => e.currentTarget.style.color = '#ff4212'}
-                                    onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-color)'}
-                                >
-                                    asikurrahmana608@gmail.com
-                                </a>
-                            </motion.div>
-                        </div>
-
-                        <motion.div
-                            className="footer-desktop-logo"
-                            variants={itemVariants}
-                            style={{
-                                opacity: 1,
-                                marginRight: '0',
-                                marginBottom: '0'
-                            }}
-                        >
-                            <BrandLogo theme={theme} height="clamp(36px, 5vw, 60px)" />
-                        </motion.div>
-                    </div>
-                </motion.div>
-
                 {/* Middle Section - Secondary Navigation / Socials */}
                 <motion.div
                     className="footer-grid"
