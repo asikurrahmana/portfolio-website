@@ -13,7 +13,7 @@ type Status = 'idle' | 'sending' | 'success' | 'error';
 
 const Contact: React.FC<ContactProps> = () => {
     const [status, setStatus] = useState<Status>('idle');
-    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+    const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -27,6 +27,7 @@ const Contact: React.FC<ContactProps> = () => {
         const payload = {
             name: formData.name,
             email: formData.email,
+            phone: formData.phone,
             message: formData.message,
             sent_time: new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka', hour12: true }),
         };
@@ -41,7 +42,7 @@ const Contact: React.FC<ContactProps> = () => {
             if (!response.ok) throw new Error('Submission failed');
 
             setStatus('success');
-            setFormData({ name: '', email: '', message: '' });
+            setFormData({ name: '', email: '', phone: '', message: '' });
             setTimeout(() => setStatus('idle'), 5000);
         } catch (err) {
             console.error('Submission error:', err);
@@ -272,6 +273,32 @@ const Contact: React.FC<ContactProps> = () => {
                                 required
                                 placeholder="you@yourbusiness.com"
                                 value={formData.email}
+                                onChange={handleChange}
+                                style={fieldStyle}
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="contact-phone"
+                                style={{
+                                    display: 'block',
+                                    fontSize: '11px',
+                                    fontWeight: 700,
+                                    letterSpacing: '0.12em',
+                                    textTransform: 'uppercase',
+                                    opacity: 0.75,
+                                    marginBottom: '0.5rem',
+                                }}
+                            >
+                                Phone Number
+                            </label>
+                            <input
+                                id="contact-phone"
+                                name="phone"
+                                type="tel"
+                                placeholder="+1 (555) 123-4567"
+                                value={formData.phone}
                                 onChange={handleChange}
                                 style={fieldStyle}
                             />
