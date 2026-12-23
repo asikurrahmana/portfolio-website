@@ -107,6 +107,27 @@ const IconConversion = () => (
     </svg>
 );
 
+const IconScale = () => (
+    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <motion.path
+            d="M3 17L9 11L13 15L21 7"
+            stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.4, ease: "easeInOut" }}
+        />
+        <motion.path
+            d="M15 7H21V13"
+            stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+        />
+    </svg>
+);
+
 const StatCounter = ({ value, label, index }: { value: string, label: string, index: number }) => {
     const ref = useRef(null);
     const isInView = useInView(ref, { once: true, amount: 0.5 });
@@ -384,7 +405,8 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
         { id: '02', title: 'ON-PAGE & GBP FIXES', desc: 'Optimizing service pages for real buyer intent, fixing heading and meta structure, and tuning your Google Business Profile categories and services.', icon: <IconArchitecture /> },
         { id: '03', title: 'CITATIONS & AUTHORITY', desc: 'Building consistent local citations across trusted directories, cleaning duplicate listings, and earning relevant off-page links that raise domain trust.', icon: <IconEngineering /> },
         { id: '04', title: 'AI SEARCH & REPORTING', desc: 'Structuring schema and FAQ content for Google AI Overviews and ChatGPT while tracking real calls, map views, and leads every month.', icon: <IconOptimization /> },
-        { id: '05', title: 'CONVERSION & TRUST DEFENSE', desc: 'Turning higher website and GBP rankings into booked calls through authentic review velocity, clear landing-page CTAs, and ongoing competitor spam protection.', icon: <IconConversion /> }
+        { id: '05', title: 'CONVERSION & TRUST DEFENSE', desc: 'Turning higher website and GBP rankings into booked calls through authentic review velocity, clear landing-page CTAs, and ongoing competitor spam protection.', icon: <IconConversion /> },
+        { id: '06', title: 'CONTINUOUS RANKING SCALE', desc: 'Expanding into new service keywords, refreshing seasonal GBP & page content, and benchmarking competitors every quarter so your rankings keep compounding.', icon: <IconScale /> }
     ];
 
     return (
