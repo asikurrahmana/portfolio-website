@@ -51,7 +51,7 @@ const BrandLogo: React.FC<BrandLogoProps> = ({ theme, className, height = 36 }) 
                     flexShrink: 0,
                 }}
             />
-            <span>ASIKUR RAHMAN</span>
+            <span>ASIKUR RAHMAN ASIK</span>
         </span>
     );
 };

@@ -98,7 +98,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, onToggleThem
             >
                 {/* Left: Logo */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: 1 }}>
-                    <Link to="/" style={{ display: 'flex', width: 'fit-content', textDecoration: 'none' }} aria-label="Asikur Rahman - Go to homepage">
+                    <Link to="/" style={{ display: 'flex', width: 'fit-content', textDecoration: 'none' }} aria-label="Asikur Rahman Asik - Go to homepage">
                         <BrandLogo theme={theme} height="clamp(24px, 3vw, 34px)" className="header-logo" />
                     </Link>
                 </div>
