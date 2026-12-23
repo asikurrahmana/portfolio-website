@@ -338,16 +338,18 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                 .header-desktop-nav {
                     display: flex;
                     align-items: center;
-                    gap: clamp(1rem, 2vw, 2rem);
+                    justify-content: center;
+                    flex: 1;
+                    gap: clamp(1.25rem, 2.2vw, 2.4rem);
                 }
                 .header-nav-link {
                     background: transparent;
                     border: none;
                     color: var(--text-color);
                     text-decoration: none;
-                    font-size: 14px;
-                    font-weight: 500;
-                    padding: 8px 2px;
+                    font-size: 16px;
+                    font-weight: 600;
+                    padding: 8px 3px;
                     cursor: pointer;
                     position: relative;
                     white-space: nowrap;
@@ -403,6 +405,14 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                 .header-dropdown-item:hover {
                     background-color: rgba(var(--text-color-rgb), 0.06);
                     color: var(--accent-color);
+                }
+                @media (min-width: 1280px) {
+                    .header-desktop-nav {
+                        position: absolute;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        flex: none;
+                    }
                 }
                 @media (min-width: 1025px) {
                     .header-controls {
