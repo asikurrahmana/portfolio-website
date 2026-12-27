@@ -8,11 +8,64 @@ interface MovingSEOProps {
     theme: 'light' | 'dark';
 }
 
+const usStatesAndCities = [
+    { state: 'Alabama', cities: 'Birmingham, Montgomery, Huntsville, Mobile' },
+    { state: 'Alaska', cities: 'Anchorage, Fairbanks, Juneau' },
+    { state: 'Arizona', cities: 'Phoenix, Tucson, Mesa, Chandler, Scottsdale' },
+    { state: 'Arkansas', cities: 'Little Rock, Fayetteville, Fort Smith' },
+    { state: 'California', cities: 'Los Angeles, San Diego, San Jose, San Francisco, Fresno, Sacramento' },
+    { state: 'Colorado', cities: 'Denver, Colorado Springs, Aurora, Fort Collins' },
+    { state: 'Connecticut', cities: 'Bridgeport, New Haven, Hartford, Stamford' },
+    { state: 'Delaware', cities: 'Wilmington, Dover, Newark' },
+    { state: 'Florida', cities: 'Jacksonville, Miami, Tampa, Orlando, St. Petersburg, Fort Lauderdale' },
+    { state: 'Georgia', cities: 'Atlanta, Augusta, Columbus, Savannah' },
+    { state: 'Hawaii', cities: 'Honolulu, Hilo, Kailua' },
+    { state: 'Idaho', cities: 'Boise, Meridian, Nampa, Idaho Falls' },
+    { state: 'Illinois', cities: 'Chicago, Aurora, Naperville, Rockford, Peoria' },
+    { state: 'Indiana', cities: 'Indianapolis, Fort Wayne, Evansville, South Bend' },
+    { state: 'Iowa', cities: 'Des Moines, Cedar Rapids, Davenport' },
+    { state: 'Kansas', cities: 'Wichita, Overland Park, Kansas City, Topeka' },
+    { state: 'Kentucky', cities: 'Louisville, Lexington, Bowling Green' },
+    { state: 'Louisiana', cities: 'New Orleans, Baton Rouge, Shreveport, Lafayette' },
+    { state: 'Maine', cities: 'Portland, Lewiston, Bangor' },
+    { state: 'Maryland', cities: 'Baltimore, Columbia, Germantown, Annapolis' },
+    { state: 'Massachusetts', cities: 'Boston, Worcester, Springfield, Cambridge' },
+    { state: 'Michigan', cities: 'Detroit, Grand Rapids, Ann Arbor, Lansing' },
+    { state: 'Minnesota', cities: 'Minneapolis, Saint Paul, Rochester, Duluth' },
+    { state: 'Mississippi', cities: 'Jackson, Gulfport, Southaven, Biloxi' },
+    { state: 'Missouri', cities: 'Kansas City, St. Louis, Springfield, Columbia' },
+    { state: 'Montana', cities: 'Billings, Missoula, Bozeman, Great Falls' },
+    { state: 'Nebraska', cities: 'Omaha, Lincoln, Bellevue' },
+    { state: 'Nevada', cities: 'Las Vegas, Henderson, Reno, North Las Vegas' },
+    { state: 'New Hampshire', cities: 'Manchester, Nashua, Concord' },
+    { state: 'New Jersey', cities: 'Newark, Jersey City, Paterson, Elizabeth, Edison' },
+    { state: 'New Mexico', cities: 'Albuquerque, Las Cruces, Santa Fe' },
+    { state: 'New York', cities: 'New York City, Buffalo, Rochester, Yonkers, Syracuse, Albany' },
+    { state: 'North Carolina', cities: 'Charlotte, Raleigh, Greensboro, Durham, Winston-Salem' },
+    { state: 'North Dakota', cities: 'Fargo, Bismarck, Grand Forks' },
+    { state: 'Ohio', cities: 'Columbus, Cleveland, Cincinnati, Toledo, Akron' },
+    { state: 'Oklahoma', cities: 'Oklahoma City, Tulsa, Norman' },
+    { state: 'Oregon', cities: 'Portland, Salem, Eugene, Bend' },
+    { state: 'Pennsylvania', cities: 'Philadelphia, Pittsburgh, Allentown, Harrisburg' },
+    { state: 'Rhode Island', cities: 'Providence, Warwick, Cranston' },
+    { state: 'South Carolina', cities: 'Charleston, Columbia, Greenville, Myrtle Beach' },
+    { state: 'South Dakota', cities: 'Sioux Falls, Rapid City, Aberdeen' },
+    { state: 'Tennessee', cities: 'Nashville, Memphis, Knoxville, Chattanooga' },
+    { state: 'Texas', cities: 'Houston, San Antonio, Dallas, Austin, Fort Worth, El Paso' },
+    { state: 'Utah', cities: 'Salt Lake City, West Valley City, Provo, Ogden' },
+    { state: 'Vermont', cities: 'Burlington, South Burlington, Rutland' },
+    { state: 'Virginia', cities: 'Virginia Beach, Norfolk, Richmond, Arlington, Alexandria' },
+    { state: 'Washington', cities: 'Seattle, Spokane, Tacoma, Bellevue, Vancouver' },
+    { state: 'West Virginia', cities: 'Charleston, Huntington, Morgantown' },
+    { state: 'Wisconsin', cities: 'Milwaukee, Madison, Green Bay, Kenosha' },
+    { state: 'Wyoming', cities: 'Cheyenne, Casper, Laramie' },
+];
+
 const whySeoMattersForMovers = [
     {
         num: '01',
         title: 'Escape Expensive Google Ads Bidding Wars',
-        desc: 'In major US metro markets, clicks on "movers near me" or "long distance movers" regularly cost $15 to $45+ per click. Organic SEO and Google Maps 3-Pack rankings generate high-intent quote requests without paying for every single click.',
+        desc: 'In major United States metro markets, clicks on "movers near me" or "long distance movers" regularly cost $15 to $45+ per click. Organic SEO and Google Maps 3-Pack rankings generate high-intent quote requests without paying for every single click.',
     },
     {
         num: '02',
@@ -61,7 +114,7 @@ const movingDeliverables = [
     {
         num: '02',
         title: 'City, Suburb & Route Landing Pages',
-        desc: 'Building unique, helpful pages for the specific US cities, counties, and interstate corridors your trucks serve—so you rank for local residential moves, apartment moves, and state-to-state relocations without duplicate doorway content.',
+        desc: 'Building unique, helpful pages for the specific United States cities, counties, and interstate corridors your trucks serve—so you rank for local residential moves, apartment moves, and state-to-state relocations without duplicate doorway content.',
     },
     {
         num: '03',
@@ -71,7 +124,7 @@ const movingDeliverables = [
     {
         num: '04',
         title: 'Moving Directory Citations & NAP Cleanup',
-        desc: 'Cleaning up inconsistent phone numbers, old warehouse addresses, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, Angi, Moving.com, and US local chambers.',
+        desc: 'Cleaning up inconsistent phone numbers, old warehouse addresses, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, Angi, Moving.com, and United States local chambers.',
     },
     {
         num: '05',
@@ -90,7 +143,7 @@ const movingRoadmap = [
         period: 'MONTH 1',
         title: 'Audit, GBP Tune-Up & Quote Tracking',
         points: [
-            'Run a 50-point website & Google Business Profile audit against top US metro competitors',
+            'Run a 50-point website & Google Business Profile audit against top United States metro competitors',
             'Fix call tracking, GA4 quote-form attribution, and Google Search Console indexing',
             'Optimize GBP categories, service lists, USDOT trust signals, and NAP citations',
         ],
@@ -127,7 +180,7 @@ const movingMistakes = [
 const movingFaqs = [
     {
         id: '01',
-        q: 'How long does SEO take to bring moving leads for a US moving company?',
+        q: 'How long does SEO take to bring moving leads for a United States moving company?',
         a: 'Most moving companies see early Google Maps call growth within 30 to 60 days after Google Business Profile optimization and citation cleanup. Competitive Page-1 organic rankings for local and long-distance moving terms typically build over 90 to 120 days.',
     },
     {
@@ -180,7 +233,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                     {
                         '@type': 'ListItem',
                         position: 2,
-                        name: 'Moving Company SEO (USA)',
+                        name: 'Moving Company SEO (United States)',
                         item: 'https://www.localseoexpertpro.com/moving-company-seo',
                     },
                 ],
@@ -188,7 +241,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
             {
                 '@type': 'Service',
                 '@id': 'https://www.localseoexpertpro.com/moving-company-seo#service',
-                name: 'Moving Company SEO Services (USA)',
+                name: 'Moving Company SEO Services (United States)',
                 serviceType: 'Local & Organic SEO for Moving Companies',
                 areaServed: {
                     '@type': 'Country',
@@ -201,7 +254,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                 },
                 url: 'https://www.localseoexpertpro.com/moving-company-seo',
                 description:
-                    'White-hat moving company SEO services across the USA: Google Maps 3-Pack optimization, local and long-distance service pages, moving citations, and organic lead growth.',
+                    'White-hat moving company SEO services across the United States: Google Maps 3-Pack optimization, local and long-distance service pages, moving citations, and organic lead growth.',
             },
             {
                 '@type': 'FAQPage',
@@ -223,11 +276,11 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                 <title>Moving Company SEO Services to Get More Moving Leads</title>
                 <meta
                     name="description"
-                    content="Rank your US moving company #1 on Google Search and Maps. Get more local and long-distance moving leads with white-hat SEO, GBP optimization, and citations."
+                    content="Rank your United States moving company #1 on Google Search and Maps. Get local and long-distance moving leads with white-hat SEO, GBP optimization & citations."
                 />
                 <meta
                     name="keywords"
-                    content="moving company SEO services, SEO for moving companies USA, local SEO for movers, Google Business Profile for movers, get more moving leads organically, long distance moving SEO"
+                    content="moving company SEO services, SEO for moving companies United States, local SEO for movers, Google Business Profile for movers, get more moving leads organically, long distance moving SEO"
                 />
                 <link rel="canonical" href="https://www.localseoexpertpro.com/moving-company-seo" />
                 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -237,13 +290,13 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                 <meta property="og:title" content="Moving Company SEO Services to Get More Moving Leads" />
                 <meta
                     property="og:description"
-                    content="Rank your US moving company #1 on Google Search and Maps. Get more local and long-distance moving leads with white-hat SEO, GBP optimization, and citations."
+                    content="Rank your United States moving company #1 on Google Search and Maps. Get local and long-distance moving leads with white-hat SEO, GBP optimization & citations."
                 />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Moving Company SEO Services to Get More Moving Leads" />
                 <meta
                     name="twitter:description"
-                    content="Rank your US moving company #1 on Google Search and Maps. Get more local and long-distance moving leads with white-hat SEO, GBP optimization, and citations."
+                    content="Rank your United States moving company #1 on Google Search and Maps. Get local and long-distance moving leads with white-hat SEO, GBP optimization & citations."
                 />
                 <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
             </Helmet>
@@ -276,7 +329,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                         textTransform: 'uppercase',
                                     }}
                                 >
-                                    MOVING INDUSTRY SEO • USA
+                                    MOVING INDUSTRY SEO • UNITED STATES
                                 </span>
                             </div>
 
@@ -289,7 +342,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                     margin: 0,
                                 }}
                             >
-                                SEO for US Moving Companies That{' '}
+                                SEO for United States Moving Companies That{' '}
                                 <span style={{ color: 'var(--accent-color)' }}>Books More Trucks.</span>
                             </h1>
 
@@ -306,7 +359,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                 Instead of overpaying for $30+ ad clicks or fighting over shared broker leads, our{' '}
                                 <strong>moving company SEO services</strong> put your brand in the{' '}
                                 <strong>Google Maps 3-Pack</strong> and on Page 1 for local, commercial, and
-                                long-distance moving searches across your US service areas.
+                                long-distance moving searches across your United States service areas.
                             </p>
 
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.25rem' }}>
@@ -360,7 +413,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                         >
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    US MOVING SEO IMPACT
+                                    UNITED STATES MOVING SEO IMPACT
                                 </span>
                                 <span style={{ fontSize: '11px', opacity: 0.65 }}>ORGANIC + MAPS 3-PACK</span>
                             </div>
@@ -413,12 +466,12 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                 WHY MOVERS NEED SEO
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                6 Reasons SEO Is Critical for US Moving Companies
+                                6 Reasons SEO Is Critical for United States Moving Companies
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                The US moving industry is one of the most competitive local markets online. Here is why
-                                investing in organic search and Google Maps visibility outperforms renting clicks every
-                                month.
+                                The United States moving industry is one of the most competitive local markets online.
+                                Here is why investing in organic search and Google Maps visibility outperforms renting
+                                clicks every month.
                             </p>
                         </div>
 
@@ -466,7 +519,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                         >
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                                 <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    LEAD CHANNEL COMPARISON (USA MOVERS)
+                                    LEAD CHANNEL COMPARISON (UNITED STATES MOVERS)
                                 </span>
                                 <span style={{ fontSize: '11px', opacity: 0.65 }}>WHY OWNED SEO WINS</span>
                             </div>
@@ -511,15 +564,15 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                     <div className="container">
                         <div style={{ maxWidth: '800px', marginBottom: '2.5rem' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                USA KEYWORD RESEARCH
+                                UNITED STATES KEYWORD RESEARCH
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
                                 Targeted Low &amp; Medium-Competition Moving Keywords
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
                                 Instead of fighting national portals on broad keywords alone, we target high-intent
-                                commercial and local phrases that US moving decision-makers actually search when ready
-                                to hire.
+                                commercial and local phrases that United States moving decision-makers actually search
+                                when ready to hire.
                             </p>
                         </div>
 
@@ -558,7 +611,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                         >
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                                 <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    US MOVING BUYER INTENT FUNNEL
+                                    UNITED STATES MOVING BUYER INTENT FUNNEL
                                 </span>
                                 <span style={{ fontSize: '11px', opacity: 0.65 }}>SEARCH TO BOOKED ESTIMATE</span>
                             </div>
@@ -604,8 +657,8 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                             6 Core Parts of Our Moving Company SEO Strategy
                         </h2>
                         <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                            Built around how US homeowners, apartment renters, and office managers actually search
-                            and compare moving companies.
+                            Built around how United States homeowners, apartment renters, and office managers actually
+                            search and compare moving companies.
                         </p>
                     </div>
 
@@ -655,7 +708,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
                                 MOVING COMPANY SEO: BEFORE VS. AFTER (90–120 DAYS)
                             </span>
-                            <span style={{ fontSize: '11px', opacity: 0.65 }}>US SERVICE AREA GROWTH</span>
+                            <span style={{ fontSize: '11px', opacity: 0.65 }}>UNITED STATES SERVICE AREA GROWTH</span>
                         </div>
                         <svg
                             viewBox="0 0 820 150"
@@ -752,9 +805,9 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                     What Turns Moving Searchers Into Booked Estimates
                                 </h3>
                                 <p style={{ fontSize: '0.94rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>
-                                    Rankings bring the click, but trust closes the estimate. Every US moving campaign
-                                    highlights your licensing, real crew photos, transparent quote options, and verified
-                                    post-move reviews.
+                                    Rankings bring the click, but trust closes the estimate. Every United States moving
+                                    campaign highlights your licensing, real crew photos, transparent quote options, and
+                                    verified post-move reviews.
                                 </p>
                             </div>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
@@ -774,7 +827,50 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 6. 6 MOVING SEO MISTAKES TO AVOID ───────────────────────── */}
+                {/* ── 6.5 ALL 50 UNITED STATES & CITIES A–Z COVERAGE ──────────── */}
+                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderBottom: '1px solid var(--border-color)' }}>
+                    <div style={{ maxWidth: '840px', marginBottom: '2.5rem' }}>
+                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                            A TO Z COVERAGE • UNITED STATES
+                        </span>
+                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
+                            United States States &amp; Cities We Target for Moving Companies (A–Z)
+                        </h2>
+                        <p style={{ fontSize: '1rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                            Whether your trucks handle local residential moves in one metro area or interstate
+                            relocations across state lines, we build unique, non-spammy service-area pages tailored to
+                            every United States market below:
+                        </p>
+                    </div>
+
+                    <div
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
+                            gap: '1rem',
+                        }}
+                    >
+                        {usStatesAndCities.map((item) => (
+                            <div
+                                key={item.state}
+                                style={{
+                                    border: '1px solid var(--border-color)',
+                                    padding: '1.1rem 1.25rem',
+                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                }}
+                            >
+                                <div style={{ fontSize: '0.98rem', fontWeight: 800, color: 'var(--accent-color)', marginBottom: '0.35rem' }}>
+                                    {item.state}
+                                </div>
+                                <div style={{ fontSize: '0.86rem', lineHeight: 1.55, opacity: 0.8 }}>
+                                    {item.cities}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* ── 7. 6 MOVING SEO MISTAKES TO AVOID ───────────────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 6vw, 5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
                     <div style={{ maxWidth: '820px' }}>
                         <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
@@ -874,8 +970,8 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                 Ready to Book More Exclusive Moving Jobs?
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Share your moving company website and target US cities for a free SEO audit—get a clear
-                                plan to win Maps 3-Pack calls and Page-1 leads.
+                                Share your moving company website and target United States cities for a free SEO
+                                audit—get a clear plan to win Maps 3-Pack calls and Page-1 leads.
                             </p>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>

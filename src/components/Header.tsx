@@ -28,7 +28,7 @@ const SERVICE_MENU_ITEMS = [
 ];
 
 const INDUSTRY_MENU_ITEMS = [
-    'Moving Companies (USA)',
+    'Moving Companies (United States)',
     'Plumbing & HVAC',
     'Roofing & Solar',
     'Dental & Healthcare',
@@ -251,7 +251,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                     {INDUSTRY_MENU_ITEMS.map((industryName) => (
                                         <Link
                                             key={industryName}
-                                            to={industryName === 'Moving Companies (USA)' ? '/moving-company-seo' : '/contact'}
+                                            to={industryName === 'Moving Companies (United States)' ? '/moving-company-seo' : '/contact'}
                                             className="header-dropdown-item"
                                             onClick={() => setOpenDropdown(null)}
                                         >
