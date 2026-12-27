@@ -196,6 +196,10 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                     onClose();
                                                                     setOpenGroup(null);
                                                                     navigate('/google-business-profile-optimization');
+                                                                } else if (item === 'On-Page SEO') {
+                                                                    onClose();
+                                                                    setOpenGroup(null);
+                                                                    navigate('/on-page-seo');
                                                                 } else {
                                                                     handleSectionNav('services');
                                                                 }

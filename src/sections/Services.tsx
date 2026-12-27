@@ -58,7 +58,7 @@ const services: ServiceItem[] = [
             'High-CTR title tags and meta descriptions written for real human readers',
             'Contextual internal linking to pass authority to your highest-converting service pages',
         ],
-        internalLinkPath: '', // Internal link will be added later
+        internalLinkPath: '/on-page-seo',
     },
     {
         num: '04',
