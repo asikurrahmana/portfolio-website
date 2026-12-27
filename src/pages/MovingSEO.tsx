@@ -245,7 +245,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                     {
                         '@type': 'ListItem',
                         position: 2,
-                        name: 'Moving Company SEO (United States)',
+                        name: 'Moving Company SEO',
                         item: 'https://www.localseoexpertpro.com/moving-company-seo',
                     },
                 ],

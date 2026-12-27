@@ -21,7 +21,7 @@ const SERVICE_MENU_ITEMS = [
 ];
 
 const INDUSTRY_MENU_ITEMS = [
-    'Moving Companies (United States)',
+    'Moving Companies',
     'Plumbing & HVAC',
     'Roofing & Solar',
     'Dental & Healthcare',
@@ -269,7 +269,7 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                     {INDUSTRY_MENU_ITEMS.map((item) => (
                                                         <Link
                                                             key={item}
-                                                            to={item === 'Moving Companies (United States)' ? '/moving-company-seo' : '/contact'}
+                                                            to={item === 'Moving Companies' ? '/moving-company-seo' : '/contact'}
                                                             onClick={onClose}
                                                             style={{
                                                                 color: 'var(--text-color)',
