@@ -174,7 +174,25 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
         '@context': 'https://schema.org',
         '@graph': [
             {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Home',
+                        item: 'https://www.localseoexpertpro.com/',
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Google Business Profile Optimization',
+                        item: 'https://www.localseoexpertpro.com/google-business-profile-optimization',
+                    },
+                ],
+            },
+            {
                 '@type': 'Service',
+                '@id': 'https://www.localseoexpertpro.com/google-business-profile-optimization#service',
                 name: 'Google Business Profile Optimization & Ranking',
                 serviceType: 'Google Business Profile Management & Optimization',
                 provider: {
@@ -183,8 +201,9 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     url: 'https://www.localseoexpertpro.com/',
                 },
                 url: 'https://www.localseoexpertpro.com/google-business-profile-optimization',
+                image: 'https://www.localseoexpertpro.com/images/google-business-profile-optimization-insights.jpg',
                 description:
-                    'Dedicated Google Business Profile optimization service: category tuning, service menu setup, weekly GBP posts, Q&A seeding, review workflow, and suspension recovery.',
+                    'Guideline-safe Google Business Profile optimization service: category tuning, service menu setup, weekly GBP posts, Q&A seeding, review growth, and suspension recovery.',
             },
             {
                 '@type': 'FAQPage',
@@ -203,17 +222,40 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>Google Business Profile Optimization &amp; Ranking | Asikur Rahman Asik</title>
+                <title>Google Business Profile Optimization | Asikur Rahman Asik</title>
                 <meta
                     name="description"
-                    content="Get more phone calls and Google Maps 3-Pack visibility with dedicated Google Business Profile optimization. Category tuning, service setup, review growth, and suspension recovery."
+                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth & suspension recovery."
                 />
                 <meta
                     name="keywords"
                     content="Google Business Profile optimization service, Google Business Profile ranking expert, GBP management service, Google Business Profile suspension recovery, Google Maps 3-pack optimization, GBP audit"
                 />
                 <link rel="canonical" href="https://www.localseoexpertpro.com/google-business-profile-optimization" />
-                <meta property="og:url" content="https://www.localseoexpertpro.com/google-business-profile-optimization" />
+                <meta property="og:type" content="website" />
+                <meta
+                    property="og:url"
+                    content="https://www.localseoexpertpro.com/google-business-profile-optimization"
+                />
+                <meta property="og:title" content="Google Business Profile Optimization | Asikur Rahman Asik" />
+                <meta
+                    property="og:description"
+                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth & suspension recovery."
+                />
+                <meta
+                    property="og:image"
+                    content="https://www.localseoexpertpro.com/images/google-business-profile-optimization-insights.jpg"
+                />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Google Business Profile Optimization | Asikur Rahman Asik" />
+                <meta
+                    name="twitter:description"
+                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth & suspension recovery."
+                />
+                <meta
+                    name="twitter:image"
+                    content="https://www.localseoexpertpro.com/images/google-business-profile-optimization-insights.jpg"
+                />
                 <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
             </Helmet>
 

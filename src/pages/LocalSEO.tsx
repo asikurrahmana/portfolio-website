@@ -118,17 +118,36 @@ const LocalSEO: React.FC<LocalSEOProps> = ({ theme }) => {
         '@context': 'https://schema.org',
         '@graph': [
             {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Home',
+                        item: 'https://www.localseoexpertpro.com/',
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Local SEO Services',
+                        item: 'https://www.localseoexpertpro.com/local-seo',
+                    },
+                ],
+            },
+            {
                 '@type': 'Service',
+                '@id': 'https://www.localseoexpertpro.com/local-seo#service',
                 name: 'Local SEO Services',
-                serviceType: 'Local SEO & Google Business Profile Optimization',
+                serviceType: 'Local SEO & Website Ranking Optimization',
                 provider: {
                     '@type': 'Person',
                     name: 'Asikur Rahman Asik',
                     url: 'https://www.localseoexpertpro.com/',
                 },
                 url: 'https://www.localseoexpertpro.com/local-seo',
+                image: 'https://www.localseoexpertpro.com/images/google-maps-3-pack-ranking-effect.jpg',
                 description:
-                    'Dedicated local SEO services for small and service-based businesses: Google Business Profile optimization, On-Page SEO, local citations, technical website audit, and white-hat local link building.',
+                    'White-hat local SEO services for service businesses: 50-point audit, On-Page SEO, local citation cleanup, Technical Schema, and Google Maps 3-Pack ranking.',
             },
             {
                 '@type': 'FAQPage',
@@ -147,17 +166,37 @@ const LocalSEO: React.FC<LocalSEOProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>Local SEO Services | Rank Your Website &amp; Google Business Profile #1</title>
+                <title>Local SEO Services for Small Business | Asikur Rahman Asik</title>
                 <meta
                     name="description"
-                    content="Hire a dedicated local SEO specialist for service businesses. Rank your website on Page 1 and your Google Business Profile in the Maps 3-Pack with white-hat local SEO services."
+                    content="Rank higher on Google Search & Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and more local calls—no lock-in contracts."
                 />
                 <meta
                     name="keywords"
-                    content="local SEO services, local SEO specialist for service businesses, affordable local SEO services for small business, Google Business Profile optimization service, how to rank in Google Maps 3-pack, local citation cleanup, local SEO audit"
+                    content="local SEO services, affordable local SEO services for small business, local SEO specialist for service businesses, Google Maps 3-pack ranking, local citation cleanup, local SEO audit"
                 />
                 <link rel="canonical" href="https://www.localseoexpertpro.com/local-seo" />
+                <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.localseoexpertpro.com/local-seo" />
+                <meta property="og:title" content="Local SEO Services for Small Business | Asikur Rahman Asik" />
+                <meta
+                    property="og:description"
+                    content="Rank higher on Google Search & Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and more local calls—no lock-in contracts."
+                />
+                <meta
+                    property="og:image"
+                    content="https://www.localseoexpertpro.com/images/google-maps-3-pack-ranking-effect.jpg"
+                />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Local SEO Services for Small Business | Asikur Rahman Asik" />
+                <meta
+                    name="twitter:description"
+                    content="Rank higher on Google Search & Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and more local calls."
+                />
+                <meta
+                    name="twitter:image"
+                    content="https://www.localseoexpertpro.com/images/google-maps-3-pack-ranking-effect.jpg"
+                />
                 <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
             </Helmet>
 
