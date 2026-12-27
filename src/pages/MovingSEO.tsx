@@ -40,7 +40,7 @@ const usStatesAndCities = [
     { state: 'New Hampshire', cities: 'Manchester, Nashua, Concord' },
     { state: 'New Jersey', cities: 'Newark, Jersey City, Paterson, Elizabeth, Edison' },
     { state: 'New Mexico', cities: 'Albuquerque, Las Cruces, Santa Fe' },
-    { state: 'New York', cities: 'New York City, Buffalo, Rochester, Yonkers, Syracuse, Albany' },
+    { state: 'New York', cities: 'New York City, Manhattan, Brooklyn, Queens, The Bronx, Staten Island, Long Island, Nassau County, Buffalo, Rochester, Yonkers, Syracuse, Albany' },
     { state: 'North Carolina', cities: 'Charlotte, Raleigh, Greensboro, Durham, Winston-Salem' },
     { state: 'North Dakota', cities: 'Fargo, Bismarck, Grand Forks' },
     { state: 'Ohio', cities: 'Columbus, Cleveland, Cincinnati, Toledo, Akron' },
@@ -255,10 +255,18 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                 '@id': 'https://www.localseoexpertpro.com/moving-company-seo#service',
                 name: 'Moving Company SEO Services',
                 serviceType: 'SEO Services for Moving Companies',
-                areaServed: {
-                    '@type': 'Country',
-                    name: 'United States',
-                },
+                areaServed: [
+                    { '@type': 'Country', name: 'United States' },
+                    { '@type': 'State', name: 'New York' },
+                    { '@type': 'State', name: 'New Jersey' },
+                    { '@type': 'City', name: 'Brooklyn' },
+                    { '@type': 'City', name: 'Manhattan' },
+                    { '@type': 'City', name: 'Queens' },
+                    { '@type': 'City', name: 'The Bronx' },
+                    { '@type': 'City', name: 'Staten Island' },
+                    { '@type': 'Place', name: 'Nassau County' },
+                    { '@type': 'Place', name: 'Long Island' },
+                ],
                 provider: {
                     '@type': 'Person',
                     name: 'Asikur Rahman Asik',
@@ -266,7 +274,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                 },
                 url: 'https://www.localseoexpertpro.com/moving-company-seo',
                 description:
-                    'White-hat moving company SEO services: Google Maps 3-Pack optimization, local and long-distance moving pages, citation cleanup, and organic lead growth.',
+                    'Grow your moving business with proven moving company SEO strategies. Attract local customers, improve Google visibility, and get more quote requests.',
             },
             {
                 '@type': 'FAQPage',
@@ -288,7 +296,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                 <title>Moving Company SEO Services | Rank Movers #1 on Google</title>
                 <meta
                     name="description"
-                    content="Grow exclusive moving leads with white-hat moving company SEO services. Rank #1 in Google Maps 3-Pack and organic search—no paid ads or shared broker leads."
+                    content="Grow your moving business with proven moving company SEO strategies. Attract local customers, improve Google visibility, and get more quote requests."
                 />
                 <meta
                     name="keywords"
@@ -302,13 +310,13 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                 <meta property="og:title" content="Moving Company SEO Services | Rank Movers #1 on Google" />
                 <meta
                     property="og:description"
-                    content="Grow exclusive moving leads with white-hat moving company SEO services. Rank #1 in Google Maps 3-Pack and organic search—no paid ads or shared broker leads."
+                    content="Grow your moving business with proven moving company SEO strategies. Attract local customers, improve Google visibility, and get more quote requests."
                 />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Moving Company SEO Services | Rank Movers #1 on Google" />
                 <meta
                     name="twitter:description"
-                    content="Grow exclusive moving leads with white-hat moving company SEO services. Rank #1 in Google Maps 3-Pack and organic search—no paid ads or shared broker leads."
+                    content="Grow your moving business with proven moving company SEO strategies. Attract local customers, improve Google visibility, and get more quote requests."
                 />
                 <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
             </Helmet>
@@ -978,6 +986,52 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                             relocations across state lines, we build unique, non-spammy service-area pages tailored to
                             every United States market below:
                         </p>
+                    </div>
+
+                    {/* Priority New York & New Jersey Metro Locations */}
+                    <div
+                        style={{
+                            border: '1px solid var(--border-color)',
+                            backgroundColor: 'rgba(var(--text-color-rgb), 0.03)',
+                            padding: '1.5rem',
+                            marginBottom: '2rem',
+                        }}
+                    >
+                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)', display: 'block', marginBottom: '0.75rem' }}>
+                            PRIORITY METRO &amp; BOROUGH COVERAGE
+                        </span>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))',
+                                gap: '0.75rem',
+                            }}
+                        >
+                            {[
+                                'New York',
+                                'Brooklyn',
+                                'Staten Island',
+                                'New Jersey',
+                                'Queens',
+                                'Manhattan',
+                                'Nassau County',
+                                'Long Island',
+                                'The Bronx',
+                            ].map((loc) => (
+                                <div
+                                    key={loc}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '0.75rem 1rem',
+                                        fontSize: '0.92rem',
+                                        fontWeight: 700,
+                                        backgroundColor: 'var(--bg-color)',
+                                    }}
+                                >
+                                    {loc}
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
                     <div
