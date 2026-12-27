@@ -8,129 +8,130 @@ interface OffPageSEOProps {
     theme: 'light' | 'dark';
 }
 
-const offPageChallenges = [
+const authorityPillars = [
     {
-        tag: 'SIGNAL 01',
-        title: 'Strong Website, Low Domain Trust',
-        desc: 'Your pages are well-written and fast, yet older competitors with weaker content still outrank you because dozens of respected websites link to them.',
+        tag: 'PILLAR 01',
+        title: 'Editorial Relevance Over Raw Metrics',
+        desc: 'One genuine backlink from a respected trade blog, local news outlet, or industry association carries more ranking weight than fifty random links from unrelated websites.',
     },
     {
-        tag: 'SIGNAL 02',
-        title: 'Cheap Backlinks That Hurt Rankings',
-        desc: 'Buying bulk Fiverr links or automated directory blasts leaves footprints that trigger Google link spam filters and stall organic growth.',
+        tag: 'PILLAR 02',
+        title: 'Real Human Traffic on Referring Sites',
+        desc: 'Google checks whether real people actually visit the websites linking to you. We vet every prospect for genuine organic readership and clean editorial standards before pitching.',
     },
     {
-        tag: 'SIGNAL 03',
-        title: 'Unlinked Brand Mentions',
-        desc: 'Local blogs, podcasts, or partner sites already mention your business name without linking back to your website—leaving easy authority on the table.',
-    },
-    {
-        tag: 'SIGNAL 04',
-        title: 'Competitor Backlink Gap',
-        desc: 'Top-ranking competitors earn links from trade associations, local sponsorships, and industry publications that your business has never reached out to.',
+        tag: 'PILLAR 03',
+        title: 'Natural Anchor-Text Diversity',
+        desc: 'Forcing exact-match commercial keywords into every backlink looks artificial to Google SpamBrain. We keep anchor text natural—mixing brand names, URLs, and conversational phrases.',
     },
 ];
 
-const offPageDeliverables = [
+const linkSources = [
     {
         num: '01',
-        title: 'Competitor Backlink Gap Analysis',
-        desc: 'We study the exact referring domains helping your top three competitors rank—finding realistic, repeatable link opportunities in your niche instead of guessing.',
+        title: 'Industry & Trade Publications',
+        desc: 'Contributing practical, experience-backed insights to respected blogs and trade magazines in your field so readers and search engines recognize your brand as an authority.',
     },
     {
         num: '02',
-        title: 'Manual White-Hat Link Outreach',
-        desc: 'Every link is earned through real human outreach to relevant industry blogs, trade resources, and local publications—never automated link farms or PBNs.',
+        title: 'Unlinked Brand Mention Reclamation',
+        desc: 'Finding articles, podcasts, and community roundups that already mention your business name without a clickable link—and politely requesting a proper attribution link.',
     },
     {
         num: '03',
-        title: 'Local Digital PR & Community Mentions',
-        desc: 'We help you earn genuine coverage through local events, business spotlights, chamber memberships, and community sponsorships that Google trusts deeply.',
+        title: 'Community Sponsorships & Associations',
+        desc: 'Partnering with local chambers, trade guilds, charity events, and neighborhood organizations that naturally list and link to verified member businesses.',
     },
     {
         num: '04',
-        title: 'Unlinked Brand Mention Reclamation',
-        desc: 'When websites already talk about your company or founder without a clickable link, we reach out politely to turn those mentions into clean backlinks.',
+        title: 'Supplier, Partner & Resource Pages',
+        desc: 'Securing legitimate "Find a Certified Provider" or "Recommended Partners" links from manufacturers, distributors, and complementary businesses you already work with.',
     },
     {
         num: '05',
-        title: 'Natural Anchor-Text & Link Velocity',
-        desc: 'Over-optimized exact-match anchors look manipulative. We maintain a healthy mix of branded, URL, and natural descriptive anchors that keep your profile safe.',
+        title: 'Digital PR & Expert Commentary',
+        desc: 'Responding to journalist requests and publishing original local data or helpful seasonal checklists that earn natural editorial citations.',
     },
     {
         num: '06',
-        title: 'Toxic Link Review & Profile Hygiene',
-        desc: 'We audit your existing backlink profile for spammy scrapers or harmful legacy links and document clean, transparent monthly link reports you can verify.',
+        title: 'Competitor Link Gap Replication',
+        desc: 'Auditing the exact referring domains that helped your top three competitors reach Page 1 and systematically earning placements on the strongest shared opportunities.',
     },
 ];
 
-const offPageWorkflow = [
+const cadencePhases = [
     {
-        num: '01',
-        title: 'Backlink Audit & Competitor Benchmark',
-        desc: 'First, I review your current referring domains, anchor-text ratios, and spam score alongside your top three competitors to map out the exact authority gap.',
+        period: 'MONTH 1',
+        title: 'Backlink Audit & Prospecting',
+        items: [
+            'Audit current referring domains, anchor ratios, and any harmful legacy links',
+            'Benchmark top-3 competitors to uncover repeatable authority link gaps',
+            'Reclaim existing unlinked brand mentions and easy partner/supplier links',
+        ],
     },
     {
-        num: '02',
-        title: 'Prospect Vetting & Quality Filtering',
-        desc: 'Every target website is checked manually for real organic traffic, clean editorial standards, and topical relevance—rejecting link farms and paid-guest-post networks.',
+        period: 'MONTH 2',
+        title: 'Manual Outreach & Digital PR',
+        items: [
+            'Launch personalized outreach to vetted industry blogs and local publications',
+            'Pitch helpful expert quotes and community spotlight features',
+            'Direct new authority links to priority service pages, not just the homepage',
+        ],
     },
     {
-        num: '03',
-        title: 'Outreach, PR & Authority Placements',
-        desc: 'I run personalized outreach campaigns, pitch helpful expert contributions, reclaim unlinked brand mentions, and secure high-trust niche and local backlinks.',
-    },
-    {
-        num: '04',
-        title: 'Live Link Verification & Ranking Impact',
-        desc: 'Every month, you receive a transparent report listing each live referring URL, target page, anchor text, and the organic ranking lift across your key money pages.',
+        period: 'MONTH 3–4',
+        title: 'Authority Compounding & Reporting',
+        items: [
+            'Expand local association, sponsorship, and resource-page placements',
+            'Verify every live link is indexed cleanly by Google Search',
+            'Track organic position gains across competitive commercial keywords',
+        ],
     },
 ];
 
-const offPageMistakes = [
-    'Buying 500 backlinks for $20—automated spam links are ignored or penalized by Google SpamBrain.',
-    'Using exact-match commercial keywords as anchor text on every single backlink.',
-    'Publishing guest articles on unrelated, zero-traffic sites built solely to sell links.',
-    'Ignoring local chambers, trade associations, and supplier partner pages that offer high-trust links.',
-    'Pointing every backlink only to the homepage instead of supporting key service pages.',
-    'Skipping toxic link monitoring after a past agency ran aggressive link schemes.',
+const neverTouchList = [
+    'Private Blog Networks (PBNs) or expired domains spun up purely to sell links',
+    'Automated $20 bulk link blasts, forum spam, or blog comment software',
+    'Zero-traffic "write for us" link farms that accept any article for a fee',
+    'Keyword-stuffed exact-match anchor text repeated across dozens of domains',
+    'Reciprocal link-exchange rings that leave obvious footprints for SpamBrain',
 ];
 
 const offPageFaqs = [
     {
         id: '01',
-        q: 'What is Off-Page SEO and why does Google care about it?',
-        a: 'Off-Page SEO covers everything that happens outside your own website—primarily backlinks, brand mentions, and third-party trust signals. Google treats genuine links from respected websites as votes of confidence that help your pages outrank competitors in tough niches.',
+        q: 'How is Off-Page SEO different from On-Page SEO?',
+        a: 'On-Page SEO focuses on improving the content, headings, and structure inside your own website. Off-Page SEO builds external proof—earning backlinks, digital PR coverage, and third-party brand mentions from other trusted websites so Google sees your brand as an authority worth ranking #1.',
     },
     {
         id: '02',
-        q: 'How are your off-page SEO services safe under Google spam policies?',
-        a: 'We never buy bulk link packages, PBNs, or automated blog comments. Every placement is vetted manually for real readership and editorial relevance, with natural branded and descriptive anchor text that complies with Google Search Essentials.',
+        q: 'Why do I need manual outreach instead of buying link packages?',
+        a: 'Google ignores or penalizes automated link packages and paid link farms. Manual outreach earns placements on real websites with genuine readers, protecting your domain through every Google core and spam update.',
     },
     {
         id: '03',
-        q: 'How long does it take for new backlinks to improve website rankings?',
-        a: 'Once Google crawls and indexes a new referring page—usually within 1 to 3 weeks—its authority begins passing to your target URL. Meaningful Page-1 movement typically builds over 60 to 120 days as authority compounds.',
+        q: 'How soon do new backlinks affect search rankings?',
+        a: 'Google typically crawls and indexes a new referring page within 1 to 3 weeks. Meaningful ranking lift on competitive service keywords usually builds over 60 to 120 days as your referring domain profile grows steadily.',
     },
     {
         id: '04',
-        q: 'Do I need On-Page SEO before starting Off-Page SEO?',
-        a: 'Yes, ideally. Pointing strong backlinks to a slow page with weak headings or unclear search intent wastes part of their value. Fixing On-Page SEO first ensures every new backlink delivers maximum ranking lift.',
+        q: 'Should backlinks point only to my homepage?',
+        a: 'No. While branded links to your homepage are natural, pointing relevant editorial links directly to your core service pages helps those specific revenue pages rank much faster.',
     },
     {
         id: '05',
-        q: 'How many backlinks does my website need to reach Page 1?',
-        a: 'Quality beats quantity every time. Five editorial links from real, relevant websites in your industry often outperform fifty weak directory or spam links. We benchmark your exact top-3 competitors to set realistic monthly targets.',
+        q: 'Can you review my existing backlinks if a past agency built bad ones?',
+        a: 'Yes. Every campaign starts with a full backlink hygiene check to spot spammy scrapers or risky anchor patterns before we build fresh authority.',
     },
     {
         id: '06',
-        q: 'Do off-page brand mentions also help with AI Search recommendations?',
-        a: 'Yes. AI assistants and Google AI Overviews look at which trusted third-party websites mention and cite your brand. Consistent off-page mentions strengthen both traditional search rankings and AI visibility.',
+        q: 'Do off-page brand mentions help with AI Search tools like ChatGPT and Perplexity?',
+        a: 'Yes. AI search engines look closely at which credible third-party publications and directories mention your business. Strong off-page mentions increase the chance that AI assistants recommend your brand.',
     },
     {
         id: '07',
-        q: 'Will I see every backlink you build each month?',
-        a: 'Always. You receive a clear monthly sheet showing the exact referring URL, domain metrics, anchor text, and destination page—100% transparency with zero hidden tactics.',
+        q: 'Will I see a list of every link built each month?',
+        a: 'Yes. You receive a clear monthly report with every live referring URL, the target page it links to, the anchor text used, and indexing status.',
     },
 ];
 
@@ -168,7 +169,6 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     url: 'https://www.localseoexpertpro.com/',
                 },
                 url: 'https://www.localseoexpertpro.com/off-page-seo',
-                image: 'https://www.localseoexpertpro.com/images/website-seo-audit-ranking-growth.jpg',
                 description:
                     'White-hat off-page SEO services: manual backlink outreach, digital PR, unlinked brand mention reclamation, competitor link gap analysis, and toxic link hygiene.',
             },
@@ -208,25 +208,17 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     property="og:description"
                     content="Grow your website authority with white-hat off-page SEO services. Manual backlink outreach, digital PR, brand mentions, and competitor link gap analysis."
                 />
-                <meta
-                    property="og:image"
-                    content="https://www.localseoexpertpro.com/images/website-seo-audit-ranking-growth.jpg"
-                />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Off-Page SEO Services for Authority & Link Building" />
                 <meta
                     name="twitter:description"
                     content="Grow your website authority with white-hat off-page SEO services. Manual backlink outreach, digital PR, brand mentions, and competitor link gap analysis."
                 />
-                <meta
-                    name="twitter:image"
-                    content="https://www.localseoexpertpro.com/images/website-seo-audit-ranking-growth.jpg"
-                />
                 <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
             </Helmet>
 
             <main style={{ paddingTop: 'calc(var(--header-height, 80px) + clamp(3rem, 6vw, 5rem))' }}>
-                {/* ── 1. HERO SECTION ─────────────────────────────────────────── */}
+                {/* ── 1. HERO SECTION + CUSTOM AUTHORITY GRAPHIC ──────────────── */}
                 <section className="container" style={{ paddingBottom: 'clamp(3.5rem, 7vw, 6rem)' }}>
                     <div
                         style={{
@@ -253,7 +245,7 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                                         textTransform: 'uppercase',
                                     }}
                                 >
-                                    OFF-PAGE SEO SERVICES
+                                    OFF-PAGE SEO &amp; LINK BUILDING
                                 </span>
                             </div>
 
@@ -266,8 +258,8 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                                     margin: 0,
                                 }}
                             >
-                                Off-Page SEO That Builds Real{' '}
-                                <span style={{ color: 'var(--accent-color)' }}>Authority &amp; Trust.</span>
+                                Earn Third-Party Trust That{' '}
+                                <span style={{ color: 'var(--accent-color)' }}>Outranks Competitors.</span>
                             </h1>
 
                             <p
@@ -279,11 +271,10 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                                     margin: 0,
                                 }}
                             >
-                                In competitive search results, clean pages alone are often not enough—Google wants
-                                proof that other respected websites trust your business. Our{' '}
-                                <strong>off-page SEO services</strong> earn safe, editorial backlinks, genuine brand
-                                mentions, and local authority signals through manual outreach so your website outranks
-                                entrenched competitors without risking spam penalties.
+                                When two websites have similar service pages, Google breaks the tie by asking a simple
+                                question: which business do other credible websites actually reference and recommend?
+                                Our <strong>off-page SEO services</strong> build genuine authority through manual
+                                outreach, digital PR, and brand mention reclamation—never spammy link packages.
                             </p>
 
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.25rem' }}>
@@ -315,75 +306,96 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                                         textDecoration: 'none',
                                     }}
                                 >
-                                    See Before &amp; After ↓
+                                    See Authority Results ↓
                                 </a>
-                            </div>
-
-                            <div
-                                style={{
-                                    display: 'grid',
-                                    gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
-                                    gap: '0.9rem',
-                                    paddingTop: '1.25rem',
-                                    borderTop: '1px solid var(--border-color)',
-                                }}
-                            >
-                                {[
-                                    { title: '100% Manual Outreach', sub: 'Zero automated bots' },
-                                    { title: 'Real Traffic Sites', sub: 'Vetted editorial links' },
-                                    { title: 'Natural Anchors', sub: 'Google SpamBrain safe' },
-                                    { title: 'Full Link Reports', sub: 'Every live URL shared' },
-                                ].map((t) => (
-                                    <div key={t.title}>
-                                        <div style={{ fontSize: '12px', fontWeight: 800 }}>{t.title}</div>
-                                        <div style={{ fontSize: '11px', opacity: 0.6 }}>{t.sub}</div>
-                                    </div>
-                                ))}
                             </div>
                         </motion.div>
 
+                        {/* Bespoke Off-Page Authority & Backlink Network Visual Card */}
                         <motion.div
                             initial={{ opacity: 0, scale: 0.97 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.7, delay: 0.1 }}
                             style={{
                                 border: '1px solid var(--border-color)',
-                                backgroundColor: '#121212',
-                                overflow: 'hidden',
+                                backgroundColor: '#141414',
+                                color: '#ffffff',
+                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '1.5rem',
                             }}
                         >
-                            <img
-                                src="/images/website-seo-audit-ranking-growth.jpg"
-                                alt="Off-page SEO domain authority and organic search impression growth"
-                                width="800"
-                                height="560"
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                    OFF-PAGE AUTHORITY SNAPSHOT
+                                </span>
+                                <span style={{ fontSize: '11px', opacity: 0.6 }}>100% WHITE-HAT</span>
+                            </div>
+
+                            <svg
+                                viewBox="0 0 420 180"
+                                role="img"
+                                aria-label="Off-page SEO backlink authority network and referring domain growth chart"
                                 style={{ width: '100%', height: 'auto', display: 'block' }}
-                            />
+                            >
+                                <rect x="0" y="0" width="420" height="180" fill="#1a1a1a" rx="4" />
+                                <line x1="24" y1="145" x2="396" y2="145" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+                                <line x1="24" y1="100" x2="396" y2="100" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+                                <line x1="24" y1="55" x2="396" y2="55" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
+                                <path
+                                    d="M 28 136 C 95 130, 150 112, 210 88 C 270 64, 330 42, 392 26"
+                                    fill="none"
+                                    stroke="#ff4212"
+                                    strokeWidth="3"
+                                    strokeLinecap="round"
+                                />
+                                <circle cx="28" cy="136" r="4" fill="#ff4212" />
+                                <circle cx="148" cy="108" r="4" fill="#ff4212" />
+                                <circle cx="270" cy="64" r="4" fill="#ff4212" />
+                                <circle cx="392" cy="26" r="5" fill="#10b981" />
+                                <text x="28" y="164" fill="rgba(255,255,255,0.5)" fontSize="10">MONTH 1</text>
+                                <text x="190" y="164" fill="rgba(255,255,255,0.5)" fontSize="10">MONTH 2</text>
+                                <text x="342" y="164" fill="#10b981" fontSize="10" fontWeight="700">MONTH 4</text>
+                            </svg>
+
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
+                                {[
+                                    { val: '38+', label: 'Vetted Domains' },
+                                    { val: '0%', label: 'Spam Footprint' },
+                                    { val: 'Top 3', label: 'Target Lift' },
+                                ].map((m) => (
+                                    <div key={m.label} style={{ border: '1px solid rgba(255,255,255,0.1)', padding: '0.75rem' }}>
+                                        <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#ff4212' }}>{m.val}</div>
+                                        <div style={{ fontSize: '11px', opacity: 0.7 }}>{m.label}</div>
+                                    </div>
+                                ))}
+                            </div>
                         </motion.div>
                     </div>
                 </section>
 
-                {/* ── 2. COMMON OFF-PAGE CHALLENGES ───────────────────────────── */}
+                {/* ── 2. HOW GOOGLE JUDGES OFF-PAGE TRUST ─────────────────────── */}
                 <section style={{ padding: 'clamp(3rem, 6vw, 5rem) 0', borderTop: '1px solid var(--border-color)' }}>
                     <div className="container">
                         <div style={{ maxWidth: '760px', marginBottom: '2.25rem' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                AUTHORITY SIGNALS
+                                HOW GOOGLE MEASURES AUTHORITY
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.7rem, 3.6vw, 2.7rem)', fontWeight: 800, margin: '0.6rem 0 0 0' }}>
-                                4 Off-Page Gaps That Keep Good Websites Off Page 1
+                                3 Signals Behind Every Safe Backlink
                             </h2>
                         </div>
                         <div
                             style={{
                                 display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                                 gap: '1.25rem',
                             }}
                         >
-                            {offPageChallenges.map((c) => (
+                            {authorityPillars.map((p) => (
                                 <div
-                                    key={c.tag}
+                                    key={p.tag}
                                     style={{
                                         border: '1px solid var(--border-color)',
                                         padding: '1.5rem',
@@ -391,11 +403,11 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                                     }}
                                 >
                                     <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
-                                        {c.tag}
+                                        {p.tag}
                                     </span>
-                                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0.5rem 0 0.6rem 0' }}>{c.title}</h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                        {c.desc}
+                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '0.5rem 0 0.6rem 0' }}>{p.title}</h3>
+                                    <p style={{ fontSize: '0.94rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                        {p.desc}
                                     </p>
                                 </div>
                             ))}
@@ -403,7 +415,7 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 3. BEFORE & AFTER OFF-PAGE IMPACT ───────────────────────── */}
+                {/* ── 3. OFF-PAGE BEFORE & AFTER TRANSFORMATION ───────────────── */}
                 <section
                     id="offpage-before-after"
                     style={{
@@ -415,87 +427,75 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     <div className="container">
                         <div style={{ maxWidth: '800px', marginBottom: 'clamp(2.5rem, 4vw, 3.5rem)' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.3em', color: 'var(--accent-color)' }}>
-                                MEASURABLE AUTHORITY LIFT
+                                AUTHORITY TRANSFORMATION
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3.2rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                Off-Page SEO: Before &amp; After Link Building
+                                Before &amp; After Off-Page Link Building
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Replacing weak, random links with steady, relevant editorial backlinks and brand
-                                mentions raises domain trust—helping competitive commercial pages break onto Page 1.
+                                Closing the referring-domain gap against top competitors gives Google the confidence to
+                                move your commercial pages from page 3 onto Page 1.
                             </p>
                         </div>
 
                         <div
                             style={{
                                 display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                                gap: '2rem',
-                                alignItems: 'center',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+                                gap: '1.5rem',
                             }}
                         >
-                            <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#121212', overflow: 'hidden' }}>
-                                <img
-                                    src="/images/website-seo-before-after-ranking.jpg"
-                                    alt="Before and after off-page SEO authority and ranking growth"
-                                    width="800"
-                                    height="500"
-                                    loading="lazy"
-                                    style={{ width: '100%', height: 'auto', display: 'block' }}
-                                />
+                            <div style={{ padding: '2rem', border: '1px solid var(--border-color)', opacity: 0.78 }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em' }}>
+                                    BEFORE OFF-PAGE CAMPAIGN
+                                </span>
+                                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0.6rem 0 1rem 0' }}>
+                                    Low Domain Trust &amp; Missed Mentions
+                                </h3>
+                                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.95rem', lineHeight: 1.8 }}>
+                                    <li>Only 8 low-authority referring domains</li>
+                                    <li>Brand mentioned online without clickable links</li>
+                                    <li>Competitors hold 3x–4x more industry backlinks</li>
+                                    <li>Commercial service pages stuck on page 3–4</li>
+                                </ul>
                             </div>
 
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
-                                <div style={{ padding: '1.5rem', border: '1px solid var(--border-color)', opacity: 0.75 }}>
-                                    <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.18em', marginBottom: '0.75rem' }}>
-                                        BEFORE OFF-PAGE SEO
-                                    </div>
-                                    <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.92rem', lineHeight: 1.7 }}>
-                                        <li>8 referring domains</li>
-                                        <li>Low domain authority</li>
-                                        <li>Unlinked brand mentions</li>
-                                        <li>Outranked by older rivals</li>
-                                        <li>No niche PR placements</li>
-                                        <li>Page 3–4 commercial ranks</li>
-                                    </ul>
-                                </div>
-
-                                <div
-                                    style={{
-                                        padding: '1.5rem',
-                                        border: '1px solid var(--accent-color)',
-                                        backgroundColor: 'rgba(255, 66, 18, 0.06)',
-                                    }}
-                                >
-                                    <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.18em', color: 'var(--accent-color)', marginBottom: '0.75rem' }}>
-                                        AFTER (90–120 DAYS)
-                                    </div>
-                                    <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.92rem', lineHeight: 1.7 }}>
-                                        <li>35+ vetted referring domains</li>
-                                        <li>Steady authority growth</li>
-                                        <li>Reclaimed brand backlinks</li>
-                                        <li>Closed competitor link gap</li>
-                                        <li>Clean, natural anchor ratio</li>
-                                        <li>Page 1 Top 3 visibility</li>
-                                    </ul>
-                                </div>
+                            <div
+                                style={{
+                                    padding: '2rem',
+                                    border: '1px solid var(--accent-color)',
+                                    backgroundColor: 'rgba(255, 66, 18, 0.06)',
+                                }}
+                            >
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: '#ff4212' }}>
+                                    AFTER 90–120 DAYS OF OUTREACH
+                                </span>
+                                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0.6rem 0 1rem 0' }}>
+                                    Verified Authority &amp; Page-1 Lift
+                                </h3>
+                                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.95rem', lineHeight: 1.8 }}>
+                                    <li>38+ vetted referring domains with real readership</li>
+                                    <li>Reclaimed brand mentions &amp; association links</li>
+                                    <li>Balanced branded &amp; descriptive anchor profile</li>
+                                    <li>Core service pages competing in Page-1 Top 3</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                {/* ── 4. 6 OFF-PAGE DELIVERABLES ──────────────────────────────── */}
+                {/* ── 4. 6 LINK SOURCES WE ACTUALLY BUILD ─────────────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
                     <div style={{ maxWidth: '760px', marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
                         <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            WHAT IS INCLUDED
+                            WHITE-HAT SOURCES
                         </span>
                         <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
-                            6 Core Parts of Our Off-Page SEO Service
+                            6 Types of Backlinks &amp; Mentions We Earn
                         </h2>
                         <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                            Every link and brand mention is earned through transparent, white-hat outreach built to
-                            survive every Google core and spam update.
+                            Every link is earned through real outreach and genuine business relationships—built to stay
+                            valuable for years.
                         </p>
                     </div>
 
@@ -506,7 +506,7 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                             gap: '1.5rem',
                         }}
                     >
-                        {offPageDeliverables.map((item) => (
+                        {linkSources.map((item) => (
                             <div
                                 key={item.num}
                                 style={{
@@ -532,7 +532,7 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 5. 4-STEP OFF-PAGE WORKFLOW ─────────────────────────────── */}
+                {/* ── 5. 30 / 60 / 120-DAY CADENCE ────────────────────────────── */}
                 <section
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
@@ -541,72 +541,71 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     }}
                 >
                     <div className="container">
-                        <div style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
+                        <div style={{ marginBottom: '2.5rem' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                OUR PROCESS
+                                STEADY LINK VELOCITY
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
-                                How We Earn Safe, High-Impact Backlinks
+                                How Your Authority Compounds Over Time
                             </h2>
                         </div>
 
                         <div
                             style={{
                                 display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
                                 gap: '1.5rem',
                             }}
                         >
-                            {offPageWorkflow.map((step) => (
+                            {cadencePhases.map((phase) => (
                                 <div
-                                    key={step.num}
+                                    key={phase.period}
                                     style={{
                                         border: '1px solid var(--border-color)',
                                         padding: '1.75rem',
                                         backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.85rem',
                                     }}
                                 >
-                                    <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        STEP {step.num}
+                                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
+                                        {phase.period}
                                     </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {step.title}
+                                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                        {phase.title}
                                     </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                        {step.desc}
-                                    </p>
+                                    <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
+                                        {phase.items.map((pt) => (
+                                            <li key={pt}>{pt}</li>
+                                        ))}
+                                    </ul>
                                 </div>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                {/* ── 6. 6 OFF-PAGE MISTAKES TO AVOID ─────────────────────────── */}
+                {/* ── 6. ZERO-RISK GUARANTEE (WHAT WE NEVER TOUCH) ────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 6vw, 5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
                     <div style={{ maxWidth: '820px' }}>
                         <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            GOOGLE SPAM POLICY COMPLIANCE
+                            ZERO-RISK LINK SAFETY
                         </span>
                         <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 1.25rem 0' }}>
-                            6 Off-Page SEO Mistakes That Risk Penalties
+                            What We Never Touch Under Any Circumstances
                         </h2>
                         <ul
                             style={{
                                 margin: 0,
                                 paddingLeft: '1.25rem',
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-                                gap: '0.9rem 2rem',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '0.85rem',
                                 fontSize: '0.96rem',
                                 lineHeight: 1.65,
                                 opacity: 0.84,
                             }}
                         >
-                            {offPageMistakes.map((mistake) => (
-                                <li key={mistake}>{mistake}</li>
+                            {neverTouchList.map((item) => (
+                                <li key={item}>{item}</li>
                             ))}
                         </ul>
                     </div>
@@ -681,11 +680,11 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     >
                         <div style={{ maxWidth: '600px' }}>
                             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', fontWeight: 800, margin: '0 0 0.75rem 0' }}>
-                                Ready to Build Authority That Outranks Competitors?
+                                Ready to Outrank Older Competitors Safely?
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Request a free backlink gap review—see where your top competitors earn their links and
-                                how we can build safer, stronger authority for your site.
+                                Share your domain and top two competitors for a free backlink gap review—see exactly
+                                which authority placements can lift your rankings.
                             </p>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
