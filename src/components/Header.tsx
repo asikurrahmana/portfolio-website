@@ -202,6 +202,9 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                 } else if (serviceName === 'Off-Page SEO') {
                                                     setOpenDropdown(null);
                                                     navigate('/off-page-seo');
+                                                } else if (serviceName === 'Local Citations') {
+                                                    setOpenDropdown(null);
+                                                    navigate('/local-citations');
                                                 } else {
                                                     handleSectionLink('services');
                                                 }

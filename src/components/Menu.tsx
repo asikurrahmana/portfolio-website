@@ -204,6 +204,10 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                     onClose();
                                                                     setOpenGroup(null);
                                                                     navigate('/off-page-seo');
+                                                                } else if (item === 'Local Citations') {
+                                                                    onClose();
+                                                                    setOpenGroup(null);
+                                                                    navigate('/local-citations');
                                                                 } else {
                                                                     handleSectionNav('services');
                                                                 }

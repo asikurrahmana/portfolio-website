@@ -86,7 +86,7 @@ const services: ServiceItem[] = [
             'Suppression and cleanup of duplicate or outdated business listings',
             'Manual submissions to high-trust general and industry-specific directories',
         ],
-        internalLinkPath: '', // Internal link will be added later
+        internalLinkPath: '/local-citations',
     },
     {
         num: '06',
