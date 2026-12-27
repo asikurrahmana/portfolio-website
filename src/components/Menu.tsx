@@ -200,6 +200,10 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                     onClose();
                                                                     setOpenGroup(null);
                                                                     navigate('/on-page-seo');
+                                                                } else if (item === 'Off-Page SEO') {
+                                                                    onClose();
+                                                                    setOpenGroup(null);
+                                                                    navigate('/off-page-seo');
                                                                 } else {
                                                                     handleSectionNav('services');
                                                                 }

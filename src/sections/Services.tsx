@@ -72,7 +72,7 @@ const services: ServiceItem[] = [
             'Unlinked brand mention reclamation and competitor backlink gap closing',
             'Toxic link review and clean anchor-text distribution for long-term safety',
         ],
-        internalLinkPath: '', // Internal link will be added later
+        internalLinkPath: '/off-page-seo',
     },
     {
         num: '05',
