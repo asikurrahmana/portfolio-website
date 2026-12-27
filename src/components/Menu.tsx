@@ -208,6 +208,10 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                     onClose();
                                                                     setOpenGroup(null);
                                                                     navigate('/local-citations');
+                                                                } else if (item === 'Website Audit') {
+                                                                    onClose();
+                                                                    setOpenGroup(null);
+                                                                    navigate('/website-audit');
                                                                 } else {
                                                                     handleSectionNav('services');
                                                                 }

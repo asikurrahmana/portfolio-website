@@ -100,7 +100,7 @@ const services: ServiceItem[] = [
             'Identification of thin content, cannibalization, and missed buyer keywords',
             'Prioritized 90-day implementation roadmap ranked by fastest ranking impact',
         ],
-        internalLinkPath: '', // Internal link will be added later
+        internalLinkPath: '/website-audit',
     },
     {
         num: '07',

@@ -205,6 +205,9 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                 } else if (serviceName === 'Local Citations') {
                                                     setOpenDropdown(null);
                                                     navigate('/local-citations');
+                                                } else if (serviceName === 'Website Audit') {
+                                                    setOpenDropdown(null);
+                                                    navigate('/website-audit');
                                                 } else {
                                                     handleSectionLink('services');
                                                 }
