@@ -212,6 +212,10 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                     onClose();
                                                                     setOpenGroup(null);
                                                                     navigate('/website-audit');
+                                                                } else if (item === 'Technical SEO') {
+                                                                    onClose();
+                                                                    setOpenGroup(null);
+                                                                    navigate('/technical-seo');
                                                                 } else {
                                                                     handleSectionNav('services');
                                                                 }

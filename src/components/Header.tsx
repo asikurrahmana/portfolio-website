@@ -208,6 +208,9 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                 } else if (serviceName === 'Website Audit') {
                                                     setOpenDropdown(null);
                                                     navigate('/website-audit');
+                                                } else if (serviceName === 'Technical SEO') {
+                                                    setOpenDropdown(null);
+                                                    navigate('/technical-seo');
                                                 } else {
                                                     handleSectionLink('services');
                                                 }

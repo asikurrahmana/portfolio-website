@@ -114,7 +114,7 @@ const services: ServiceItem[] = [
             'XML sitemap, robots.txt, canonicalization, and 404/redirect chain cleanup',
             'JSON-LD LocalBusiness, Service, and FAQPage schema implementation',
         ],
-        internalLinkPath: '', // Internal link will be added later
+        internalLinkPath: '/technical-seo',
     },
     {
         num: '08',
