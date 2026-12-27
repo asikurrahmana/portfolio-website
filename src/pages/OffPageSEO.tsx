@@ -12,17 +12,17 @@ const authorityPillars = [
     {
         tag: 'PILLAR 01',
         title: 'Editorial Relevance Over Raw Metrics',
-        desc: 'One genuine backlink from a respected trade blog, local news outlet, or industry association carries more ranking weight than fifty random links from unrelated websites.',
+        desc: 'One genuine backlink from a respected trade blog, local news outlet, or industry association carries far more ranking weight than fifty random links from unrelated websites. Search engines look closely at whether the linking page actually belongs in your topic neighborhood.',
     },
     {
         tag: 'PILLAR 02',
         title: 'Real Human Traffic on Referring Sites',
-        desc: 'Google checks whether real people actually visit the websites linking to you. We vet every prospect for genuine organic readership and clean editorial standards before pitching.',
+        desc: 'Google checks whether real people actually visit the websites linking to you. We inspect every prospect for genuine organic readership, consistent publishing history, and clean editorial standards before ever sending an outreach email.',
     },
     {
         tag: 'PILLAR 03',
         title: 'Natural Anchor-Text Diversity',
-        desc: 'Forcing exact-match commercial keywords into every backlink looks artificial to Google SpamBrain. We keep anchor text natural—mixing brand names, URLs, and conversational phrases.',
+        desc: 'Forcing exact-match commercial keywords into every backlink looks artificial to Google SpamBrain. We keep anchor text natural—balancing brand names, naked URLs, and conversational descriptive phrases that match how real editors link.',
     },
 ];
 
@@ -30,17 +30,17 @@ const linkSources = [
     {
         num: '01',
         title: 'Industry & Trade Publications',
-        desc: 'Contributing practical, experience-backed insights to respected blogs and trade magazines in your field so readers and search engines recognize your brand as an authority.',
+        desc: 'Contributing practical, experience-backed insights to respected blogs and trade magazines in your field so both readers and search engines recognize your business as a credible authority.',
     },
     {
         num: '02',
         title: 'Unlinked Brand Mention Reclamation',
-        desc: 'Finding articles, podcasts, and community roundups that already mention your business name without a clickable link—and politely requesting a proper attribution link.',
+        desc: 'Finding articles, podcasts, and community roundups that already mention your business name without a clickable link—and politely requesting a proper attribution link back to your site.',
     },
     {
         num: '03',
         title: 'Community Sponsorships & Associations',
-        desc: 'Partnering with local chambers, trade guilds, charity events, and neighborhood organizations that naturally list and link to verified member businesses.',
+        desc: 'Partnering with local chambers, trade guilds, charity events, and neighborhood organizations that naturally list and link to verified member businesses on trusted domains.',
     },
     {
         num: '04',
@@ -50,7 +50,7 @@ const linkSources = [
     {
         num: '05',
         title: 'Digital PR & Expert Commentary',
-        desc: 'Responding to journalist requests and publishing original local data or helpful seasonal checklists that earn natural editorial citations.',
+        desc: 'Responding to journalist requests and publishing original data or helpful seasonal checklists that earn natural editorial citations from high-trust news and consumer sites.',
     },
     {
         num: '06',
@@ -67,15 +67,17 @@ const cadencePhases = [
             'Audit current referring domains, anchor ratios, and any harmful legacy links',
             'Benchmark top-3 competitors to uncover repeatable authority link gaps',
             'Reclaim existing unlinked brand mentions and easy partner/supplier links',
+            'Build a vetted prospect list filtered for real organic traffic and relevance',
         ],
     },
     {
         period: 'MONTH 2',
         title: 'Manual Outreach & Digital PR',
         items: [
-            'Launch personalized outreach to vetted industry blogs and local publications',
+            'Launch personalized outreach to vetted industry blogs and trade publications',
             'Pitch helpful expert quotes and community spotlight features',
             'Direct new authority links to priority service pages, not just the homepage',
+            'Maintain a safe, natural anchor-text mix across every placement',
         ],
     },
     {
@@ -83,8 +85,9 @@ const cadencePhases = [
         title: 'Authority Compounding & Reporting',
         items: [
             'Expand local association, sponsorship, and resource-page placements',
-            'Verify every live link is indexed cleanly by Google Search',
+            'Verify every live link is crawled and indexed cleanly by Google Search',
             'Track organic position gains across competitive commercial keywords',
+            'Deliver transparent monthly link sheets with every live referring URL',
         ],
     },
 ];
@@ -130,6 +133,11 @@ const offPageFaqs = [
     },
     {
         id: '07',
+        q: 'What makes a backlink "safe" under Google Spam Policies?',
+        a: 'A safe backlink comes from a real website with genuine organic traffic, editorial oversight, topical relevance to your business, and natural anchor text—earned without automated link schemes.',
+    },
+    {
+        id: '08',
         q: 'Will I see a list of every link built each month?',
         a: 'Yes. You receive a clear monthly report with every live referring URL, the target page it links to, the anchor text used, and indexing status.',
     },
@@ -169,6 +177,7 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     url: 'https://www.localseoexpertpro.com/',
                 },
                 url: 'https://www.localseoexpertpro.com/off-page-seo',
+                image: 'https://www.localseoexpertpro.com/images/digital-pr-link-outreach.jpg',
                 description:
                     'White-hat off-page SEO services: manual backlink outreach, digital PR, unlinked brand mention reclamation, competitor link gap analysis, and toxic link hygiene.',
             },
@@ -208,11 +217,19 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     property="og:description"
                     content="Grow your website authority with white-hat off-page SEO services. Manual backlink outreach, digital PR, brand mentions, and competitor link gap analysis."
                 />
+                <meta
+                    property="og:image"
+                    content="https://www.localseoexpertpro.com/images/digital-pr-link-outreach.jpg"
+                />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content="Off-Page SEO Services for Authority & Link Building" />
                 <meta
                     name="twitter:description"
                     content="Grow your website authority with white-hat off-page SEO services. Manual backlink outreach, digital PR, brand mentions, and competitor link gap analysis."
+                />
+                <meta
+                    name="twitter:image"
+                    content="https://www.localseoexpertpro.com/images/digital-pr-link-outreach.jpg"
                 />
                 <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
             </Helmet>
@@ -311,66 +328,24 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                             </div>
                         </motion.div>
 
-                        {/* Bespoke Off-Page Authority & Backlink Network Visual Card */}
+                        {/* Hero Right Image: Digital PR & Link Outreach */}
                         <motion.div
                             initial={{ opacity: 0, scale: 0.97 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.7, delay: 0.1 }}
                             style={{
                                 border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '1.5rem',
+                                backgroundColor: '#121212',
+                                overflow: 'hidden',
                             }}
                         >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    OFF-PAGE AUTHORITY SNAPSHOT
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.6 }}>100% WHITE-HAT</span>
-                            </div>
-
-                            <svg
-                                viewBox="0 0 420 180"
-                                role="img"
-                                aria-label="Off-page SEO backlink authority network and referring domain growth chart"
+                            <img
+                                src="/images/digital-pr-link-outreach.jpg"
+                                alt="Digital PR and white-hat link outreach showing editorial pitching, trade publications, and referring domain growth"
+                                width="800"
+                                height="560"
                                 style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="0" y="0" width="420" height="180" fill="#1a1a1a" rx="4" />
-                                <line x1="24" y1="145" x2="396" y2="145" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
-                                <line x1="24" y1="100" x2="396" y2="100" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-                                <line x1="24" y1="55" x2="396" y2="55" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
-                                <path
-                                    d="M 28 136 C 95 130, 150 112, 210 88 C 270 64, 330 42, 392 26"
-                                    fill="none"
-                                    stroke="#ff4212"
-                                    strokeWidth="3"
-                                    strokeLinecap="round"
-                                />
-                                <circle cx="28" cy="136" r="4" fill="#ff4212" />
-                                <circle cx="148" cy="108" r="4" fill="#ff4212" />
-                                <circle cx="270" cy="64" r="4" fill="#ff4212" />
-                                <circle cx="392" cy="26" r="5" fill="#10b981" />
-                                <text x="28" y="164" fill="rgba(255,255,255,0.5)" fontSize="10">MONTH 1</text>
-                                <text x="190" y="164" fill="rgba(255,255,255,0.5)" fontSize="10">MONTH 2</text>
-                                <text x="342" y="164" fill="#10b981" fontSize="10" fontWeight="700">MONTH 4</text>
-                            </svg>
-
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
-                                {[
-                                    { val: '38+', label: 'Vetted Domains' },
-                                    { val: '0%', label: 'Spam Footprint' },
-                                    { val: 'Top 3', label: 'Target Lift' },
-                                ].map((m) => (
-                                    <div key={m.label} style={{ border: '1px solid rgba(255,255,255,0.1)', padding: '0.75rem' }}>
-                                        <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#ff4212' }}>{m.val}</div>
-                                        <div style={{ fontSize: '11px', opacity: 0.7 }}>{m.label}</div>
-                                    </div>
-                                ))}
-                            </div>
+                            />
                         </motion.div>
                     </div>
                 </section>
@@ -434,105 +409,109 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
                                 Closing the referring-domain gap against top competitors gives Google the confidence to
-                                move your commercial pages from page 3 onto Page 1.
+                                move your commercial pages from page 3 onto Page 1—without risking a link spam penalty.
                             </p>
                         </div>
 
                         <div
                             style={{
                                 display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-                                gap: '1.5rem',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                                gap: '2rem',
+                                alignItems: 'center',
                             }}
                         >
-                            <div style={{ padding: '2rem', border: '1px solid var(--border-color)', opacity: 0.78 }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em' }}>
-                                    BEFORE OFF-PAGE CAMPAIGN
-                                </span>
-                                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0.6rem 0 1rem 0' }}>
-                                    Low Domain Trust &amp; Missed Mentions
-                                </h3>
-                                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.95rem', lineHeight: 1.8 }}>
-                                    <li>Only 8 low-authority referring domains</li>
-                                    <li>Brand mentioned online without clickable links</li>
-                                    <li>Competitors hold 3x–4x more industry backlinks</li>
-                                    <li>Commercial service pages stuck on page 3–4</li>
-                                </ul>
+                            <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#121212', overflow: 'hidden' }}>
+                                <img
+                                    src="/images/offpage-seo-before-after.jpg"
+                                    alt="Before and after off-page SEO backlinks comparison showing 8 referring domains growing to 38+ vetted domains"
+                                    width="800"
+                                    height="500"
+                                    loading="lazy"
+                                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                                />
                             </div>
 
-                            <div
-                                style={{
-                                    padding: '2rem',
-                                    border: '1px solid var(--accent-color)',
-                                    backgroundColor: 'rgba(255, 66, 18, 0.06)',
-                                }}
-                            >
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: '#ff4212' }}>
-                                    AFTER 90–120 DAYS OF OUTREACH
-                                </span>
-                                <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0.6rem 0 1rem 0' }}>
-                                    Verified Authority &amp; Page-1 Lift
-                                </h3>
-                                <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.95rem', lineHeight: 1.8 }}>
-                                    <li>38+ vetted referring domains with real readership</li>
-                                    <li>Reclaimed brand mentions &amp; association links</li>
-                                    <li>Balanced branded &amp; descriptive anchor profile</li>
-                                    <li>Core service pages competing in Page-1 Top 3</li>
-                                </ul>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+                                <div style={{ padding: '1.5rem', border: '1px solid var(--border-color)', opacity: 0.78 }}>
+                                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.18em', display: 'block', marginBottom: '0.75rem' }}>
+                                        BEFORE OUTREACH
+                                    </span>
+                                    <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.92rem', lineHeight: 1.7 }}>
+                                        <li>8 referring domains</li>
+                                        <li>Low domain trust</li>
+                                        <li>Unlinked brand mentions</li>
+                                        <li>Outranked by older rivals</li>
+                                        <li>Page 3–4 service ranks</li>
+                                    </ul>
+                                </div>
+
+                                <div
+                                    style={{
+                                        padding: '1.5rem',
+                                        border: '1px solid var(--accent-color)',
+                                        backgroundColor: 'rgba(255, 66, 18, 0.06)',
+                                    }}
+                                >
+                                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.18em', color: '#ff4212', display: 'block', marginBottom: '0.75rem' }}>
+                                        AFTER (120 DAYS)
+                                    </span>
+                                    <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.92rem', lineHeight: 1.7 }}>
+                                        <li>38+ vetted domains</li>
+                                        <li>Editorial PR placements</li>
+                                        <li>Reclaimed brand links</li>
+                                        <li>Balanced anchor ratio</li>
+                                        <li>Page 1 Top 3 visibility</li>
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                {/* ── 4. 6 LINK SOURCES WE ACTUALLY BUILD ─────────────────────── */}
+                {/* ── 4. SAFE ANCHOR TEXT & QUALITY VETTING VISUAL ────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <div style={{ maxWidth: '760px', marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            WHITE-HAT SOURCES
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
-                            6 Types of Backlinks &amp; Mentions We Earn
-                        </h2>
-                        <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                            Every link is earned through real outreach and genuine business relationships—built to stay
-                            valuable for years.
-                        </p>
-                    </div>
-
                     <div
                         style={{
                             display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                            gap: '1.5rem',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                            gap: 'clamp(2rem, 4vw, 4rem)',
+                            alignItems: 'center',
                         }}
                     >
-                        {linkSources.map((item) => (
-                            <div
-                                key={item.num}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.75rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '0.8rem',
-                                }}
-                            >
-                                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                    {item.num}
-                                </span>
-                                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                    {item.title}
-                                </h3>
-                                <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                    {item.desc}
-                                </p>
-                            </div>
-                        ))}
+                        <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#121212', overflow: 'hidden' }}>
+                            <img
+                                src="/images/safe-anchor-text-link-quality.jpg"
+                                alt="Safe anchor text distribution and link quality checklist showing 55% branded anchors and zero PBNs"
+                                width="800"
+                                height="500"
+                                loading="lazy"
+                                style={{ width: '100%', height: 'auto', display: 'block' }}
+                            />
+                        </div>
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                LINK QUALITY &amp; ANCHOR SAFETY
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.5rem)', fontWeight: 800, lineHeight: 1.1, margin: 0 }}>
+                                Why Link Quality &amp; Anchor Balance Protect Your Rankings
+                            </h2>
+                            <p style={{ fontSize: '0.98rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, margin: 0 }}>
+                                Most penalties happen not because a business built too many links, but because every
+                                link looked unnatural. Repeating exact-match service keywords as anchor text or placing
+                                links on empty sites with zero organic traffic leaves an obvious footprint.
+                            </p>
+                            <p style={{ fontSize: '0.98rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, margin: 0 }}>
+                                We keep your backlink profile natural: roughly 55% branded anchors, 25% naked URL or
+                                generic phrases, and 20% descriptive topic anchors—placed strictly on real websites with
+                                verified human readership.
+                            </p>
+                        </div>
                     </div>
                 </section>
 
-                {/* ── 5. 30 / 60 / 120-DAY CADENCE ────────────────────────────── */}
+                {/* ── 5. 6 LINK SOURCES WE ACTUALLY BUILD ─────────────────────── */}
                 <section
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
@@ -541,77 +520,133 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     }}
                 >
                     <div className="container">
-                        <div style={{ marginBottom: '2.5rem' }}>
+                        <div style={{ maxWidth: '760px', marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                STEADY LINK VELOCITY
+                                WHITE-HAT SOURCES
                             </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
-                                How Your Authority Compounds Over Time
+                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
+                                6 Types of Backlinks &amp; Mentions We Earn
                             </h2>
+                            <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                Every link is earned through real outreach and genuine business relationships—built to
+                                stay valuable for years.
+                            </p>
                         </div>
 
                         <div
                             style={{
                                 display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
                                 gap: '1.5rem',
                             }}
                         >
-                            {cadencePhases.map((phase) => (
+                            {linkSources.map((item) => (
                                 <div
-                                    key={phase.period}
+                                    key={item.num}
                                     style={{
                                         border: '1px solid var(--border-color)',
                                         padding: '1.75rem',
                                         backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '0.8rem',
                                     }}
                                 >
-                                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
-                                        {phase.period}
+                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
+                                        {item.num}
                                     </span>
-                                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
-                                        {phase.title}
+                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
+                                        {item.title}
                                     </h3>
-                                    <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
-                                        {phase.items.map((pt) => (
-                                            <li key={pt}>{pt}</li>
-                                        ))}
-                                    </ul>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                        {item.desc}
+                                    </p>
                                 </div>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                {/* ── 6. ZERO-RISK GUARANTEE (WHAT WE NEVER TOUCH) ────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 6vw, 5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ maxWidth: '820px' }}>
+                {/* ── 6. 30 / 60 / 120-DAY CADENCE + SVG CHART ────────────────── */}
+                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
+                    <div style={{ marginBottom: '2.5rem' }}>
                         <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            ZERO-RISK LINK SAFETY
+                            STEADY LINK VELOCITY
                         </span>
-                        <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 1.25rem 0' }}>
-                            What We Never Touch Under Any Circumstances
+                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
+                            How Your Authority Compounds Over Time
                         </h2>
-                        <ul
-                            style={{
-                                margin: 0,
-                                paddingLeft: '1.25rem',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '0.85rem',
-                                fontSize: '0.96rem',
-                                lineHeight: 1.65,
-                                opacity: 0.84,
-                            }}
-                        >
-                            {neverTouchList.map((item) => (
-                                <li key={item}>{item}</li>
-                            ))}
-                        </ul>
+                    </div>
+
+                    <div
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+                            gap: '1.5rem',
+                        }}
+                    >
+                        {cadencePhases.map((phase) => (
+                            <div
+                                key={phase.period}
+                                style={{
+                                    border: '1px solid var(--border-color)',
+                                    padding: '1.75rem',
+                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                }}
+                            >
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
+                                    {phase.period}
+                                </span>
+                                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                    {phase.title}
+                                </h3>
+                                <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
+                                    {phase.items.map((pt) => (
+                                        <li key={pt}>{pt}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
                     </div>
                 </section>
 
-                {/* ── 7. OFF-PAGE SEO FAQ ─────────────────────────────────────── */}
+                {/* ── 7. ZERO-RISK GUARANTEE (WHAT WE NEVER TOUCH) ────────────── */}
+                <section
+                    style={{
+                        padding: 'clamp(3.5rem, 6vw, 5rem) 0',
+                        borderTop: '1px solid var(--border-color)',
+                        borderBottom: '1px solid var(--border-color)',
+                    }}
+                >
+                    <div className="container">
+                        <div style={{ maxWidth: '820px' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                ZERO-RISK LINK SAFETY
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 1.25rem 0' }}>
+                                What We Never Touch Under Any Circumstances
+                            </h2>
+                            <ul
+                                style={{
+                                    margin: 0,
+                                    paddingLeft: '1.25rem',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '0.85rem',
+                                    fontSize: '0.96rem',
+                                    lineHeight: 1.65,
+                                    opacity: 0.84,
+                                }}
+                            >
+                                {neverTouchList.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 8. OFF-PAGE SEO FAQ ─────────────────────────────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
                     <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, margin: '0 0 2rem 0' }}>
                         Off-Page SEO <span style={{ color: 'var(--accent-color)' }}>FAQ</span>
@@ -664,7 +699,7 @@ const OffPageSEO: React.FC<OffPageSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 8. CONVERSION CTA BLOCK ─────────────────────────────────── */}
+                {/* ── 9. CONVERSION CTA BLOCK ─────────────────────────────────── */}
                 <section className="container" style={{ paddingBottom: 'clamp(4rem, 7vw, 6rem)' }}>
                     <div
                         style={{
