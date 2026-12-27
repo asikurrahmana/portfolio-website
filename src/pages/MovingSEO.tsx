@@ -1,0 +1,741 @@
+import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import Footer from '../sections/Footer';
+
+interface MovingSEOProps {
+    theme: 'light' | 'dark';
+}
+
+const whySeoMattersForMovers = [
+    {
+        num: '01',
+        title: 'Escape Expensive Google Ads Bidding Wars',
+        desc: 'In major US metro markets, clicks on "movers near me" or "long distance movers" regularly cost $15 to $45+ per click. Organic SEO and Google Maps 3-Pack rankings generate high-intent quote requests without paying for every single click.',
+    },
+    {
+        num: '02',
+        title: 'Stop Competing on Shared Lead Aggregators',
+        desc: 'Buying shared leads from third-party brokers forces your sales team to race five other moving companies to the lowest price. When homeowners find your own website and Google Business Profile directly, you own the relationship from the first call.',
+    },
+    {
+        num: '03',
+        title: 'Capture Peak Moving Season Demand Early',
+        desc: 'Families and businesses start researching movers weeks before moving day. Ranking on Page 1 before spring and summer peak months keeps your trucks booked weeks in advance instead of scrambling for last-minute jobs.',
+    },
+    {
+        num: '04',
+        title: 'Win Google Maps 3-Pack for Local Moves',
+        desc: 'Most local residential moves begin with a quick Google Maps search. An optimized Google Business Profile backed by clean local citations puts your phone number, 5-star reviews, and quote link at the very top of mobile screens.',
+    },
+    {
+        num: '05',
+        title: 'Build Instant Trust & USDOT Credibility',
+        desc: 'Customers worry about rogue brokers and surprise moving fees. A fast, well-structured website displaying your USDOT/MC credentials, insurance details, real crew photos, and verified reviews converts skeptical visitors into booked estimates.',
+    },
+    {
+        num: '06',
+        title: 'Attract High-Margin Commercial & Interstate Jobs',
+        desc: 'Dedicated service pages for office relocations, piano or specialty moving, packing services, climate-controlled storage, and state-to-state moves bring in higher-ticket contracts that generic profiles miss.',
+    },
+];
+
+const movingKeywords = [
+    { keyword: 'moving company SEO services', intent: 'Commercial / Hire', competition: 'Low–Medium', targetPage: 'Main Service / Agency Page' },
+    { keyword: 'local SEO for moving companies', intent: 'Commercial / Local', competition: 'Low–Medium', targetPage: 'Local Moving SEO Hub' },
+    { keyword: 'Google Business Profile for movers', intent: 'Solution / Map Pack', competition: 'Low', targetPage: 'GBP Optimization Guide' },
+    { keyword: 'how to get more moving leads organically', intent: 'Problem / Research', competition: 'Low', targetPage: 'Lead Gen & SEO Strategy' },
+    { keyword: 'long distance moving company SEO', intent: 'Commercial / Niche', competition: 'Low', targetPage: 'Interstate Moving SEO' },
+    { keyword: 'SEO for packing and storage companies', intent: 'Commercial / Niche', competition: 'Low', targetPage: 'Storage & Relocation Page' },
+    { keyword: 'moving company citation building', intent: 'Service / Local Trust', competition: 'Low', targetPage: 'NAP & Directory Cleanup' },
+    { keyword: 'white-hat link building for movers', intent: 'Authority / Off-Page', competition: 'Low', targetPage: 'Digital PR & Backlinks' },
+];
+
+const movingDeliverables = [
+    {
+        num: '01',
+        title: 'Google Business Profile & Map Pack Optimization',
+        desc: 'Tuning your primary category (Moving Company) and secondary categories (Moving and Storage Service, Piano Moving Service, Packaging Supply Store), adding service-area coverage, weekly moving tips posts, real truck/crew photos, and a guideline-safe review workflow.',
+    },
+    {
+        num: '02',
+        title: 'City, Suburb & Route Landing Pages',
+        desc: 'Building unique, helpful pages for the specific US cities, counties, and interstate corridors your trucks serve—so you rank for local residential moves, apartment moves, and state-to-state relocations without duplicate doorway content.',
+    },
+    {
+        num: '03',
+        title: 'Service-Specific On-Page SEO',
+        desc: 'Creating focused pages for Local Moving, Long-Distance Moving, Commercial Office Relocation, Packing Services, and Storage—structured with clear H1–H3 headings, persuasive meta tags, and fast quote request forms.',
+    },
+    {
+        num: '04',
+        title: 'Moving Directory Citations & NAP Cleanup',
+        desc: 'Cleaning up inconsistent phone numbers, old warehouse addresses, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, Angi, Moving.com, and US local chambers.',
+    },
+    {
+        num: '05',
+        title: 'Technical Speed, Mobile UX & Schema',
+        desc: 'Optimizing mobile Core Web Vitals for homeowners searching on the go, fixing index bloat, and implementing MovingCompany / LocalBusiness, Service, and FAQPage JSON-LD schema.',
+    },
+    {
+        num: '06',
+        title: 'White-Hat Local Links & Digital PR',
+        desc: 'Earning real backlinks from local real estate blogs, apartment guides, university relocation resources, neighborhood associations, and chamber of commerce directories.',
+    },
+];
+
+const movingRoadmap = [
+    {
+        period: 'MONTH 1',
+        title: 'Audit, GBP Tune-Up & Quote Tracking',
+        points: [
+            'Run a 50-point website & Google Business Profile audit against top US metro competitors',
+            'Fix call tracking, GA4 quote-form attribution, and Google Search Console indexing',
+            'Optimize GBP categories, service lists, USDOT trust signals, and NAP citations',
+        ],
+    },
+    {
+        period: 'MONTH 2',
+        title: 'Service & Service-Area Page Rollout',
+        points: [
+            'Launch or rewrite dedicated pages for Local, Long-Distance, Commercial, and Packing',
+            'Build unique city/suburb landing pages with real neighborhood and route details',
+            'Implement MovingCompany Schema.org markup and tighten internal linking',
+        ],
+    },
+    {
+        period: 'MONTH 3–4',
+        title: 'Local Links, Reviews & Peak Season Scale',
+        points: [
+            'Earn white-hat backlinks from real estate, storage, and community partner sites',
+            'Scale verified 5-star customer reviews after every completed move',
+            'Track geo-grid Map Pack rankings and cost-per-booked-move improvements',
+        ],
+    },
+];
+
+const movingMistakes = [
+    'Creating 50 thin, copy-pasted city pages where only the city name changes—Google treats these as doorway spam.',
+    'Putting a virtual office or UPS Store mailbox on your Google Business Profile, which causes immediate suspension.',
+    'Hiding your USDOT/MC numbers and insurance info, making legitimate movers look like unlicensed brokers.',
+    'Sending paid and organic traffic to a slow homepage instead of dedicated Local vs. Long-Distance quote pages.',
+    'Ignoring negative moving reviews instead of responding calmly with clear customer-service context.',
+    'Relying 100% on shared lead brokers instead of building an organic asset you own.',
+];
+
+const movingFaqs = [
+    {
+        id: '01',
+        q: 'How long does SEO take to bring moving leads for a US moving company?',
+        a: 'Most moving companies see early Google Maps call growth within 30 to 60 days after Google Business Profile optimization and citation cleanup. Competitive Page-1 organic rankings for local and long-distance moving terms typically build over 90 to 120 days.',
+    },
+    {
+        id: '02',
+        q: 'Can SEO help us get long-distance and interstate moves, not just local jobs?',
+        a: 'Yes. By creating dedicated interstate corridor pages, long-distance service guides, and authority backlinks from relocation and real estate resources, your website can capture high-ticket state-to-state moves alongside local residential jobs.',
+    },
+    {
+        id: '03',
+        q: 'Why is Google Business Profile so important for moving companies?',
+        a: 'When someone searches "movers near me" on a phone, the Google Maps 3-Pack sits above organic website links. A well-optimized profile with steady 5-star reviews and real crew photos generates direct calls before prospects ever compare five other websites.',
+    },
+    {
+        id: '04',
+        q: 'Do you follow Google rules for service-area moving companies?',
+        a: 'Yes. If your moving company dispatches trucks from a warehouse or home base without a customer-facing office, we configure service areas properly and build compliant local landing pages without risking GBP suspensions.',
+    },
+    {
+        id: '05',
+        q: 'How do you compete against giant national moving aggregators?',
+        a: 'National lead brokers have broad authority, but Google strongly prefers genuine local movers for city-specific and Map Pack searches. Hyper-local pages, authentic customer reviews, clean NAP citations, and local partnerships help independent movers win top spots.',
+    },
+    {
+        id: '06',
+        q: 'What keywords should a moving company target first?',
+        a: 'Start with high-intent commercial keywords tied to your highest-margin services—such as local residential moving, office relocation, packing and storage, and specific suburb or route pages—rather than overly broad national terms.',
+    },
+    {
+        id: '07',
+        q: 'How do we track whether SEO is actually booking moves?',
+        a: 'We set up GA4 conversion tracking on your quote forms, click-to-call buttons, and Google Business Profile call and direction insights so you see exactly how many estimate requests come from organic search and Maps each month.',
+    },
+];
+
+const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
+    const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+    const schemaData = {
+        '@context': 'https://schema.org',
+        '@graph': [
+            {
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    {
+                        '@type': 'ListItem',
+                        position: 1,
+                        name: 'Home',
+                        item: 'https://www.localseoexpertpro.com/',
+                    },
+                    {
+                        '@type': 'ListItem',
+                        position: 2,
+                        name: 'Moving Company SEO (USA)',
+                        item: 'https://www.localseoexpertpro.com/moving-company-seo',
+                    },
+                ],
+            },
+            {
+                '@type': 'Service',
+                '@id': 'https://www.localseoexpertpro.com/moving-company-seo#service',
+                name: 'Moving Company SEO Services (USA)',
+                serviceType: 'Local & Organic SEO for Moving Companies',
+                areaServed: {
+                    '@type': 'Country',
+                    name: 'United States',
+                },
+                provider: {
+                    '@type': 'Person',
+                    name: 'Asikur Rahman Asik',
+                    url: 'https://www.localseoexpertpro.com/',
+                },
+                url: 'https://www.localseoexpertpro.com/moving-company-seo',
+                description:
+                    'White-hat moving company SEO services across the USA: Google Maps 3-Pack optimization, local and long-distance service pages, moving citations, and organic lead growth.',
+            },
+            {
+                '@type': 'FAQPage',
+                mainEntity: movingFaqs.map((f) => ({
+                    '@type': 'Question',
+                    name: f.q,
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: f.a,
+                    },
+                })),
+            },
+        ],
+    };
+
+    return (
+        <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
+            <Helmet>
+                <title>Moving Company SEO Services to Get More Moving Leads</title>
+                <meta
+                    name="description"
+                    content="Rank your US moving company #1 on Google Search and Maps. Get more local and long-distance moving leads with white-hat SEO, GBP optimization, and citations."
+                />
+                <meta
+                    name="keywords"
+                    content="moving company SEO services, SEO for moving companies USA, local SEO for movers, Google Business Profile for movers, get more moving leads organically, long distance moving SEO"
+                />
+                <link rel="canonical" href="https://www.localseoexpertpro.com/moving-company-seo" />
+                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+                <meta name="googlebot" content="index, follow" />
+                <meta property="og:type" content="website" />
+                <meta property="og:url" content="https://www.localseoexpertpro.com/moving-company-seo" />
+                <meta property="og:title" content="Moving Company SEO Services to Get More Moving Leads" />
+                <meta
+                    property="og:description"
+                    content="Rank your US moving company #1 on Google Search and Maps. Get more local and long-distance moving leads with white-hat SEO, GBP optimization, and citations."
+                />
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Moving Company SEO Services to Get More Moving Leads" />
+                <meta
+                    name="twitter:description"
+                    content="Rank your US moving company #1 on Google Search and Maps. Get more local and long-distance moving leads with white-hat SEO, GBP optimization, and citations."
+                />
+                <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
+            </Helmet>
+
+            <main style={{ paddingTop: 'calc(var(--header-height, 80px) + clamp(3rem, 6vw, 5rem))' }}>
+                {/* ── 1. HERO SECTION ─────────────────────────────────────────── */}
+                <section className="container" style={{ paddingBottom: 'clamp(3.5rem, 7vw, 6rem)' }}>
+                    <div
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                            gap: 'clamp(2rem, 5vw, 4.5rem)',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <motion.div
+                            initial={{ opacity: 0, y: 18 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }}
+                            style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}
+                        >
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                                <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
+                                <span
+                                    style={{
+                                        fontSize: '10px',
+                                        fontWeight: 800,
+                                        letterSpacing: '0.3em',
+                                        opacity: 0.75,
+                                        textTransform: 'uppercase',
+                                    }}
+                                >
+                                    MOVING INDUSTRY SEO • USA
+                                </span>
+                            </div>
+
+                            <h1
+                                style={{
+                                    fontSize: 'clamp(2.1rem, 4.5vw, 3.8rem)',
+                                    fontWeight: 900,
+                                    lineHeight: 1.03,
+                                    letterSpacing: '-0.04em',
+                                    margin: 0,
+                                }}
+                            >
+                                SEO for US Moving Companies That{' '}
+                                <span style={{ color: 'var(--accent-color)' }}>Books More Trucks.</span>
+                            </h1>
+
+                            <p
+                                style={{
+                                    fontSize: 'clamp(1rem, 1.3vw, 1.15rem)',
+                                    lineHeight: 1.7,
+                                    fontWeight: 300,
+                                    opacity: 0.85,
+                                    margin: 0,
+                                }}
+                            >
+                                Homeowners and businesses searching for movers on Google are ready to book—not browse.
+                                Instead of overpaying for $30+ ad clicks or fighting over shared broker leads, our{' '}
+                                <strong>moving company SEO services</strong> put your brand in the{' '}
+                                <strong>Google Maps 3-Pack</strong> and on Page 1 for local, commercial, and
+                                long-distance moving searches across your US service areas.
+                            </p>
+
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.25rem' }}>
+                                <Link
+                                    to="/contact"
+                                    style={{
+                                        backgroundColor: 'var(--accent-color)',
+                                        color: '#ffffff',
+                                        padding: '1rem 1.85rem',
+                                        fontSize: '12px',
+                                        fontWeight: 800,
+                                        letterSpacing: '0.14em',
+                                        textTransform: 'uppercase',
+                                        textDecoration: 'none',
+                                    }}
+                                >
+                                    Get a Free Moving SEO Audit ↗
+                                </Link>
+                                <a
+                                    href="#moving-keywords"
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        color: 'var(--text-color)',
+                                        padding: '1rem 1.85rem',
+                                        fontSize: '12px',
+                                        fontWeight: 700,
+                                        letterSpacing: '0.14em',
+                                        textTransform: 'uppercase',
+                                        textDecoration: 'none',
+                                    }}
+                                >
+                                    See Keyword Research ↓
+                                </a>
+                            </div>
+                        </motion.div>
+
+                        {/* Custom Moving SEO Lead & Map Pack Lift Visual */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.97 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.7, delay: 0.1 }}
+                            style={{
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: '#141414',
+                                color: '#ffffff',
+                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: '1.35rem',
+                            }}
+                        >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                    US MOVING SEO IMPACT
+                                </span>
+                                <span style={{ fontSize: '11px', opacity: 0.65 }}>ORGANIC + MAPS 3-PACK</span>
+                            </div>
+
+                            <svg
+                                viewBox="0 0 420 175"
+                                role="img"
+                                aria-label="Moving company SEO lead growth chart showing Google Maps calls and organic quote requests increasing over 90 days"
+                                style={{ width: '100%', height: 'auto', display: 'block' }}
+                            >
+                                <rect x="0" y="0" width="420" height="175" rx="6" fill="#1a1a1a" />
+                                <line x1="24" y1="140" x2="396" y2="140" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+                                <path
+                                    d="M 28 132 C 100 124, 165 102, 225 76 C 285 50, 340 32, 392 22"
+                                    fill="none"
+                                    stroke="#ff4212"
+                                    strokeWidth="3"
+                                    strokeLinecap="round"
+                                />
+                                <circle cx="28" cy="132" r="4" fill="#ff4212" />
+                                <circle cx="165" cy="102" r="4" fill="#ff4212" />
+                                <circle cx="285" cy="50" r="4" fill="#ff4212" />
+                                <circle cx="392" cy="22" r="5" fill="#10b981" />
+                                <text x="28" y="160" fill="rgba(255,255,255,0.55)" fontSize="10">MONTH 1</text>
+                                <text x="192" y="160" fill="rgba(255,255,255,0.55)" fontSize="10">MONTH 2</text>
+                                <text x="340" y="160" fill="#10b981" fontSize="10" fontWeight="700">MONTH 3–4</text>
+                            </svg>
+
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
+                                {[
+                                    { val: '#1–3', label: 'Maps 3-Pack' },
+                                    { val: '-44%', label: 'Lower Lead Cost' },
+                                    { val: '100%', label: 'Exclusive Leads' },
+                                ].map((m) => (
+                                    <div key={m.label} style={{ border: '1px solid rgba(255,255,255,0.1)', padding: '0.75rem' }}>
+                                        <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ff4212' }}>{m.val}</div>
+                                        <div style={{ fontSize: '11px', opacity: 0.72 }}>{m.label}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </motion.div>
+                    </div>
+                </section>
+
+                {/* ── 2. WHY SEO IS IMPORTANT FOR MOVING COMPANIES (LISTED) ───── */}
+                <section style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderTop: '1px solid var(--border-color)' }}>
+                    <div className="container">
+                        <div style={{ maxWidth: '800px', marginBottom: '2.5rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                WHY MOVERS NEED SEO
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
+                                6 Reasons SEO Is Critical for US Moving Companies
+                            </h2>
+                            <p style={{ fontSize: '1rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                The US moving industry is one of the most competitive local markets online. Here is why
+                                investing in organic search and Google Maps visibility outperforms renting clicks every
+                                month.
+                            </p>
+                        </div>
+
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+                                gap: '1.5rem',
+                            }}
+                        >
+                            {whySeoMattersForMovers.map((item) => (
+                                <div
+                                    key={item.num}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.75rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '0.8rem',
+                                    }}
+                                >
+                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
+                                        {item.num}
+                                    </span>
+                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
+                                        {item.title}
+                                    </h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                        {item.desc}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 3. MOVING COMPANY KEYWORD RESEARCH (USA) ────────────────── */}
+                <section
+                    id="moving-keywords"
+                    style={{
+                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
+                        borderTop: '1px solid var(--border-color)',
+                        borderBottom: '1px solid var(--border-color)',
+                    }}
+                >
+                    <div className="container">
+                        <div style={{ maxWidth: '800px', marginBottom: '2.5rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                USA KEYWORD RESEARCH
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
+                                Targeted Low &amp; Medium-Competition Moving Keywords
+                            </h2>
+                            <p style={{ fontSize: '1rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                Instead of fighting national portals on broad keywords alone, we target high-intent
+                                commercial and local phrases that US moving decision-makers actually search when ready
+                                to hire.
+                            </p>
+                        </div>
+
+                        <div style={{ overflowX: 'auto', border: '1px solid var(--border-color)' }}>
+                            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.94rem' }}>
+                                <thead>
+                                    <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'rgba(var(--text-color-rgb), 0.04)' }}>
+                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Target Keyword</th>
+                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Search Intent</th>
+                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Competition</th>
+                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Recommended Page</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {movingKeywords.map((row) => (
+                                        <tr key={row.keyword} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                                            <td style={{ padding: '0.95rem 1rem', fontWeight: 700 }}>{row.keyword}</td>
+                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.8 }}>{row.intent}</td>
+                                            <td style={{ padding: '0.95rem 1rem', color: 'var(--accent-color)', fontWeight: 700 }}>{row.competition}</td>
+                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.8 }}>{row.targetPage}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 4. 6 MOVING SEO DELIVERABLES ────────────────────────────── */}
+                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
+                    <div style={{ maxWidth: '760px', marginBottom: '2.5rem' }}>
+                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                            WHAT WE BUILD FOR MOVERS
+                        </span>
+                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
+                            6 Core Parts of Our Moving Company SEO Strategy
+                        </h2>
+                        <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                            Built around how US homeowners, apartment renters, and office managers actually search
+                            and compare moving companies.
+                        </p>
+                    </div>
+
+                    <div
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+                            gap: '1.5rem',
+                        }}
+                    >
+                        {movingDeliverables.map((item) => (
+                            <div
+                                key={item.num}
+                                style={{
+                                    border: '1px solid var(--border-color)',
+                                    padding: '1.75rem',
+                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '0.8rem',
+                                }}
+                            >
+                                <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
+                                    {item.num}
+                                </span>
+                                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
+                                    {item.title}
+                                </h3>
+                                <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                    {item.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* ── 5. 90-DAY MOVING SEO ROADMAP ────────────────────────────── */}
+                <section
+                    style={{
+                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
+                        borderTop: '1px solid var(--border-color)',
+                        borderBottom: '1px solid var(--border-color)',
+                    }}
+                >
+                    <div className="container">
+                        <div style={{ marginBottom: '2.5rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                STEP-BY-STEP EXECUTION
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
+                                How Your Moving Company Scales in 90–120 Days
+                            </h2>
+                        </div>
+
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+                                gap: '1.5rem',
+                            }}
+                        >
+                            {movingRoadmap.map((phase) => (
+                                <div
+                                    key={phase.period}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.75rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                    }}
+                                >
+                                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
+                                        {phase.period}
+                                    </span>
+                                    <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                        {phase.title}
+                                    </h3>
+                                    <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
+                                        {phase.points.map((pt) => (
+                                            <li key={pt}>{pt}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 6. 6 MOVING SEO MISTAKES TO AVOID ───────────────────────── */}
+                <section className="container" style={{ padding: 'clamp(3.5rem, 6vw, 5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
+                    <div style={{ maxWidth: '820px' }}>
+                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                            AVOID COSTLY PENALTIES
+                        </span>
+                        <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 1.25rem 0' }}>
+                            6 SEO Mistakes That Hurt Moving Company Rankings
+                        </h2>
+                        <ul
+                            style={{
+                                margin: 0,
+                                paddingLeft: '1.25rem',
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                                gap: '0.9rem 2rem',
+                                fontSize: '0.96rem',
+                                lineHeight: 1.65,
+                                opacity: 0.84,
+                            }}
+                        >
+                            {movingMistakes.map((mistake) => (
+                                <li key={mistake}>{mistake}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* ── 7. MOVING SEO FAQ ───────────────────────────────────────── */}
+                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
+                    <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, margin: '0 0 2rem 0' }}>
+                        Moving Company SEO <span style={{ color: 'var(--accent-color)' }}>FAQ</span>
+                    </h2>
+                    <div style={{ borderTop: '1px solid var(--border-color)' }}>
+                        {movingFaqs.map((item, idx) => {
+                            const isOpen = openFaq === idx;
+                            return (
+                                <div key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                                        aria-expanded={isOpen}
+                                        style={{
+                                            width: '100%',
+                                            background: 'transparent',
+                                            border: 'none',
+                                            color: 'inherit',
+                                            padding: '1.4rem 0',
+                                            display: 'flex',
+                                            justifyContent: 'space-between',
+                                            alignItems: 'center',
+                                            gap: '1rem',
+                                            cursor: 'pointer',
+                                            textAlign: 'left',
+                                        }}
+                                    >
+                                        <span style={{ fontSize: '1.08rem', fontWeight: 700 }}>{item.q}</span>
+                                        <span style={{ fontSize: '1.25rem', color: 'var(--accent-color)' }}>
+                                            {isOpen ? '−' : '+'}
+                                        </span>
+                                    </button>
+                                    <AnimatePresence initial={false}>
+                                        {isOpen && (
+                                            <motion.div
+                                                initial={{ height: 0, opacity: 0 }}
+                                                animate={{ height: 'auto', opacity: 1 }}
+                                                exit={{ height: 0, opacity: 0 }}
+                                                style={{ overflow: 'hidden' }}
+                                            >
+                                                <p style={{ margin: '0 0 1.5rem 0', maxWidth: '760px', lineHeight: 1.7, opacity: 0.8, fontWeight: 300 }}>
+                                                    {item.a}
+                                                </p>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+
+                {/* ── 8. CONVERSION CTA BLOCK ─────────────────────────────────── */}
+                <section className="container" style={{ paddingBottom: 'clamp(4rem, 7vw, 6rem)' }}>
+                    <div
+                        style={{
+                            border: '1px solid var(--border-color)',
+                            backgroundColor: 'rgba(var(--text-color-rgb), 0.03)',
+                            padding: 'clamp(2rem, 4vw, 3.5rem)',
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            gap: '2rem',
+                        }}
+                    >
+                        <div style={{ maxWidth: '600px' }}>
+                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', fontWeight: 800, margin: '0 0 0.75rem 0' }}>
+                                Ready to Book More Exclusive Moving Jobs?
+                            </h2>
+                            <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                Share your moving company website and target US cities for a free SEO audit—get a clear
+                                plan to win Maps 3-Pack calls and Page-1 leads.
+                            </p>
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                            <Link
+                                to="/contact"
+                                style={{
+                                    backgroundColor: 'var(--accent-color)',
+                                    color: '#ffffff',
+                                    padding: '1rem 1.85rem',
+                                    fontSize: '12px',
+                                    fontWeight: 800,
+                                    letterSpacing: '0.14em',
+                                    textTransform: 'uppercase',
+                                    textDecoration: 'none',
+                                    textAlign: 'center',
+                                }}
+                            >
+                                Request Free Moving SEO Audit ↗
+                            </Link>
+                            <span style={{ fontSize: '13px', opacity: 0.8 }}>
+                                Phone: <strong>01604567736</strong> • Email: <strong>asikurrahmana608@gmail.com</strong>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <Footer theme={theme} />
+        </div>
+    );
+};
+
+export default MovingSEO;
