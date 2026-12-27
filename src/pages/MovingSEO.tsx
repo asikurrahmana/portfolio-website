@@ -253,8 +253,8 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
             {
                 '@type': 'Service',
                 '@id': 'https://www.localseoexpertpro.com/moving-company-seo#service',
-                name: 'Moving Company SEO Services (United States)',
-                serviceType: 'Local & Organic SEO for Moving Companies',
+                name: 'Moving Company SEO Services',
+                serviceType: 'SEO Services for Moving Companies',
                 areaServed: {
                     '@type': 'Country',
                     name: 'United States',
@@ -266,7 +266,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                 },
                 url: 'https://www.localseoexpertpro.com/moving-company-seo',
                 description:
-                    'White-hat moving company SEO services across the United States: Google Maps 3-Pack optimization, local and long-distance service pages, moving citations, and organic lead growth.',
+                    'White-hat moving company SEO services: Google Maps 3-Pack optimization, local and long-distance moving pages, citation cleanup, and organic lead growth.',
             },
             {
                 '@type': 'FAQPage',
@@ -285,30 +285,30 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>Moving Company SEO Services to Get More Moving Leads</title>
+                <title>Moving Company SEO Services | Rank Movers #1 on Google</title>
                 <meta
                     name="description"
-                    content="Rank your United States moving company #1 on Google Search and Maps. Get local and long-distance moving leads with white-hat SEO, GBP optimization & citations."
+                    content="Grow exclusive moving leads with white-hat moving company SEO services. Rank #1 in Google Maps 3-Pack and organic search—no paid ads or shared broker leads."
                 />
                 <meta
                     name="keywords"
-                    content="moving company SEO services, SEO for moving companies United States, local SEO for movers, Google Business Profile for movers, get more moving leads organically, long distance moving SEO"
+                    content="moving company SEO services, SEO for moving companies, local SEO for movers, Google Business Profile for movers, moving company lead generation SEO, long distance moving SEO"
                 />
                 <link rel="canonical" href="https://www.localseoexpertpro.com/moving-company-seo" />
                 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
                 <meta name="googlebot" content="index, follow" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.localseoexpertpro.com/moving-company-seo" />
-                <meta property="og:title" content="Moving Company SEO Services to Get More Moving Leads" />
+                <meta property="og:title" content="Moving Company SEO Services | Rank Movers #1 on Google" />
                 <meta
                     property="og:description"
-                    content="Rank your United States moving company #1 on Google Search and Maps. Get local and long-distance moving leads with white-hat SEO, GBP optimization & citations."
+                    content="Grow exclusive moving leads with white-hat moving company SEO services. Rank #1 in Google Maps 3-Pack and organic search—no paid ads or shared broker leads."
                 />
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Moving Company SEO Services to Get More Moving Leads" />
+                <meta name="twitter:title" content="Moving Company SEO Services | Rank Movers #1 on Google" />
                 <meta
                     name="twitter:description"
-                    content="Rank your United States moving company #1 on Google Search and Maps. Get local and long-distance moving leads with white-hat SEO, GBP optimization & citations."
+                    content="Grow exclusive moving leads with white-hat moving company SEO services. Rank #1 in Google Maps 3-Pack and organic search—no paid ads or shared broker leads."
                 />
                 <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
             </Helmet>
