@@ -166,10 +166,10 @@ const LocalSEO: React.FC<LocalSEOProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>Local SEO Services for Small Business | Asikur Rahman Asik</title>
+                <title>Local SEO Services for Small Business &amp; Maps Ranking</title>
                 <meta
                     name="description"
-                    content="Rank higher on Google Search & Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and more local calls—no lock-in contracts."
+                    content="Rank higher on Google Search and Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and steady local calls with zero lock-in."
                 />
                 <meta
                     name="keywords"
@@ -178,20 +178,20 @@ const LocalSEO: React.FC<LocalSEOProps> = ({ theme }) => {
                 <link rel="canonical" href="https://www.localseoexpertpro.com/local-seo" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.localseoexpertpro.com/local-seo" />
-                <meta property="og:title" content="Local SEO Services for Small Business | Asikur Rahman Asik" />
+                <meta property="og:title" content="Local SEO Services for Small Business & Maps Ranking" />
                 <meta
                     property="og:description"
-                    content="Rank higher on Google Search & Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and more local calls—no lock-in contracts."
+                    content="Rank higher on Google Search and Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and steady local calls with zero lock-in."
                 />
                 <meta
                     property="og:image"
                     content="https://www.localseoexpertpro.com/images/google-maps-3-pack-ranking-effect.jpg"
                 />
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Local SEO Services for Small Business | Asikur Rahman Asik" />
+                <meta name="twitter:title" content="Local SEO Services for Small Business & Maps Ranking" />
                 <meta
                     name="twitter:description"
-                    content="Rank higher on Google Search & Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and more local calls."
+                    content="Rank higher on Google Search and Maps with white-hat local SEO services. Get a 50-point audit, citation cleanup, and steady local calls with zero lock-in."
                 />
                 <meta
                     name="twitter:image"

@@ -222,10 +222,10 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>Google Business Profile Optimization | Asikur Rahman Asik</title>
+                <title>Google Business Profile Optimization &amp; Ranking Service</title>
                 <meta
                     name="description"
-                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth & suspension recovery."
+                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth, and suspension recovery."
                 />
                 <meta
                     name="keywords"
@@ -237,20 +237,20 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     property="og:url"
                     content="https://www.localseoexpertpro.com/google-business-profile-optimization"
                 />
-                <meta property="og:title" content="Google Business Profile Optimization | Asikur Rahman Asik" />
+                <meta property="og:title" content="Google Business Profile Optimization & Ranking Service" />
                 <meta
                     property="og:description"
-                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth & suspension recovery."
+                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth, and suspension recovery."
                 />
                 <meta
                     property="og:image"
                     content="https://www.localseoexpertpro.com/images/google-business-profile-optimization-insights.jpg"
                 />
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="Google Business Profile Optimization | Asikur Rahman Asik" />
+                <meta name="twitter:title" content="Google Business Profile Optimization & Ranking Service" />
                 <meta
                     name="twitter:description"
-                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth & suspension recovery."
+                    content="Get more phone calls from Google Maps with guideline-safe Google Business Profile optimization. Category tuning, review growth, and suspension recovery."
                 />
                 <meta
                     name="twitter:image"
