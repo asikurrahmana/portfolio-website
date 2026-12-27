@@ -8,6 +8,59 @@ interface WebsiteAuditProps {
     theme: 'light' | 'dark';
 }
 
+const auditScenarios = [
+    {
+        tag: 'SCENARIO 01',
+        title: 'Traffic Dropped After a Site Redesign',
+        desc: 'You launched a new theme, changed URLs, or switched platforms and suddenly lost Page-1 rankings because redirects and canonical tags were missed.',
+    },
+    {
+        tag: 'SCENARIO 02',
+        title: 'Publishing Content With Zero Growth',
+        desc: 'You keep adding service pages and blog posts, yet Google Search Console shows "Crawled - currently not indexed" or pages stuck beyond position #20.',
+    },
+    {
+        tag: 'SCENARIO 03',
+        title: 'Slow Mobile Pages & High Bounce Rate',
+        desc: 'Visitors tap your link on a phone, wait four seconds for heavy scripts or images to load, and hit the back button before reading your offer.',
+    },
+    {
+        tag: 'SCENARIO 04',
+        title: 'Before Investing in Links or Ads',
+        desc: 'You want to be certain your technical foundation, internal linking, and page structure are clean before spending monthly budget on Off-Page SEO or paid traffic.',
+    },
+];
+
+const auditRoadmap = [
+    {
+        period: 'DAYS 1 – 14',
+        title: 'Critical Technical & Index Fixes',
+        points: [
+            'Resolve 404 dead ends, redirect chains, and accidental noindex or robots.txt blocks',
+            'Clean up XML sitemaps and fix HTTP/HTTPS or trailing-slash canonical duplicates',
+            'Remove thin parameter URLs and indexation bloat wasting crawl budget',
+        ],
+    },
+    {
+        period: 'DAYS 15 – 45',
+        title: 'Core Web Vitals & On-Page Alignment',
+        points: [
+            'Compress heavy hero images and defer render-blocking scripts for faster mobile LCP',
+            'Fix duplicate title tags, missing meta descriptions, and broken H1-H3 hierarchies',
+            'Consolidate or differentiate cannibalized pages competing for the same query',
+        ],
+    },
+    {
+        period: 'DAYS 46 – 90',
+        title: 'Internal Links, Schema & Growth Tracking',
+        points: [
+            'Connect orphan service pages with descriptive internal anchor links from key hubs',
+            'Validate LocalBusiness, Service, FAQPage, and BreadcrumbList JSON-LD schema',
+            'Monitor Google Search Console impressions, clicks, and Core Web Vitals recovery',
+        ],
+    },
+];
+
 const hiddenIssues = [
     {
         tag: 'DIAGNOSTIC 01',
@@ -362,7 +415,47 @@ const WebsiteAudit: React.FC<WebsiteAuditProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 2. 4 HIDDEN ISSUES ──────────────────────────────────────── */}
+                {/* ── 2. WHO NEEDS AN AUDIT (4 SCENARIOS) ─────────────────────── */}
+                <section style={{ padding: 'clamp(3rem, 6vw, 5rem) 0', borderTop: '1px solid var(--border-color)' }}>
+                    <div className="container">
+                        <div style={{ maxWidth: '760px', marginBottom: '2.25rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                WHEN TO RUN A SITE DIAGNOSTIC
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.7rem, 3.6vw, 2.7rem)', fontWeight: 800, margin: '0.6rem 0 0 0' }}>
+                                4 Signs Your Website Needs a Manual SEO Audit
+                            </h2>
+                        </div>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                                gap: '1.25rem',
+                            }}
+                        >
+                            {auditScenarios.map((s) => (
+                                <div
+                                    key={s.tag}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.5rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                    }}
+                                >
+                                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
+                                        {s.tag}
+                                    </span>
+                                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0.5rem 0 0.6rem 0' }}>{s.title}</h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                        {s.desc}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 3. 4 HIDDEN ISSUES ──────────────────────────────────────── */}
                 <section style={{ padding: 'clamp(3rem, 6vw, 5rem) 0', borderTop: '1px solid var(--border-color)' }}>
                     <div className="container">
                         <div style={{ maxWidth: '760px', marginBottom: '2.25rem' }}>
@@ -528,7 +621,50 @@ const WebsiteAudit: React.FC<WebsiteAuditProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 5. 4-STEP AUDIT WORKFLOW ────────────────────────────────── */}
+                {/* ── 6. 90-DAY POST-AUDIT FIX ROADMAP ────────────────────────── */}
+                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
+                    <div style={{ maxWidth: '760px', marginBottom: '2.5rem' }}>
+                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                            ACTIONABLE PRIORITY PLAN
+                        </span>
+                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
+                            Your 90-Day Post-Audit Fix Roadmap
+                        </h2>
+                    </div>
+
+                    <div
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+                            gap: '1.5rem',
+                        }}
+                    >
+                        {auditRoadmap.map((phase) => (
+                            <div
+                                key={phase.period}
+                                style={{
+                                    border: '1px solid var(--border-color)',
+                                    padding: '1.75rem',
+                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                }}
+                            >
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
+                                    {phase.period}
+                                </span>
+                                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                    {phase.title}
+                                </h3>
+                                <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
+                                    {phase.points.map((pt) => (
+                                        <li key={pt}>{pt}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                {/* ── 7. 4-STEP AUDIT WORKFLOW ────────────────────────────────── */}
                 <section
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
