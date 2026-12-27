@@ -8,6 +8,29 @@ interface TechnicalSEOProps {
     theme: 'light' | 'dark';
 }
 
+const technicalScenarios = [
+    {
+        tag: 'SCENARIO 01',
+        title: 'Pages Stuck in "Crawled - Currently Not Indexed"',
+        desc: 'You publish helpful service pages, yet Google Search Console refuses to index them because of crawl budget waste, weak internal paths, or duplicate canonicals.',
+    },
+    {
+        tag: 'SCENARIO 02',
+        title: 'JavaScript Site Invisible to Crawlers',
+        desc: 'Your website looks sharp in a browser, but crawlers struggle to see headings, links, or metadata cleanly because heavy client-side scripts block rendering.',
+    },
+    {
+        tag: 'SCENARIO 03',
+        title: 'Failing Mobile Core Web Vitals',
+        desc: 'Uncompressed hero assets, layout jumps, and third-party tracking scripts push mobile Largest Contentful Paint past 3 seconds and hurt user engagement.',
+    },
+    {
+        tag: 'SCENARIO 04',
+        title: 'Traffic Drop After Migration or Redesign',
+        desc: 'You moved domains or changed URL slugs without a single-hop 301 redirect map, leaving Google with 404 dead ends and broken historical link equity.',
+    },
+];
+
 const technicalPillars = [
     {
         tag: 'FOUNDATION 01',
@@ -369,7 +392,47 @@ const TechnicalSEO: React.FC<TechnicalSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 2. 4 TECHNICAL PILLARS ──────────────────────────────────── */}
+                {/* ── 2. WHO NEEDS TECHNICAL SEO (4 SCENARIOS) ────────────────── */}
+                <section style={{ padding: 'clamp(3rem, 6vw, 5rem) 0', borderTop: '1px solid var(--border-color)' }}>
+                    <div className="container">
+                        <div style={{ maxWidth: '760px', marginBottom: '2.25rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                WHEN TECHNICAL SEO IS CRITICAL
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.7rem, 3.6vw, 2.7rem)', fontWeight: 800, margin: '0.6rem 0 0 0' }}>
+                                4 Signs Technical Bottlenecks Are Blocking Your Growth
+                            </h2>
+                        </div>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                                gap: '1.25rem',
+                            }}
+                        >
+                            {technicalScenarios.map((s) => (
+                                <div
+                                    key={s.tag}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.5rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                    }}
+                                >
+                                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
+                                        {s.tag}
+                                    </span>
+                                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0.5rem 0 0.6rem 0' }}>{s.title}</h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                        {s.desc}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 3. 4 TECHNICAL PILLARS + CRAWL ARCHITECTURE VISUAL ──────── */}
                 <section style={{ padding: 'clamp(3rem, 6vw, 5rem) 0', borderTop: '1px solid var(--border-color)' }}>
                     <div className="container">
                         <div style={{ maxWidth: '760px', marginBottom: '2.25rem' }}>
@@ -385,6 +448,7 @@ const TechnicalSEO: React.FC<TechnicalSEOProps> = ({ theme }) => {
                                 display: 'grid',
                                 gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
                                 gap: '1.25rem',
+                                marginBottom: '2.5rem',
                             }}
                         >
                             {technicalPillars.map((p) => (
@@ -405,6 +469,51 @@ const TechnicalSEO: React.FC<TechnicalSEOProps> = ({ theme }) => {
                                     </p>
                                 </div>
                             ))}
+                        </div>
+
+                        {/* Visual #2: Crawl Budget & Indexation Flow Diagram */}
+                        <div
+                            style={{
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: '#141414',
+                                color: '#ffffff',
+                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                            }}
+                        >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                    CRAWL &amp; INDEXATION ARCHITECTURE
+                                </span>
+                                <span style={{ fontSize: '11px', opacity: 0.65 }}>GOOGLEBOT EFFICIENCY FLOW</span>
+                            </div>
+                            <svg
+                                viewBox="0 0 820 150"
+                                role="img"
+                                aria-label="Technical SEO crawl architecture diagram showing Googlebot filtering through robots.txt and XML sitemaps into clean indexed pages"
+                                style={{ width: '100%', height: 'auto', display: 'block' }}
+                            >
+                                <rect x="10" y="30" width="160" height="86" rx="6" fill="#1e1e1e" stroke="#ff4212" strokeWidth="1.5" />
+                                <text x="90" y="66" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">Googlebot Crawl</text>
+                                <text x="90" y="88" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Mobile-First Agent</text>
+
+                                <line x1="170" y1="73" x2="220" y2="73" stroke="#ff4212" strokeWidth="2" />
+
+                                <rect x="220" y="30" width="170" height="86" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
+                                <text x="305" y="66" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">Robots &amp; Sitemap</text>
+                                <text x="305" y="88" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Blocks Bloat &amp; Params</text>
+
+                                <line x1="390" y1="73" x2="440" y2="73" stroke="#ff4212" strokeWidth="2" />
+
+                                <rect x="440" y="30" width="170" height="86" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.2)" strokeWidth="1.5" />
+                                <text x="525" y="66" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="700">Canonical &amp; Render</text>
+                                <text x="525" y="88" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Single Authoritative URL</text>
+
+                                <line x1="610" y1="73" x2="660" y2="73" stroke="#10b981" strokeWidth="2" />
+
+                                <rect x="660" y="30" width="150" height="86" rx="6" fill="#1e1e1e" stroke="#10b981" strokeWidth="1.5" />
+                                <text x="735" y="66" textAnchor="middle" fill="#10b981" fontSize="13" fontWeight="700">Clean Index</text>
+                                <text x="735" y="88" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="10">Fast Page-1 Eligibility</text>
+                            </svg>
                         </div>
                     </div>
                 </section>
@@ -430,6 +539,45 @@ const TechnicalSEO: React.FC<TechnicalSEOProps> = ({ theme }) => {
                                 Cleaning up index bloat, redirect chains, and slow mobile rendering lets Googlebot spend
                                 its crawl budget on your highest-converting pages.
                             </p>
+                        </div>
+
+                        {/* Visual #3: Technical SEO Before vs After Performance Visual */}
+                        <div
+                            style={{
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: '#141414',
+                                color: '#ffffff',
+                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                                marginBottom: '2rem',
+                            }}
+                        >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                    CORE WEB VITALS &amp; INDEX BENCHMARK
+                                </span>
+                                <span style={{ fontSize: '11px', opacity: 0.65 }}>MOBILE PERFORMANCE LIFT</span>
+                            </div>
+                            <svg
+                                viewBox="0 0 820 150"
+                                role="img"
+                                aria-label="Technical SEO Before vs After benchmark chart showing mobile LCP improving from 3.9s to 1.1s and CLS from 0.28 to 0.01"
+                                style={{ width: '100%', height: 'auto', display: 'block' }}
+                            >
+                                <rect x="0" y="0" width="820" height="150" rx="6" fill="#1a1a1a" />
+                                <text x="24" y="34" fill="rgba(255,255,255,0.65)" fontSize="11" fontWeight="700">MOBILE LCP (LOWER IS FASTER)</text>
+                                <rect x="24" y="44" width="340" height="16" rx="3" fill="rgba(255,255,255,0.22)" />
+                                <text x="374" y="56" fill="rgba(255,255,255,0.75)" fontSize="11">Before: 3.9s</text>
+                                <rect x="24" y="68" width="96" height="16" rx="3" fill="#10b981" />
+                                <text x="130" y="80" fill="#10b981" fontSize="11" fontWeight="700">After: 1.1s</text>
+
+                                <text x="440" y="34" fill="rgba(255,255,255,0.65)" fontSize="11" fontWeight="700">INDEXED CLEAN PAGES</text>
+                                <rect x="440" y="44" width="140" height="16" rx="3" fill="rgba(255,255,255,0.22)" />
+                                <text x="590" y="56" fill="rgba(255,255,255,0.75)" fontSize="11">Before: 48%</text>
+                                <rect x="440" y="68" width="290" height="16" rx="3" fill="#ff4212" />
+                                <text x="740" y="80" fill="#ff4212" fontSize="11" fontWeight="700">99%</text>
+
+                                <text x="24" y="124" fill="rgba(255,255,255,0.55)" fontSize="11">CLS Stability: 0.28 → 0.01  |  Redirect Chains: 34 → 0  |  Schema Validation: 100% Pass</text>
+                            </svg>
                         </div>
 
                         <div
@@ -549,6 +697,7 @@ const TechnicalSEO: React.FC<TechnicalSEOProps> = ({ theme }) => {
                                 display: 'grid',
                                 gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
                                 gap: '1.5rem',
+                                marginBottom: '2.5rem',
                             }}
                         >
                             {technicalRoadmap.map((step) => (
@@ -573,6 +722,47 @@ const TechnicalSEO: React.FC<TechnicalSEOProps> = ({ theme }) => {
                                     </ul>
                                 </div>
                             ))}
+                        </div>
+
+                        {/* Visual #4: Schema & AI Rendering Architecture Card */}
+                        <div
+                            style={{
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: '#141414',
+                                color: '#ffffff',
+                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                                gap: '1.5rem',
+                                alignItems: 'center',
+                            }}
+                        >
+                            <div>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                    STRUCTURED DATA &amp; RENDERING LAYER
+                                </span>
+                                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0.5rem 0 0.75rem 0' }}>
+                                    How Schema &amp; Clean HTML Help Both Google and AI Search
+                                </h3>
+                                <p style={{ fontSize: '0.94rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>
+                                    Pairing server-rendered semantic HTML with validated JSON-LD schema gives search
+                                    crawlers and AI assistants exact entity relationships—who provides the service,
+                                    which questions the page answers, and how every URL connects.
+                                </p>
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                                {[
+                                    { label: 'Service Schema', status: 'VALIDATED' },
+                                    { label: 'FAQPage Schema', status: 'VALIDATED' },
+                                    { label: 'BreadcrumbList', status: 'VALIDATED' },
+                                    { label: 'Mobile Rendering', status: '100% PASS' },
+                                ].map((box) => (
+                                    <div key={box.label} style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '0.9rem', backgroundColor: '#1a1a1a' }}>
+                                        <div style={{ fontSize: '12px', fontWeight: 700 }}>{box.label}</div>
+                                        <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>{box.status}</div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </section>
