@@ -8,6 +8,29 @@ interface GoogleBusinessProfileProps {
     theme: 'light' | 'dark';
 }
 
+const gbpScenarios = [
+    {
+        tag: 'SCENARIO 01',
+        title: 'Stuck Outside the Top 3 Map Pack',
+        desc: 'Your business is verified and open, yet competitors with fewer years in business show up above you on Google Maps and get the first phone calls.',
+    },
+    {
+        tag: 'SCENARIO 02',
+        title: 'Incomplete or Half-Setup Profile',
+        desc: 'You claimed your listing once, added a phone number and hours, and never touched the categories, services, Q&A, or weekly posts again.',
+    },
+    {
+        tag: 'SCENARIO 03',
+        title: 'Suspended or Flagged Listing',
+        desc: 'An address change, category edit, or verification glitch caused Google to disable your profile—cutting off your steady stream of local leads.',
+    },
+    {
+        tag: 'SCENARIO 04',
+        title: 'Too Busy to Manage Weekly Updates',
+        desc: 'You want consistent Google Posts, fresh job photos, spam competitor monitoring, and steady review growth handled cleanly without doing it yourself.',
+    },
+];
+
 const gbpPillars = [
     {
         num: '01',
@@ -27,17 +50,50 @@ const gbpPillars = [
     {
         num: '04',
         title: 'Weekly Google Posts & Offer Updates',
-        desc: 'Sharing short weekly updates, seasonal offers, or recent project highlights keeps your profile fresh. Active listings consistently earn more profile taps, website visits, and direct calls.',
+        desc: 'Sharing short weekly updates, seasonal offers, or recent project highlights keeps your profile fresh. Active listings consistently earn more profile taps, direction requests, and direct phone calls.',
     },
     {
         num: '05',
         title: 'Q&A Management & Honest Review Velocity',
-        desc: 'Customers read reviews and Q&As before picking up the phone. We seed helpful pre-call questions, set up a simple review request habit for happy clients, and write thoughtful owner replies.',
+        desc: 'Customers read reviews and Q&As before picking up the phone. We seed helpful pre-call questions, set up a simple review request habit for happy clients, and write thoughtful owner replies to every review.',
     },
     {
         num: '06',
         title: 'Suspension Prevention & Spam Defense',
         desc: 'One wrong edit can trigger a profile suspension overnight. We keep your profile 100% compliant with Google guidelines and report fake, keyword-stuffed competitor listings stealing Map Pack spots.',
+    },
+];
+
+const gbpRoadmap = [
+    {
+        period: 'DAYS 1 – 30',
+        title: 'Audit, Cleanup & Full Profile Rebuild',
+        points: [
+            'Audit your profile fields, categories, hours, service areas, and edit history',
+            'Tune primary and secondary categories to match top buyer search terms',
+            'Write clear descriptions for every service and seed helpful customer Q&As',
+            'Upload real team and project photos and launch your first weekly GBP posts',
+        ],
+    },
+    {
+        period: 'DAYS 31 – 60',
+        title: 'Trust Signals, Reviews & Spam Monitoring',
+        points: [
+            'Roll out an easy review link and SMS/email follow-up habit for happy clients',
+            'Reply thoughtfully to all incoming reviews with natural service context',
+            'Spot and report competitor listings violating Google naming or address rules',
+            'Track early lifts in Map Pack impressions, calls, and direction clicks',
+        ],
+    },
+    {
+        period: 'DAYS 61 – 90',
+        title: '3-Pack Stability & Conversion Growth',
+        points: [
+            'Refine weekly offers and seasonal GBP posts around your highest-margin services',
+            'Expand photo and Q&A coverage as new customer questions come in',
+            'Review 90-day call, direction, and website-tap growth inside GBP Insights',
+            'Plan ongoing monthly upkeep or hand over a clean, self-sustaining profile',
+        ],
     },
 ];
 
@@ -254,6 +310,29 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                     See Before &amp; After ↓
                                 </a>
                             </div>
+
+                            {/* Quick Trust Strip */}
+                            <div
+                                style={{
+                                    display: 'grid',
+                                    gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+                                    gap: '0.9rem',
+                                    paddingTop: '1.25rem',
+                                    borderTop: '1px solid var(--border-color)',
+                                }}
+                            >
+                                {[
+                                    { title: '100% Compliant', sub: 'Follows Google GBP rules' },
+                                    { title: 'Zero Passwords', sub: 'Safe Manager access' },
+                                    { title: 'Real Call Tracking', sub: 'Maps calls & directions' },
+                                    { title: 'No Lock-In', sub: 'Month-to-month clarity' },
+                                ].map((t) => (
+                                    <div key={t.title}>
+                                        <div style={{ fontSize: '12px', fontWeight: 800 }}>{t.title}</div>
+                                        <div style={{ fontSize: '11px', opacity: 0.6 }}>{t.sub}</div>
+                                    </div>
+                                ))}
+                            </div>
                         </motion.div>
 
                         <motion.div
@@ -277,7 +356,52 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 2. GBP BEFORE & AFTER (100% GBP FOCUSED) ────────────────── */}
+                {/* ── 2. WHO THIS SERVICE IS FOR ──────────────────────────────── */}
+                <section
+                    style={{
+                        padding: 'clamp(3rem, 6vw, 5rem) 0',
+                        borderTop: '1px solid var(--border-color)',
+                    }}
+                >
+                    <div className="container">
+                        <div style={{ maxWidth: '760px', marginBottom: '2.25rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                IS THIS FOR YOUR BUSINESS?
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.7rem, 3.6vw, 2.7rem)', fontWeight: 800, margin: '0.6rem 0 0 0' }}>
+                                Common Situations Where GBP Optimization Pays Off Fast
+                            </h2>
+                        </div>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                                gap: '1.25rem',
+                            }}
+                        >
+                            {gbpScenarios.map((s) => (
+                                <div
+                                    key={s.tag}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.5rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                    }}
+                                >
+                                    <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
+                                        {s.tag}
+                                    </span>
+                                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0.5rem 0 0.6rem 0' }}>{s.title}</h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                        {s.desc}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 3. GBP BEFORE & AFTER (100% GBP FOCUSED) ────────────────── */}
                 <section
                     id="gbp-before-after"
                     style={{
@@ -349,6 +473,10 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                     <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0 }}>
                                         Map Pack Position &amp; Monthly Calls
                                     </h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                        Moving into the top 3 Map Pack spots puts your phone number directly in front of
+                                        customers ready to book today.
+                                    </p>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                                         <div style={{ padding: '1rem', border: '1px solid var(--border-color)', opacity: 0.72 }}>
                                             <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em', marginBottom: '0.5rem' }}>
@@ -406,6 +534,10 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                     <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0 }}>
                                         Customer Trust &amp; Profile Activity
                                     </h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                        Active weekly updates, genuine photos, and thoughtful review replies give buyers
+                                        confidence to choose you over nearby competitors.
+                                    </p>
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                                         <div style={{ padding: '1rem', border: '1px solid var(--border-color)', opacity: 0.72 }}>
                                             <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em', marginBottom: '0.5rem' }}>
@@ -443,7 +575,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 3. WHY GBP RANKINGS WORK THIS WAY ───────────────────────── */}
+                {/* ── 4. WHY GBP RANKINGS WORK THIS WAY ───────────────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
                     <div
                         style={{
@@ -486,7 +618,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 4. 6 GBP PILLARS ────────────────────────────────────────── */}
+                {/* ── 5. 6 GBP PILLARS ────────────────────────────────────────── */}
                 <section
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
@@ -542,87 +674,130 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 5. 4-STEP GBP WORKFLOW ──────────────────────────────────── */}
+                {/* ── 6. 30 / 60 / 90-DAY GBP ROADMAP ─────────────────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <div style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
+                    <div style={{ maxWidth: '760px', marginBottom: '2.5rem' }}>
                         <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            OUR PROCESS
+                            TRANSPARENT TIMELINE
                         </span>
                         <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
-                            How We Optimize &amp; Manage Your Profile
+                            What Happens in Your First 90 Days
                         </h2>
                     </div>
 
                     <div
                         style={{
                             display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
                             gap: '1.5rem',
                         }}
                     >
-                        {gbpSteps.map((step) => (
+                        {gbpRoadmap.map((phase) => (
                             <div
-                                key={step.num}
+                                key={phase.period}
                                 style={{
                                     border: '1px solid var(--border-color)',
                                     padding: '1.75rem',
                                     backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '0.85rem',
                                 }}
                             >
-                                <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                    STEP {step.num}
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
+                                    {phase.period}
                                 </span>
-                                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                    {step.title}
+                                <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                    {phase.title}
                                 </h3>
-                                <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                    {step.desc}
-                                </p>
+                                <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
+                                    {phase.points.map((pt) => (
+                                        <li key={pt}>{pt}</li>
+                                    ))}
+                                </ul>
                             </div>
                         ))}
                     </div>
                 </section>
 
-                {/* ── 6. 6 GBP MISTAKES TO AVOID ──────────────────────────────── */}
+                {/* ── 7. 4-STEP GBP WORKFLOW ──────────────────────────────────── */}
                 <section
                     style={{
-                        padding: 'clamp(3.5rem, 6vw, 5rem) 0',
+                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
                         borderTop: '1px solid var(--border-color)',
                         borderBottom: '1px solid var(--border-color)',
                     }}
                 >
                     <div className="container">
-                        <div style={{ maxWidth: '820px' }}>
+                        <div style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                PROFILE SAFETY
+                                OUR PROCESS
                             </span>
-                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 1.25rem 0' }}>
-                                6 Google Business Profile Mistakes That Cause Suspensions
+                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
+                                How We Optimize &amp; Manage Your Profile
                             </h2>
-                            <ul
-                                style={{
-                                    margin: 0,
-                                    paddingLeft: '1.25rem',
-                                    display: 'grid',
-                                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
-                                    gap: '0.9rem 2rem',
-                                    fontSize: '0.96rem',
-                                    lineHeight: 1.65,
-                                    opacity: 0.84,
-                                }}
-                            >
-                                {gbpOnlyMistakes.map((mistake) => (
-                                    <li key={mistake}>{mistake}</li>
-                                ))}
-                            </ul>
+                        </div>
+
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                                gap: '1.5rem',
+                            }}
+                        >
+                            {gbpSteps.map((step) => (
+                                <div
+                                    key={step.num}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.75rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '0.85rem',
+                                    }}
+                                >
+                                    <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--accent-color)' }}>
+                                        STEP {step.num}
+                                    </span>
+                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
+                                        {step.title}
+                                    </h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                        {step.desc}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
                     </div>
                 </section>
 
-                {/* ── 7. GBP FAQ ──────────────────────────────────────────────── */}
+                {/* ── 8. 6 GBP MISTAKES TO AVOID ──────────────────────────────── */}
+                <section className="container" style={{ padding: 'clamp(3.5rem, 6vw, 5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
+                    <div style={{ maxWidth: '820px' }}>
+                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                            PROFILE SAFETY
+                        </span>
+                        <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 1.25rem 0' }}>
+                            6 Google Business Profile Mistakes That Cause Suspensions
+                        </h2>
+                        <ul
+                            style={{
+                                margin: 0,
+                                paddingLeft: '1.25rem',
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                                gap: '0.9rem 2rem',
+                                fontSize: '0.96rem',
+                                lineHeight: 1.65,
+                                opacity: 0.84,
+                            }}
+                        >
+                            {gbpOnlyMistakes.map((mistake) => (
+                                <li key={mistake}>{mistake}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* ── 9. GBP FAQ ──────────────────────────────────────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
                     <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, margin: '0 0 2rem 0' }}>
                         Google Business Profile <span style={{ color: 'var(--accent-color)' }}>FAQ</span>
@@ -675,7 +850,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 8. CONVERSION CTA BLOCK ─────────────────────────────────── */}
+                {/* ── 10. CONVERSION CTA BLOCK ────────────────────────────────── */}
                 <section className="container" style={{ paddingBottom: 'clamp(4rem, 7vw, 6rem)' }}>
                     <div
                         style={{
