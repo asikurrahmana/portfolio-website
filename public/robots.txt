@@ -24,4 +24,4 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
-Sitemap: https://www.sohanux.com/sitemap.xml
+Sitemap: https://www.localseoexpertpro.com/sitemap.xml

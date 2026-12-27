@@ -199,6 +199,8 @@ const OnPageSEO: React.FC<OnPageSEOProps> = ({ theme }) => {
                     content="on-page SEO services, on-page SEO specialist, website content optimization, title tag and meta description optimization, internal linking strategy, search intent SEO"
                 />
                 <link rel="canonical" href="https://www.localseoexpertpro.com/on-page-seo" />
+                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+                <meta name="googlebot" content="index, follow" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.localseoexpertpro.com/on-page-seo" />
                 <meta property="og:title" content="On-Page SEO Services to Rank Higher on Google Search" />

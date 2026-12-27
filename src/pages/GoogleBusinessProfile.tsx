@@ -232,6 +232,8 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     content="Google Business Profile optimization service, Google Business Profile ranking expert, GBP management service, Google Business Profile suspension recovery, Google Maps 3-pack optimization, GBP audit"
                 />
                 <link rel="canonical" href="https://www.localseoexpertpro.com/google-business-profile-optimization" />
+                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+                <meta name="googlebot" content="index, follow" />
                 <meta property="og:type" content="website" />
                 <meta
                     property="og:url"

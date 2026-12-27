@@ -176,6 +176,8 @@ const LocalSEO: React.FC<LocalSEOProps> = ({ theme }) => {
                     content="local SEO services, affordable local SEO services for small business, local SEO specialist for service businesses, Google Maps 3-pack ranking, local citation cleanup, local SEO audit"
                 />
                 <link rel="canonical" href="https://www.localseoexpertpro.com/local-seo" />
+                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+                <meta name="googlebot" content="index, follow" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.localseoexpertpro.com/local-seo" />
                 <meta property="og:title" content="Local SEO Services for Small Business & Maps Ranking" />
