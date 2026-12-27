@@ -427,6 +427,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                 display: 'grid',
                                 gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
                                 gap: '1.5rem',
+                                marginBottom: '2.5rem',
                             }}
                         >
                             {whySeoMattersForMovers.map((item) => (
@@ -452,6 +453,48 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                     </p>
                                 </div>
                             ))}
+                        </div>
+
+                        {/* Visual #2: Google Ads vs. Shared Brokers vs. Moving SEO Comparison */}
+                        <div
+                            style={{
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: '#141414',
+                                color: '#ffffff',
+                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                            }}
+                        >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                    LEAD CHANNEL COMPARISON (USA MOVERS)
+                                </span>
+                                <span style={{ fontSize: '11px', opacity: 0.65 }}>WHY OWNED SEO WINS</span>
+                            </div>
+                            <svg
+                                viewBox="0 0 820 155"
+                                role="img"
+                                aria-label="Comparison chart showing Shared Lead Brokers, Google Paid Ads, and Moving SEO & Maps 3-Pack"
+                                style={{ width: '100%', height: 'auto', display: 'block' }}
+                            >
+                                <rect x="0" y="0" width="820" height="155" rx="6" fill="#1a1a1a" />
+                                <rect x="18" y="20" width="245" height="115" rx="5" fill="#222" stroke="rgba(255,255,255,0.12)" />
+                                <text x="34" y="46" fill="rgba(255,255,255,0.65)" fontSize="11" fontWeight="700">SHARED LEAD BROKERS</text>
+                                <text x="34" y="72" fill="#ffffff" fontSize="15" fontWeight="800">5–6 Competitors</text>
+                                <text x="34" y="94" fill="rgba(255,255,255,0.6)" fontSize="11">Price wars &amp; low close rate</text>
+                                <text x="34" y="116" fill="#ef4444" fontSize="11" fontWeight="700">Low Margin</text>
+
+                                <rect x="287" y="20" width="245" height="115" rx="5" fill="#222" stroke="rgba(255,255,255,0.12)" />
+                                <text x="303" y="46" fill="rgba(255,255,255,0.65)" fontSize="11" fontWeight="700">GOOGLE ADS (PPC)</text>
+                                <text x="303" y="72" fill="#ffffff" fontSize="15" fontWeight="800">$15 – $45 / Click</text>
+                                <text x="303" y="94" fill="rgba(255,255,255,0.6)" fontSize="11">Stops the moment you pause</text>
+                                <text x="303" y="116" fill="#f59e0b" fontSize="11" fontWeight="700">Rented Traffic</text>
+
+                                <rect x="556" y="20" width="246" height="115" rx="5" fill="#1f1614" stroke="#ff4212" strokeWidth="1.5" />
+                                <text x="572" y="46" fill="#ff4212" fontSize="11" fontWeight="800">MOVING SEO + MAPS 3-PACK</text>
+                                <text x="572" y="72" fill="#ffffff" fontSize="15" fontWeight="800">100% Exclusive Calls</text>
+                                <text x="572" y="94" fill="rgba(255,255,255,0.75)" fontSize="11">Compounding asset you own</text>
+                                <text x="572" y="116" fill="#10b981" fontSize="11" fontWeight="700">Highest Long-Term ROI</text>
+                            </svg>
                         </div>
                     </div>
                 </section>
@@ -502,6 +545,52 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                 </tbody>
                             </table>
                         </div>
+
+                        {/* Visual #3: US Moving Buyer Search Funnel */}
+                        <div
+                            style={{
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: '#141414',
+                                color: '#ffffff',
+                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                                marginTop: '2rem',
+                            }}
+                        >
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                    US MOVING BUYER INTENT FUNNEL
+                                </span>
+                                <span style={{ fontSize: '11px', opacity: 0.65 }}>SEARCH TO BOOKED ESTIMATE</span>
+                            </div>
+                            <svg
+                                viewBox="0 0 820 135"
+                                role="img"
+                                aria-label="Moving buyer search intent funnel from local and interstate searches to Google Maps 3-Pack and booked moving estimates"
+                                style={{ width: '100%', height: 'auto', display: 'block' }}
+                            >
+                                <rect x="10" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.18)" />
+                                <text x="97" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Local &amp; Interstate</text>
+                                <text x="97" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Buyer Keyword Searches</text>
+
+                                <line x1="185" y1="67" x2="220" y2="67" stroke="#ff4212" strokeWidth="2" />
+
+                                <rect x="220" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="#ff4212" />
+                                <text x="307" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Maps 3-Pack &amp; Page 1</text>
+                                <text x="307" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">GBP + City Service Pages</text>
+
+                                <line x1="395" y1="67" x2="430" y2="67" stroke="#ff4212" strokeWidth="2" />
+
+                                <rect x="430" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.18)" />
+                                <text x="517" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">USDOT &amp; 5★ Reviews</text>
+                                <text x="517" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Instant Homeowner Trust</text>
+
+                                <line x1="605" y1="67" x2="640" y2="67" stroke="#10b981" strokeWidth="2" />
+
+                                <rect x="640" y="22" width="170" height="90" rx="6" fill="#1e1e1e" stroke="#10b981" />
+                                <text x="725" y="56" textAnchor="middle" fill="#10b981" fontSize="12" fontWeight="700">Booked Estimates</text>
+                                <text x="725" y="76" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="10">Direct Calls &amp; Forms</text>
+                            </svg>
+                        </div>
                     </div>
                 </section>
 
@@ -525,6 +614,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                             display: 'grid',
                             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
                             gap: '1.5rem',
+                            marginBottom: '2.5rem',
                         }}
                     >
                         {movingDeliverables.map((item) => (
@@ -551,6 +641,44 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                             </div>
                         ))}
                     </div>
+
+                    {/* Visual #4: Moving Company SEO Before & After Benchmark */}
+                    <div
+                        style={{
+                            border: '1px solid var(--border-color)',
+                            backgroundColor: '#141414',
+                            color: '#ffffff',
+                            padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                        }}
+                    >
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                MOVING COMPANY SEO: BEFORE VS. AFTER (90–120 DAYS)
+                            </span>
+                            <span style={{ fontSize: '11px', opacity: 0.65 }}>US SERVICE AREA GROWTH</span>
+                        </div>
+                        <svg
+                            viewBox="0 0 820 150"
+                            role="img"
+                            aria-label="Before and after moving company SEO chart showing monthly calls rising from 14 to 85+ and Map Pack rank from #12 to #1"
+                            style={{ width: '100%', height: 'auto', display: 'block' }}
+                        >
+                            <rect x="0" y="0" width="820" height="150" rx="6" fill="#1a1a1a" />
+                            <text x="24" y="34" fill="rgba(255,255,255,0.65)" fontSize="11" fontWeight="700">EXCLUSIVE MONTHLY MOVING CALLS</text>
+                            <rect x="24" y="46" width="85" height="16" rx="3" fill="rgba(255,255,255,0.22)" />
+                            <text x="118" y="58" fill="rgba(255,255,255,0.75)" fontSize="11">Before: 14 calls/mo</text>
+                            <rect x="24" y="70" width="320" height="16" rx="3" fill="#10b981" />
+                            <text x="354" y="82" fill="#10b981" fontSize="11" fontWeight="700">After: 85+ calls/mo</text>
+
+                            <text x="480" y="34" fill="rgba(255,255,255,0.65)" fontSize="11" fontWeight="700">GOOGLE MAPS POSITION</text>
+                            <rect x="480" y="46" width="160" height="16" rx="3" fill="rgba(255,255,255,0.22)" />
+                            <text x="650" y="58" fill="rgba(255,255,255,0.75)" fontSize="11">Before: #12</text>
+                            <rect x="480" y="70" width="270" height="16" rx="3" fill="#ff4212" />
+                            <text x="760" y="82" fill="#ff4212" fontSize="11" fontWeight="700">#1</text>
+
+                            <text x="24" y="124" fill="rgba(255,255,255,0.55)" fontSize="11">Cost Per Lead: -44%  |  NAP Citations: 100% Clean  |  USDOT Trust &amp; Verified Reviews: 4.9★</text>
+                        </svg>
+                    </div>
                 </section>
 
                 {/* ── 5. 90-DAY MOVING SEO ROADMAP ────────────────────────────── */}
@@ -576,6 +704,7 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                 display: 'grid',
                                 gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
                                 gap: '1.5rem',
+                                marginBottom: '2.5rem',
                             }}
                         >
                             {movingRoadmap.map((phase) => (
@@ -600,6 +729,47 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                                     </ul>
                                 </div>
                             ))}
+                        </div>
+
+                        {/* Visual #5: USDOT Trust & Moving GBP Checklist Card */}
+                        <div
+                            style={{
+                                border: '1px solid var(--border-color)',
+                                backgroundColor: '#141414',
+                                color: '#ffffff',
+                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                                gap: '1.5rem',
+                                alignItems: 'center',
+                            }}
+                        >
+                            <div>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
+                                    TRUST &amp; CONVERSION CHECKLIST
+                                </span>
+                                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0.5rem 0 0.75rem 0' }}>
+                                    What Turns Moving Searchers Into Booked Estimates
+                                </h3>
+                                <p style={{ fontSize: '0.94rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>
+                                    Rankings bring the click, but trust closes the estimate. Every US moving campaign
+                                    highlights your licensing, real crew photos, transparent quote options, and verified
+                                    post-move reviews.
+                                </p>
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                                {[
+                                    { label: 'USDOT / MC Visible', status: 'VERIFIED' },
+                                    { label: 'GBP Moving Categories', status: 'OPTIMIZED' },
+                                    { label: 'Real Crew & Truck Photos', status: 'ACTIVE' },
+                                    { label: 'Post-Move Review Flow', status: '4.9★ AVG' },
+                                ].map((box) => (
+                                    <div key={box.label} style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '0.9rem', backgroundColor: '#1a1a1a' }}>
+                                        <div style={{ fontSize: '12px', fontWeight: 700 }}>{box.label}</div>
+                                        <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>{box.status}</div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </section>
