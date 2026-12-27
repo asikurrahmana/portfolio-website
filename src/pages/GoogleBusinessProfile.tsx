@@ -8,106 +8,106 @@ interface GoogleBusinessProfileProps {
     theme: 'light' | 'dark';
 }
 
-const gbpDeliverables = [
+const gbpPillars = [
     {
         num: '01',
-        title: 'Primary & Secondary Category Tuning',
-        desc: 'Choosing the exact primary category and supporting secondary categories is one of the strongest Google Business Profile ranking factors. We analyze top-ranking Map Pack competitors and align your categories with high-intent buyer searches.',
+        title: 'Primary & Secondary Category Selection',
+        desc: 'Your primary category tells Google what your business actually does. Picking a vague category hides you from buyers, while choosing the exact primary and supporting secondary categories opens up dozens of high-intent Map searches.',
     },
     {
         num: '02',
-        title: 'Complete Service & Product Catalog Setup',
-        desc: 'We build out every service your business offers with keyword-clear, natural descriptions and structured service categories so Google understands all the queries your profile should rank for.',
+        title: 'Complete Service & Product Menu',
+        desc: 'Most profiles leave the Services tab empty. Filling out every individual service with plain-English descriptions helps Google match your listing to specific customer searches instead of just broad terms.',
     },
     {
         num: '03',
-        title: 'Weekly Google Posts, Photos & Q&A Seeding',
-        desc: 'Active profiles earn stronger engagement and trust. We publish weekly GBP updates, add real project and team photos with clean metadata, and seed helpful Q&As that answer common customer questions before they call.',
+        title: 'Real Photos, Videos & Geo-Relevance',
+        desc: 'Stock photos get ignored. Uploading clear photos of your team, work vehicles, completed jobs, and storefront shows both customers and Google that your business is active, real, and trustworthy.',
     },
     {
         num: '04',
-        title: 'NAP Consistency & Local Citation Alignment',
-        desc: 'Conflicting business names, old phone numbers, or duplicate listings weaken Google Business Profile prominence. We clean up duplicate profiles and align your Name, Address, and Phone across trusted directories.',
+        title: 'Weekly Google Posts & Offer Updates',
+        desc: 'Sharing short weekly updates, seasonal offers, or recent project highlights keeps your profile fresh. Active listings consistently earn more profile taps, website visits, and direct calls.',
     },
     {
         num: '05',
-        title: 'Guideline-Safe Review Velocity & Replies',
-        desc: 'Steady, authentic customer reviews build both ranking prominence and buyer trust. We set up a simple review request workflow and craft keyword-natural, helpful owner replies to every review.',
+        title: 'Q&A Management & Honest Review Velocity',
+        desc: 'Customers read reviews and Q&As before picking up the phone. We seed helpful pre-call questions, set up a simple review request habit for happy clients, and write thoughtful owner replies.',
     },
     {
         num: '06',
-        title: 'Suspension Recovery & Spam Fighting',
-        desc: 'If your listing is suspended or competitors are using fake keyword-stuffed business names to steal Map Pack spots, we handle guideline-compliant reinstatement and competitor spam reporting.',
+        title: 'Suspension Prevention & Spam Defense',
+        desc: 'One wrong edit can trigger a profile suspension overnight. We keep your profile 100% compliant with Google guidelines and report fake, keyword-stuffed competitor listings stealing Map Pack spots.',
     },
 ];
 
-const gbpWorkflow = [
+const gbpSteps = [
     {
         num: '01',
-        title: 'GBP Audit & Competitor Map Pack Analysis',
-        desc: 'We audit your Google Business Profile health, categories, service descriptions, review velocity, and linked website page against the top three Map Pack listings in your niche.',
+        title: 'Full Profile Health & Policy Check',
+        desc: 'First, I inspect every field in your Google Business Profile—business name, address or service-area setup, hours, categories, attributes, and edit history—to spot anything limiting visibility or risking suspension.',
     },
     {
         num: '02',
-        title: 'Full Profile Optimization & Compliance Check',
-        desc: 'We update your business attributes, primary/secondary categories, service catalog, business description, Q&A, and photo signals while ensuring 100% compliance with Google Business Profile guidelines.',
+        title: 'Category, Service & Description Rebuild',
+        desc: 'Next, I restructure your primary and secondary categories, write clear service-by-service descriptions, and update your business summary so customers immediately understand what you do and why they should call.',
     },
     {
         num: '03',
-        title: 'Website & Citation Authority Alignment',
-        desc: 'Your GBP ranking depends heavily on the website URL and citations connected to it. We align On-Page SEO, LocalBusiness Schema, and directory NAP citations so Google trusts your entity completely.',
+        title: 'Visuals, Q&A & Review System Setup',
+        desc: 'I organize your profile photos, publish weekly Google Posts, add helpful customer Q&As, and give your team an easy link and message template so real clients leave steady, detailed reviews.',
     },
     {
         num: '04',
-        title: 'Weekly Engagement, Tracking & Call Growth',
-        desc: 'We maintain weekly GBP posts, track geo-grid rankings across your service radius, monitor review growth, and report on real phone calls, direction requests, and website clicks every month.',
+        title: 'Map Pack Tracking & Monthly Insights',
+        desc: 'Every month, you see exact Google Business Profile performance numbers: how many people called directly from Maps, tapped for directions, or clicked through from your listing.',
     },
 ];
 
-const gbpMistakes = [
-    'Adding extra city or service keywords to your official business name, which triggers sudden GBP suspensions.',
-    'Selecting a broad or wrong primary category instead of the exact category buyers search for.',
-    'Leaving the Services, Products, Attributes, and Q&A sections blank or incomplete.',
-    'Linking your Google Business Profile to a slow, unoptimized homepage with weak On-Page SEO.',
-    'Allowing duplicate listings or old phone numbers to remain active across online directories.',
-    'Buying fake reviews or ignoring customer reviews instead of replying consistently and naturally.',
+const gbpOnlyMistakes = [
+    'Adding city names or extra keywords to your business title when they are not on your legal signage.',
+    'Creating a second profile at the same address, which causes Google to filter or suspend both listings.',
+    'Setting a home or virtual office address as a storefront without visible permanent signage.',
+    'Leaving holiday hours, service areas, or phone numbers outdated after moving or changing staff.',
+    'Never replying to 4-star or 5-star reviews—or arguing emotionally with an unhappy customer.',
+    'Uploading blurry stock images instead of genuine photos of your crew, office, and completed work.',
 ];
 
 const gbpFaqs = [
     {
         id: '01',
-        q: 'How long does Google Business Profile optimization take to improve rankings?',
-        a: 'Most businesses notice stronger Google Maps visibility and call activity within 30 to 60 days after category tuning, service setup, and citation cleanup go live. Competitive Google Maps 3-Pack positions typically stabilize within 60 to 90 days.',
+        q: 'How soon do calls increase after Google Business Profile optimization?',
+        a: 'Once your categories, services, hours, and photos are properly set up and weekly updates start going out, most businesses see a noticeable lift in Map views and phone calls within 3 to 6 weeks, with stronger 3-Pack stability around 60 to 90 days.',
     },
     {
         id: '02',
-        q: 'What is included in a Google Business Profile optimization service?',
-        a: 'It includes a full GBP audit, primary and secondary category optimization, complete service and product setup, business description writing, Q&A seeding, weekly GBP posts, photo optimization, NAP citation cleanup, and a guideline-safe review growth workflow.',
+        q: 'What is the difference between Local SEO and Google Business Profile optimization?',
+        a: 'Google Business Profile optimization focuses specifically on your Google Maps listing—categories, services, posts, photos, Q&As, reviews, and Map Pack compliance. It is the fastest lever for generating direct phone calls and direction requests from Google Maps.',
     },
     {
         id: '03',
-        q: 'Can you rank a Google Business Profile without a website?',
-        a: 'While a well-optimized GBP can generate some calls on its own, linking it to a fast, properly structured website with clear On-Page SEO and Schema markup dramatically improves your ability to rank in competitive Google Maps 3-Pack results.',
+        q: 'Can you fix a suspended Google Business Profile?',
+        a: 'Yes. If your profile was disabled or suspended for quality or verification issues, I review what triggered the flag, help you organize the right proof documents, clean up the profile details, and handle the reinstatement request.',
     },
     {
         id: '04',
-        q: 'How do you handle Google Business Profile suspension recovery?',
-        a: 'We identify the exact policy trigger—such as address formatting, category mismatch, or profile edits—gather proper verification documentation, fix underlying website and citation inconsistencies, and submit a clean reinstatement appeal.',
+        q: 'Should I show my street address or hide it as a service-area business?',
+        a: 'If customers visit your office or shop during business hours and you have permanent signage, showing your address helps. If you travel to customers from a home address or shared space, hiding the street address and setting clean service areas keeps your profile safe from suspension.',
     },
     {
         id: '05',
-        q: 'Why do reviews and Q&A matter so much for Google Business Profile ranking?',
-        a: 'Reviews directly influence both Prominence in Google Maps and conversion rate when customers compare you to nearby competitors. Consistent, authentic reviews and clear Q&A answers help customers trust your business before they even click.',
+        q: 'How many reviews do I need to rank in the Google Maps 3-Pack?',
+        a: 'There is no fixed number—it depends on the businesses already in your top 3. Steady, genuine reviews every month with detailed customer comments matter far more than a sudden spike of one-word ratings.',
     },
     {
         id: '06',
-        q: 'Are your GBP management methods safe under Google guidelines?',
-        a: 'Yes. Everything is 100% compliant with Google Business Profile guidelines—no fake addresses, no keyword-stuffed names, and no synthetic reviews. Your profile stays safe through algorithm updates.',
+        q: 'Do weekly Google Business Profile posts actually help?',
+        a: 'Yes. Posts show Google and potential customers that your business is open and active today. They also give searchers a clear reason to tap Call Now or Request a Quote right from the Map listing.',
     },
     {
         id: '07',
-        q: 'Do you offer ongoing GBP management or one-time optimization?',
-        a: 'Both. You can start with a one-time Google Business Profile audit and full optimization, or continue with monthly GBP management, weekly posts, citation building, and geo-grid rank tracking without any long-term contract.',
+        q: 'Do I have to share my personal Google password?',
+        a: 'Never. You simply add me as a Manager inside your Google Business Profile dashboard—you keep 100% ownership and full control of your listing at all times.',
     },
 ];
 
@@ -120,7 +120,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
             {
                 '@type': 'Service',
                 name: 'Google Business Profile Optimization & Ranking',
-                serviceType: 'Google Business Profile Optimization Service',
+                serviceType: 'Google Business Profile Management & Optimization',
                 provider: {
                     '@type': 'Person',
                     name: 'Asikur Rahman Asik',
@@ -128,7 +128,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                 },
                 url: 'https://www.localseoexpertpro.com/google-business-profile-optimization',
                 description:
-                    'Professional Google Business Profile optimization and ranking service: category tuning, service catalog setup, weekly GBP posts, NAP citation alignment, review growth, and suspension recovery.',
+                    'Dedicated Google Business Profile optimization service: category tuning, service menu setup, weekly GBP posts, Q&A seeding, review workflow, and suspension recovery.',
             },
             {
                 '@type': 'FAQPage',
@@ -147,14 +147,14 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>Google Business Profile Optimization &amp; Ranking Service | Asikur Rahman Asik</title>
+                <title>Google Business Profile Optimization &amp; Ranking | Asikur Rahman Asik</title>
                 <meta
                     name="description"
-                    content="Hire a Google Business Profile optimization specialist to rank in the Google Maps 3-Pack and get more phone calls. Guideline-safe GBP optimization, citation cleanup, and review growth."
+                    content="Get more phone calls and Google Maps 3-Pack visibility with dedicated Google Business Profile optimization. Category tuning, service setup, review growth, and suspension recovery."
                 />
                 <meta
                     name="keywords"
-                    content="Google Business Profile optimization service, Google Business Profile ranking expert, GBP management service for small business, how to rank Google Business Profile in Maps 3-pack, Google Business Profile suspension recovery, Google Business Profile audit"
+                    content="Google Business Profile optimization service, Google Business Profile ranking expert, GBP management service, Google Business Profile suspension recovery, Google Maps 3-pack optimization, GBP audit"
                 />
                 <link rel="canonical" href="https://www.localseoexpertpro.com/google-business-profile-optimization" />
                 <meta property="og:url" content="https://www.localseoexpertpro.com/google-business-profile-optimization" />
@@ -189,7 +189,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                         textTransform: 'uppercase',
                                     }}
                                 >
-                                    GBP OPTIMIZATION &amp; RANKING • ASIKUR RAHMAN ASIK
+                                    GOOGLE BUSINESS PROFILE • ASIKUR RAHMAN ASIK
                                 </span>
                             </div>
 
@@ -202,8 +202,8 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                     margin: 0,
                                 }}
                             >
-                                Google Business Profile Optimization That{' '}
-                                <span style={{ color: 'var(--accent-color)' }}>Wins Map Pack Calls.</span>
+                                Turn Your Google Business Profile Into a{' '}
+                                <span style={{ color: 'var(--accent-color)' }}>Daily Call Machine.</span>
                             </h1>
 
                             <p
@@ -215,11 +215,11 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                     margin: 0,
                                 }}
                             >
-                                Your Google Business Profile is often your highest-converting asset—customers see your
-                                star rating, photos, services, and phone number before they ever click a website. As a
-                                dedicated <strong>Google Business Profile ranking expert</strong>, I optimize every
-                                ranking signal in your profile and linked website so your business earns top 3 Map Pack
-                                visibility and steady inbound calls.
+                                Most customers decide who to call right inside Google Maps—looking at your star rating,
+                                business categories, recent photos, and reviews before clicking anything else. I help
+                                business owners clean up, protect, and rank their{' '}
+                                <strong>Google Business Profile</strong> in the top 3 Map Pack so ready-to-book buyers
+                                call you first.
                             </p>
 
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.25rem' }}>
@@ -251,12 +251,11 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                         textDecoration: 'none',
                                     }}
                                 >
-                                    See Before &amp; After Results ↓
+                                    See Before &amp; After ↓
                                 </a>
                             </div>
                         </motion.div>
 
-                        {/* Hero Right Image: GBP Insights */}
                         <motion.div
                             initial={{ opacity: 0, scale: 0.97 }}
                             animate={{ opacity: 1, scale: 1 }}
@@ -269,7 +268,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                         >
                             <img
                                 src="/images/google-business-profile-optimization-insights.jpg"
-                                alt="Google Business Profile optimization insights showing direction requests, website clicks, and review growth"
+                                alt="Google Business Profile performance insights showing calls, direction requests, and 5-star review velocity"
                                 width="800"
                                 height="560"
                                 style={{ width: '100%', height: 'auto', display: 'block' }}
@@ -278,7 +277,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 2. BEFORE & AFTER RESULTS ───────────────────────────────── */}
+                {/* ── 2. GBP BEFORE & AFTER (100% GBP FOCUSED) ────────────────── */}
                 <section
                     id="gbp-before-after"
                     style={{
@@ -300,7 +299,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                     marginBottom: '0.75rem',
                                 }}
                             >
-                                PROVEN BEFORE &amp; AFTER IMPACT
+                                REAL PROFILE TRANSFORMATION
                             </span>
                             <h2
                                 style={{
@@ -311,12 +310,12 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                     margin: '0 0 1rem 0',
                                 }}
                             >
-                                Before &amp; After: Google Business Profile &amp; Website Signals
+                                Google Business Profile: Before &amp; After Optimization
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Unoptimized profiles sit unseen below position #10 while competitors in the top 3 collect
-                                almost all the calls. Here is what changes when your GBP categories, citations, review
-                                velocity, and linked website pages are properly aligned.
+                                When a profile is half-filled and neglected, it sits below position #10 where almost
+                                nobody taps it. Once categories, services, weekly posts, photos, and review habits are
+                                dialed in, profile interactions and phone calls climb steadily.
                             </p>
                         </div>
 
@@ -327,7 +326,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                 gap: '2rem',
                             }}
                         >
-                            {/* Card A: GBP Before & After */}
+                            {/* Card A: GBP Ranking & Calls Before/After */}
                             <article
                                 style={{
                                     border: '1px solid var(--border-color)',
@@ -339,7 +338,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                 <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', backgroundColor: '#121212' }}>
                                     <img
                                         src="/images/google-business-profile-before-after-ranking.jpg"
-                                        alt="Before and after Google Business Profile ranking showing progression from #11 to Google Maps 3-Pack #1"
+                                        alt="Before and after Google Business Profile rank moving from #11 to Google Maps 3-Pack #1"
                                         width="800"
                                         height="500"
                                         loading="lazy"
@@ -348,23 +347,18 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                 </div>
                                 <div style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                                     <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0 }}>
-                                        Google Business Profile: Before vs. After (90 Days)
+                                        Map Pack Position &amp; Monthly Calls
                                     </h3>
-                                    <p style={{ fontSize: '0.94rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                        Tuning primary and secondary categories, cleaning duplicate NAP listings, and
-                                        publishing weekly updates drives a sharp lift in Map Pack calls and direction clicks.
-                                    </p>
-
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                                         <div style={{ padding: '1rem', border: '1px solid var(--border-color)', opacity: 0.72 }}>
                                             <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em', marginBottom: '0.5rem' }}>
-                                                BEFORE WORK
+                                                BEFORE
                                             </div>
                                             <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.88rem', lineHeight: 1.6 }}>
-                                                <li>Map Rank #11 (low visibility)</li>
-                                                <li>19 phone calls per month</li>
-                                                <li>Incomplete categories &amp; Q&amp;A</li>
-                                                <li>14 outdated reviews</li>
+                                                <li>Map Rank #11</li>
+                                                <li>19 calls per month</li>
+                                                <li>Only 1 broad category</li>
+                                                <li>No services or Q&amp;A</li>
                                             </ul>
                                         </div>
 
@@ -380,16 +374,16 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                             </div>
                                             <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.88rem', lineHeight: 1.6 }}>
                                                 <li>Google Maps 3-Pack #1</li>
-                                                <li>94+ phone calls per month</li>
-                                                <li>Full services, posts &amp; Q&amp;A</li>
-                                                <li>68+ verified reviews</li>
+                                                <li>94+ calls per month</li>
+                                                <li>Primary + 4 sub-categories</li>
+                                                <li>Full service menu &amp; Q&amp;A</li>
                                             </ul>
                                         </div>
                                     </div>
                                 </div>
                             </article>
 
-                            {/* Card B: Linked Website Before & After */}
+                            {/* Card B: GBP Engagement & Trust Signals Before/After */}
                             <article
                                 style={{
                                     border: '1px solid var(--border-color)',
@@ -400,8 +394,8 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                             >
                                 <div style={{ aspectRatio: '16 / 10', overflow: 'hidden', backgroundColor: '#121212' }}>
                                     <img
-                                        src="/images/website-seo-before-after-ranking.jpg"
-                                        alt="Before and after linked website SEO ranking showing Page 4 to Page 1 growth supporting Google Business Profile"
+                                        src="/images/google-maps-3-pack-ranking-effect.jpg"
+                                        alt="Google Maps 3-Pack call volume and map pin ranking improvement"
                                         width="800"
                                         height="500"
                                         loading="lazy"
@@ -410,23 +404,18 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                 </div>
                                 <div style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                                     <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0 }}>
-                                        Linked Website Signals: Before vs. After (90 Days)
+                                        Customer Trust &amp; Profile Activity
                                     </h3>
-                                    <p style={{ fontSize: '0.94rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                        Because Google evaluates the website connected to your GBP, fixing technical speed,
-                                        On-Page SEO, and LocalBusiness Schema pushes both your profile and website up.
-                                    </p>
-
                                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
                                         <div style={{ padding: '1rem', border: '1px solid var(--border-color)', opacity: 0.72 }}>
                                             <div style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.15em', marginBottom: '0.5rem' }}>
-                                                BEFORE WORK
+                                                BEFORE
                                             </div>
                                             <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.88rem', lineHeight: 1.6 }}>
-                                                <li>Page 4 (#34 average rank)</li>
-                                                <li>180 monthly organic clicks</li>
-                                                <li>Core Web Vitals score 52</li>
-                                                <li>No LocalBusiness Schema</li>
+                                                <li>14 old, unanswered reviews</li>
+                                                <li>Zero Google Posts in 1 year</li>
+                                                <li>3 blurry photos</li>
+                                                <li>Outdated holiday hours</li>
                                             </ul>
                                         </div>
 
@@ -441,10 +430,10 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                                 AFTER (90 DAYS)
                                             </div>
                                             <ul style={{ margin: 0, paddingLeft: '1rem', fontSize: '0.88rem', lineHeight: 1.6 }}>
-                                                <li>Page 1 (Top 3 service terms)</li>
-                                                <li>1,420+ monthly organic clicks</li>
-                                                <li>Core Web Vitals score 98</li>
-                                                <li>Clean indexing &amp; Schema</li>
+                                                <li>68+ verified 4.9★ reviews</li>
+                                                <li>Weekly GBP updates &amp; offers</li>
+                                                <li>25+ real job &amp; team photos</li>
+                                                <li>100% owner review replies</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -454,96 +443,50 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 3. HOW GBP RANKING & CHECKLIST WORK (2 MORE VISUALS) ───── */}
+                {/* ── 3. WHY GBP RANKINGS WORK THIS WAY ───────────────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 'clamp(3.5rem, 6vw, 5rem)' }}>
-                        {/* Block 1: GBP Checklist Visual */}
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                                gap: 'clamp(2rem, 4vw, 4rem)',
-                                alignItems: 'center',
-                            }}
-                        >
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                    GOOGLE MAPS 3-PACK ALGORITHM
-                                </span>
-                                <h2 style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.5rem)', fontWeight: 800, lineHeight: 1.1, margin: 0 }}>
-                                    How Google Business Profile Ranking Actually Works
-                                </h2>
-                                <p style={{ fontSize: '0.98rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, margin: 0 }}>
-                                    Google ranks local profiles using three pillars: <strong>Relevance</strong> (how closely
-                                    your categories, services, and description match what a customer typed),{' '}
-                                    <strong>Distance</strong> (how close your business is to the searcher), and{' '}
-                                    <strong>Prominence</strong> (how trusted your business appears across reviews, local
-                                    citations, and your linked website).
-                                </p>
-                                <p style={{ fontSize: '0.98rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, margin: 0 }}>
-                                    Our <strong>Google Business Profile optimization service</strong> systematically
-                                    strengthens both Relevance and Prominence—turning incomplete profiles into
-                                    high-trust listings that rank across a wider service radius without risking policy
-                                    suspensions.
-                                </p>
-                            </div>
-
-                            <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#121212', overflow: 'hidden' }}>
-                                <img
-                                    src="/images/google-business-profile-optimization-checklist.jpg"
-                                    alt="Google Business Profile optimization checklist showing categories, service catalog, weekly posts, Q&A, and review velocity"
-                                    width="800"
-                                    height="500"
-                                    loading="lazy"
-                                    style={{ width: '100%', height: 'auto', display: 'block' }}
-                                />
-                            </div>
+                    <div
+                        style={{
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+                            gap: 'clamp(2rem, 4vw, 4rem)',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                INSIDE GOOGLE MAPS
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.5rem)', fontWeight: 800, lineHeight: 1.1, margin: 0 }}>
+                                What Actually Moves a Google Business Profile Into the Top 3
+                            </h2>
+                            <p style={{ fontSize: '0.98rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, margin: 0 }}>
+                                Google decides which three businesses show up in the Map Pack by looking at three things:
+                                how clearly your profile matches what the customer searched (<strong>Relevance</strong>),
+                                how close you are to the searcher (<strong>Distance</strong>), and how active and
+                                trusted your business looks to real customers (<strong>Prominence</strong>).
+                            </p>
+                            <p style={{ fontSize: '0.98rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, margin: 0 }}>
+                                You cannot move your physical building every week, so we focus on the signals you control:
+                                exact categories, complete service menus, real project photos, weekly updates, honest
+                                reviews, and clean compliance so your listing never gets flagged.
+                            </p>
                         </div>
 
-                        {/* Block 2: Map Pack Call Volume */}
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                                gap: 'clamp(2rem, 4vw, 4rem)',
-                                alignItems: 'center',
-                            }}
-                        >
-                            <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#121212', overflow: 'hidden' }}>
-                                <img
-                                    src="/images/google-maps-3-pack-ranking-effect.jpg"
-                                    alt="Google Maps 3-Pack ranking effect showing increased map pin visibility and +185% phone calls"
-                                    width="800"
-                                    height="500"
-                                    loading="lazy"
-                                    style={{ width: '100%', height: 'auto', display: 'block' }}
-                                />
-                            </div>
-
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                    WEBSITE + GBP SYNERGY
-                                </span>
-                                <h2 style={{ fontSize: 'clamp(1.6rem, 3.2vw, 2.5rem)', fontWeight: 800, lineHeight: 1.1, margin: 0 }}>
-                                    Why Website Ranking Reinforces Your Google Business Profile
-                                </h2>
-                                <p style={{ fontSize: '0.98rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, margin: 0 }}>
-                                    A Google Business Profile rarely holds #1 in competitive niches if the linked website
-                                    is slow, poorly structured, or missing dedicated service pages. When we align your
-                                    GBP landing page with clean On-Page SEO, fast Core Web Vitals, matching NAP footer
-                                    details, and <strong>LocalBusiness Schema</strong>, Google gains higher confidence
-                                    in your business.
-                                </p>
-                                <p style={{ fontSize: '0.98rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, margin: 0 }}>
-                                    Combined with consistent local citations and authentic customer reviews, your profile
-                                    climbs into the Google Maps 3-Pack and stays there.
-                                </p>
-                            </div>
+                        <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#121212', overflow: 'hidden' }}>
+                            <img
+                                src="/images/google-business-profile-optimization-checklist.jpg"
+                                alt="Google Business Profile optimization checklist showing categories, service catalog, weekly posts, Q&A, and review velocity"
+                                width="800"
+                                height="500"
+                                loading="lazy"
+                                style={{ width: '100%', height: 'auto', display: 'block' }}
+                            />
                         </div>
                     </div>
                 </section>
 
-                {/* ── 4. WHAT IS INCLUDED (6 DELIVERABLES) ────────────────────── */}
+                {/* ── 4. 6 GBP PILLARS ────────────────────────────────────────── */}
                 <section
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
@@ -554,14 +497,14 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     <div className="container">
                         <div style={{ maxWidth: '760px', marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                SERVICE DELIVERABLES
+                                WHAT WE OPTIMIZE
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
-                                What Is Included in Our GBP Optimization Service
+                                6 Core Parts of Our GBP Optimization Service
                             </h2>
                             <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Every action is designed to increase your Map Pack rankings, protect your listing from
-                                suspensions, and convert profile views into phone calls.
+                                Every detail inside your Google Business Profile plays a role in turning Map views into
+                                real customer calls.
                             </p>
                         </div>
 
@@ -572,7 +515,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                 gap: '1.5rem',
                             }}
                         >
-                            {gbpDeliverables.map((item) => (
+                            {gbpPillars.map((item) => (
                                 <div
                                     key={item.num}
                                     style={{
@@ -599,14 +542,14 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 5. HOW I WORK (4-STEP WORKFLOW) ─────────────────────────── */}
+                {/* ── 5. 4-STEP GBP WORKFLOW ──────────────────────────────────── */}
                 <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
                     <div style={{ marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
                         <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            STEP-BY-STEP WORKFLOW
+                            OUR PROCESS
                         </span>
                         <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
-                            How I Work on Your Google Business Profile
+                            How We Optimize &amp; Manage Your Profile
                         </h2>
                     </div>
 
@@ -617,7 +560,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                             gap: '1.5rem',
                         }}
                     >
-                        {gbpWorkflow.map((step) => (
+                        {gbpSteps.map((step) => (
                             <div
                                 key={step.num}
                                 style={{
@@ -643,7 +586,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     </div>
                 </section>
 
-                {/* ── 6. COMMON GBP MISTAKES TO AVOID ─────────────────────────── */}
+                {/* ── 6. 6 GBP MISTAKES TO AVOID ──────────────────────────────── */}
                 <section
                     style={{
                         padding: 'clamp(3.5rem, 6vw, 5rem) 0',
@@ -654,10 +597,10 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     <div className="container">
                         <div style={{ maxWidth: '820px' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                GOOGLE GUIDELINES &amp; SAFETY
+                                PROFILE SAFETY
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 1.25rem 0' }}>
-                                6 GBP Mistakes That Hurt Rankings or Cause Suspensions
+                                6 Google Business Profile Mistakes That Cause Suspensions
                             </h2>
                             <ul
                                 style={{
@@ -671,7 +614,7 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                                     opacity: 0.84,
                                 }}
                             >
-                                {gbpMistakes.map((mistake) => (
+                                {gbpOnlyMistakes.map((mistake) => (
                                     <li key={mistake}>{mistake}</li>
                                 ))}
                             </ul>
@@ -748,11 +691,11 @@ const GoogleBusinessProfile: React.FC<GoogleBusinessProfileProps> = ({ theme }) 
                     >
                         <div style={{ maxWidth: '600px' }}>
                             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.6rem)', fontWeight: 800, margin: '0 0 0.75rem 0' }}>
-                                Ready to Rank Your Google Business Profile #1?
+                                Want More Calls From Your Google Business Profile?
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Request a free Google Business Profile audit today—get a clear checklist of what is
-                                holding your Map Pack calls back and how to fix it safely.
+                                Send me your business name or Maps link for a free, plain-English profile review—no
+                                long-term contracts, just practical steps to earn more calls.
                             </p>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
