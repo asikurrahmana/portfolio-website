@@ -95,14 +95,26 @@ const whySeoMattersForMovers = [
 ];
 
 const movingKeywords = [
-    { keyword: 'moving company SEO services', intent: 'Commercial / Hire', competition: 'Low–Medium', targetPage: 'Main Service / Agency Page' },
-    { keyword: 'local SEO for moving companies', intent: 'Commercial / Local', competition: 'Low–Medium', targetPage: 'Local Moving SEO Hub' },
-    { keyword: 'Google Business Profile for movers', intent: 'Solution / Map Pack', competition: 'Low', targetPage: 'GBP Optimization Guide' },
-    { keyword: 'how to get more moving leads organically', intent: 'Problem / Research', competition: 'Low', targetPage: 'Lead Gen & SEO Strategy' },
-    { keyword: 'long distance moving company SEO', intent: 'Commercial / Niche', competition: 'Low', targetPage: 'Interstate Moving SEO' },
-    { keyword: 'SEO for packing and storage companies', intent: 'Commercial / Niche', competition: 'Low', targetPage: 'Storage & Relocation Page' },
+    { keyword: 'moving company SEO services', intent: 'Commercial / Hire SEO', competition: 'Low–Medium', targetPage: 'Main Moving SEO Service Page' },
+    { keyword: 'SEO for moving companies', intent: 'Commercial / Hire SEO', competition: 'Medium', targetPage: 'Moving Industry SEO Hub' },
+    { keyword: 'hire SEO expert for moving company', intent: 'High-Intent Buyer', competition: 'Low', targetPage: 'Consultation & Audit Page' },
+    { keyword: 'how to rank a moving company on Google', intent: 'Problem / Solution', competition: 'Low', targetPage: 'Moving Ranking Guide & FAQ' },
+    { keyword: 'local SEO for movers', intent: 'Commercial / Local', competition: 'Low–Medium', targetPage: 'Google Maps & Local SEO Page' },
+    { keyword: 'Google Business Profile for moving companies', intent: 'Solution / Map Pack', competition: 'Low', targetPage: 'GBP Optimization Service' },
+    { keyword: 'moving company lead generation SEO', intent: 'Commercial / Leads', competition: 'Low', targetPage: 'Organic Moving Leads Strategy' },
+    { keyword: 'SEO consultant for moving and storage companies', intent: 'High-Intent Buyer', competition: 'Low', targetPage: 'Storage & Relocation SEO' },
+    { keyword: 'long distance moving company SEO', intent: 'Commercial / Interstate', competition: 'Low', targetPage: 'Interstate Corridor SEO' },
     { keyword: 'moving company citation building', intent: 'Service / Local Trust', competition: 'Low', targetPage: 'NAP & Directory Cleanup' },
+    { keyword: 'best SEO strategy for moving companies', intent: 'Research / Hire SEO', competition: 'Low–Medium', targetPage: '90-Day Moving SEO Roadmap' },
     { keyword: 'white-hat link building for movers', intent: 'Authority / Off-Page', competition: 'Low', targetPage: 'Digital PR & Backlinks' },
+];
+
+const seoVsAdsRows = [
+    { factor: 'Monthly Cost Structure', seo: 'Fixed SEO investment—no per-click fees', ads: '$15–$45+ every time someone clicks' },
+    { factor: 'When You Pause Spending', seo: 'Rankings and organic calls keep coming in', ads: 'Traffic and calls drop to zero immediately' },
+    { factor: 'Customer Trust Factor', seo: 'High trust in Google Maps 3-Pack & Page 1', ads: 'Many homeowners skip "Sponsored" labels' },
+    { factor: 'Lead Exclusivity', seo: '100% exclusive calls & quote forms', ads: 'Often compared alongside 3–4 other ads' },
+    { factor: '12-Month Cost Per Move', seo: 'Drops every quarter as rankings compound', ads: 'Rises every summer during peak competition' },
 ];
 
 const movingDeliverables = [
@@ -552,6 +564,90 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
+                {/* ── 2.5 WHY SEO BEATS GOOGLE ADS FOR MOVING COMPANIES ────────── */}
+                <section style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderTop: '1px solid var(--border-color)' }}>
+                    <div className="container">
+                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
+                                PURE SEO ADVANTAGE • NO AD WASTE
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
+                                Why SEO Delivers More Profit Than Google Ads for Moving Companies
+                            </h2>
+                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
+                                Many moving companies burn thousands of dollars every month on Google Ads because they
+                                want phone calls fast—only to watch their cost-per-click skyrocket during peak moving
+                                season and disappear the day they pause their ad budget. Because I focus 100% on{' '}
+                                <strong>SEO services for moving companies</strong> (not paid ad management), every
+                                dollar goes into building a permanent search asset your company owns.
+                            </p>
+                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
+                                When homeowners in the United States search for a mover, more than 80% of clicks go to
+                                the <strong>Google Maps 3-Pack</strong> and organic Page-1 results rather than paid
+                                "Sponsored" listings. Ranking organically means you earn higher trust, lower your
+                                cost-per-booked-move every quarter, and keep leads flowing all year long.
+                            </p>
+                        </div>
+
+                        {/* Comparison Table */}
+                        <div style={{ overflowX: 'auto', border: '1px solid var(--border-color)', marginBottom: '2.5rem' }}>
+                            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.94rem' }}>
+                                <thead>
+                                    <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'rgba(var(--text-color-rgb), 0.04)' }}>
+                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Comparison Factor</th>
+                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--accent-color)' }}>Pure Moving SEO</th>
+                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Google Ads (PPC)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {seoVsAdsRows.map((r) => (
+                                        <tr key={r.factor} style={{ borderBottom: '1px solid var(--border-color)' }}>
+                                            <td style={{ padding: '0.95rem 1rem', fontWeight: 700 }}>{r.factor}</td>
+                                            <td style={{ padding: '0.95rem 1rem', fontWeight: 600 }}>{r.seo}</td>
+                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.75 }}>{r.ads}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {/* Visual #6 & #7: 12-Month ROI Curve + Click Share */}
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '1.5rem' }}>
+                            <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#141414', color: '#ffffff', padding: '1.5rem' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: '#ff4212', display: 'block', marginBottom: '0.75rem' }}>
+                                    12-MONTH COMPOUNDING ROI
+                                </span>
+                                <svg viewBox="0 0 400 150" role="img" aria-label="12-month ROI curve comparing compounding Moving SEO against flat Google Ads" style={{ width: '100%', height: 'auto', display: 'block' }}>
+                                    <rect x="0" y="0" width="400" height="150" rx="5" fill="#1a1a1a" />
+                                    <line x1="20" y1="120" x2="380" y2="120" stroke="rgba(255,255,255,0.12)" />
+                                    <path d="M 24 88 L 376 88" stroke="rgba(255,255,255,0.35)" strokeWidth="2" strokeDasharray="5 5" fill="none" />
+                                    <path d="M 24 114 C 120 106, 220 72, 376 20" stroke="#10b981" strokeWidth="3" fill="none" />
+                                    <text x="24" y="138" fill="rgba(255,255,255,0.55)" fontSize="10">Q1</text>
+                                    <text x="195" y="138" fill="rgba(255,255,255,0.55)" fontSize="10">Q2–Q3</text>
+                                    <text x="335" y="138" fill="#10b981" fontSize="10" fontWeight="700">Q4 ROI</text>
+                                    <text x="240" y="80" fill="rgba(255,255,255,0.6)" fontSize="10">Google Ads (Flat)</text>
+                                    <text x="235" y="34" fill="#10b981" fontSize="10" fontWeight="700">Moving SEO (Compounds)</text>
+                                </svg>
+                            </div>
+
+                            <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#141414', color: '#ffffff', padding: '1.5rem' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: '#ff4212', display: 'block', marginBottom: '0.75rem' }}>
+                                    WHERE MOVING CLICKS GO ON GOOGLE
+                                </span>
+                                <svg viewBox="0 0 400 150" role="img" aria-label="Click distribution chart showing 82% of moving clicks go to Google Maps 3-Pack and Organic Page 1" style={{ width: '100%', height: 'auto', display: 'block' }}>
+                                    <rect x="0" y="0" width="400" height="150" rx="5" fill="#1a1a1a" />
+                                    <text x="20" y="34" fill="#ffffff" fontSize="11" fontWeight="700">Google Maps 3-Pack (44%)</text>
+                                    <rect x="20" y="42" width="220" height="14" rx="3" fill="#ff4212" />
+                                    <text x="20" y="78" fill="#ffffff" fontSize="11" fontWeight="700">Organic Page 1 Results (38%)</text>
+                                    <rect x="20" y="86" width="190" height="14" rx="3" fill="#10b981" />
+                                    <text x="20" y="122" fill="rgba(255,255,255,0.65)" fontSize="11">Paid Sponsored Ads (18%)</text>
+                                    <rect x="20" y="130" width="90" height="10" rx="3" fill="rgba(255,255,255,0.28)" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 {/* ── 3. MOVING COMPANY KEYWORD RESEARCH (USA) ────────────────── */}
                 <section
                     id="moving-keywords"
@@ -731,10 +827,51 @@ const MovingSEO: React.FC<MovingSEOProps> = ({ theme }) => {
 
                             <text x="24" y="124" fill="rgba(255,255,255,0.55)" fontSize="11">Cost Per Lead: -44%  |  NAP Citations: 100% Clean  |  USDOT Trust &amp; Verified Reviews: 4.9★</text>
                         </svg>
+                        {/* Visual #8 & #9: Interstate Corridor Architecture + Owner Search Intent */}
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '1.5rem', marginTop: '2rem' }}>
+                            <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#141414', color: '#ffffff', padding: '1.5rem' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: '#ff4212', display: 'block', marginBottom: '0.75rem' }}>
+                                    INTERSTATE &amp; LOCAL SITE ARCHITECTURE
+                                </span>
+                                <svg viewBox="0 0 400 140" role="img" aria-label="Moving company website architecture connecting main hub to local city pages and interstate routes" style={{ width: '100%', height: 'auto', display: 'block' }}>
+                                    <rect x="125" y="10" width="150" height="32" rx="4" fill="#ff4212" />
+                                    <text x="200" y="30" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="800">Moving Website Hub</text>
+                                    <line x1="200" y1="42" x2="70" y2="84" stroke="rgba(255,255,255,0.35)" />
+                                    <line x1="200" y1="42" x2="200" y2="84" stroke="rgba(255,255,255,0.35)" />
+                                    <line x1="200" y1="42" x2="330" y2="84" stroke="rgba(255,255,255,0.35)" />
+                                    <rect x="10" y="84" width="120" height="40" rx="4" fill="#1e1e1e" stroke="#10b981" />
+                                    <text x="70" y="108" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700">Local City Pages</text>
+                                    <rect x="140" y="84" width="120" height="40" rx="4" fill="#1e1e1e" stroke="#10b981" />
+                                    <text x="200" y="108" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700">Long-Distance Routes</text>
+                                    <rect x="270" y="84" width="120" height="40" rx="4" fill="#1e1e1e" stroke="#10b981" />
+                                    <text x="330" y="108" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="700">Commercial &amp; Storage</text>
+                                </svg>
+                            </div>
+
+                            <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#141414', color: '#ffffff', padding: '1.5rem' }}>
+                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: '#ff4212', display: 'block', marginBottom: '0.75rem' }}>
+                                    WHAT MOVING OWNERS SEARCH TO HIRE SEO
+                                </span>
+                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem', fontSize: '12px' }}>
+                                    {[
+                                        'SEO for moving companies',
+                                        'Moving company SEO services',
+                                        'Local SEO for movers',
+                                        'Rank moving company on Google',
+                                        'GBP optimization for movers',
+                                        'Moving lead generation SEO',
+                                    ].map((kw) => (
+                                        <div key={kw} style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '0.65rem 0.75rem', backgroundColor: '#1a1a1a', fontWeight: 600 }}>
+                                            {kw}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-                {/* ── 5. 90-DAY MOVING SEO ROADMAP ────────────────────────────── */}
+                {/* ── 6. 90-DAY MOVING SEO ROADMAP ────────────────────────────── */}
                 <section
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
