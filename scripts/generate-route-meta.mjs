@@ -1,0 +1,82 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const distDir = path.resolve(process.cwd(), 'dist');
+const templatePath = path.join(distDir, 'index.html');
+
+if (!fs.existsSync(templatePath)) {
+  console.error('dist/index.html not found, skipping route meta generation.');
+  process.exit(0);
+}
+
+const template = fs.readFileSync(templatePath, 'utf8');
+
+const routes = [
+  {
+    path: 'moving-company-seo',
+    title: 'Moving Company SEO Services | Rank Movers #1 on Google',
+    description:
+      'Grow your moving business with proven moving company SEO strategies. Attract local customers, improve Google visibility, and get more quote requests.',
+    keywords:
+      'moving company SEO services, SEO for moving companies, local SEO for movers, Google Business Profile for movers, moving company lead generation SEO, long distance moving SEO',
+    canonical: 'https://www.localseoexpertpro.com/moving-company-seo',
+  },
+];
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+for (const route of routes) {
+  let html = template;
+  const safeTitle = escapeHtml(route.title);
+  const safeDesc = escapeHtml(route.description);
+  const safeKeywords = escapeHtml(route.keywords);
+  const safeCanonical = escapeHtml(route.canonical);
+
+  html = html.replace(
+    /<title[^>]*>[\s\S]*?<\/title>/i,
+    `<title data-rh="true">${safeTitle}</title>`
+  );
+  html = html.replace(
+    /<meta[^>]*name=["']description["'][^>]*>/i,
+    `<meta data-rh="true" name="description" content="${safeDesc}" />`
+  );
+  html = html.replace(
+    /<meta[^>]*name=["']keywords["'][^>]*>/i,
+    `<meta data-rh="true" name="keywords" content="${safeKeywords}" />`
+  );
+  html = html.replace(
+    /<link[^>]*rel=["']canonical["'][^>]*>/i,
+    `<link data-rh="true" rel="canonical" href="${safeCanonical}" />`
+  );
+  html = html.replace(
+    /<meta[^>]*property=["']og:title["'][^>]*>/i,
+    `<meta data-rh="true" property="og:title" content="${safeTitle}" />`
+  );
+  html = html.replace(
+    /<meta[^>]*property=["']og:description["'][^>]*>/i,
+    `<meta data-rh="true" property="og:description" content="${safeDesc}" />`
+  );
+  html = html.replace(
+    /<meta[^>]*property=["']og:url["'][^>]*>/i,
+    `<meta data-rh="true" property="og:url" content="${safeCanonical}" />`
+  );
+  html = html.replace(
+    /<meta[^>]*name=["']twitter:title["'][^>]*>/i,
+    `<meta data-rh="true" name="twitter:title" content="${safeTitle}" />`
+  );
+  html = html.replace(
+    /<meta[^>]*name=["']twitter:description["'][^>]*>/i,
+    `<meta data-rh="true" name="twitter:description" content="${safeDesc}" />`
+  );
+
+  const outDir = path.join(distDir, route.path);
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
+  console.log(`Generated static meta HTML for /${route.path}`);
+}
