@@ -11,6 +11,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage'));
 const Skills = lazy(() => import('./pages/Skills'));
 const Locations = lazy(() => import('./pages/Locations'));
 const LocalSEO = lazy(() => import('./pages/LocalSEO'));
+const GoogleBusinessProfile = lazy(() => import('./pages/GoogleBusinessProfile'));
 
 const SectionFallback = () => (
     <div style={{ minHeight: '100vh', width: '100%', backgroundColor: 'var(--bg-color)' }} aria-hidden="true" />
@@ -40,6 +41,7 @@ const AppRoutes: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                     <Route path="/skills" element={<Skills theme={theme} />} />
                     <Route path="/locations" element={<Locations theme={theme} />} />
                     <Route path="/local-seo" element={<LocalSEO theme={theme} />} />
+                    <Route path="/google-business-profile-optimization" element={<GoogleBusinessProfile theme={theme} />} />
                 </Routes>
             </Suspense>
         </AnimatePresence>

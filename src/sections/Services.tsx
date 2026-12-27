@@ -44,7 +44,7 @@ const services: ServiceItem[] = [
             'Complete service catalog, Q&A seeding, and weekly Google Posts for active engagement',
             'Guideline-safe review generation workflow and spam listing reporting',
         ],
-        internalLinkPath: '', // Internal link will be added later
+        internalLinkPath: '/google-business-profile-optimization',
     },
     {
         num: '03',
