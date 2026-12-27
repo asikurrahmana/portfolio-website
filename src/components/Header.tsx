@@ -189,7 +189,14 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                             key={serviceName}
                                             type="button"
                                             className="header-dropdown-item"
-                                            onClick={() => handleSectionLink('services')}
+                                            onClick={() => {
+                                                if (serviceName === 'Local SEO') {
+                                                    setOpenDropdown(null);
+                                                    navigate('/local-seo');
+                                                } else {
+                                                    handleSectionLink('services');
+                                                }
+                                            }}
                                         >
                                             {serviceName}
                                         </button>

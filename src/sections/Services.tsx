@@ -30,7 +30,7 @@ const services: ServiceItem[] = [
             'Local competitor Map Pack benchmarking and keyword gap analysis',
             'Geo-grid visibility tracking across your primary service radius',
         ],
-        internalLinkPath: '', // Internal link will be added later
+        internalLinkPath: '/local-seo',
     },
     {
         num: '02',

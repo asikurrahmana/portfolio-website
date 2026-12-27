@@ -187,7 +187,15 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                         <button
                                                             key={item}
                                                             type="button"
-                                                            onClick={() => handleSectionNav('services')}
+                                                            onClick={() => {
+                                                                if (item === 'Local SEO') {
+                                                                    onClose();
+                                                                    setOpenGroup(null);
+                                                                    navigate('/local-seo');
+                                                                } else {
+                                                                    handleSectionNav('services');
+                                                                }
+                                                            }}
                                                             style={{
                                                                 background: 'transparent',
                                                                 border: 'none',
