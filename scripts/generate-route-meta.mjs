@@ -75,6 +75,15 @@ const routes = [
       'SEO services Brooklyn, Brooklyn local SEO, Brooklyn SEO company, SEO consultant Brooklyn, Williamsburg SEO services, DUMBO SEO, Park Slope local SEO, Google Business Profile Brooklyn',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-brooklyn',
   },
+  {
+    path: 'seo-services-in-queens',
+    title: 'SEO Services in Queens | #1 on Google Maps & Search',
+    description:
+      'Grow local leads with white-hat SEO services in Queens. Rank #1 in Google Maps 3-Pack and organic search across Astoria, Long Island City, and Flushing.',
+    keywords:
+      'SEO services Queens, Queens local SEO, Queens SEO company, SEO consultant Queens, Astoria SEO services, Long Island City SEO, Flushing SEO, Forest Hills local SEO',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-queens',
+  },
 ];
 
 function escapeHtml(str) {
