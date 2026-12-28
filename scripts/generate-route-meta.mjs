@@ -59,7 +59,7 @@ const routes = [
   },
   {
     path: 'seo-services-in-manhattan',
-    title: 'SEO Services in Manhattan | Rank #1 in NYC Maps & Search',
+    title: 'SEO Services in Manhattan | Rank #1 on Maps & Search',
     description:
       'Grow local leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps 3-Pack and organic search across Midtown, SoHo, Chelsea, and FiDi today.',
     keywords:

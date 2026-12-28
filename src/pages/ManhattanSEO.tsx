@@ -97,7 +97,7 @@ const manhattanDeliverables = [
     {
         num: '04',
         title: 'Manhattan Citations & Suite NAP Cleanup',
-        desc: 'Auditing and fixing mismatched suite numbers, old office lines, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, and New York business directories so search engines trust your address.',
+        desc: 'Auditing and fixing mismatched suite numbers, old office lines, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, and Manhattan business directories so search engines trust your address.',
     },
     {
         num: '05',
@@ -106,8 +106,8 @@ const manhattanDeliverables = [
     },
     {
         num: '06',
-        title: 'White-Hat NYC Digital PR & Local Backlinks',
-        desc: 'Earning real editorial links from Manhattan business associations, New York trade publications, neighborhood blogs, and local partners to strengthen domain authority safely.',
+        title: 'White-Hat Manhattan Digital PR & Local Backlinks',
+        desc: 'Earning real editorial links from Manhattan business associations, local trade publications, neighborhood blogs, and community partners to strengthen domain authority safely.',
     },
 ];
 
@@ -134,9 +134,9 @@ const manhattanRoadmap = [
     },
     {
         period: 'MONTH 3–4 • AUTHORITY & LEADS',
-        title: 'Local NYC Backlinks & Map Pack Expansion',
+        title: 'Local Manhattan Backlinks & Map Pack Expansion',
         points: [
-            'Building white-hat links from New York community and industry publications',
+            'Building white-hat links from Manhattan community and industry publications',
             'Tracking organic phone calls, form submissions, and Map Pack grid rankings',
             'Refining call-to-action placement to lift booked consultations per visit',
             'Expanding keyword reach across adjacent neighborhoods and boroughs',
@@ -210,10 +210,10 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                 '@type': 'Service',
                 '@id': 'https://www.localseoexpertpro.com/seo-services-in-manhattan#service',
                 name: 'SEO Services in Manhattan',
-                serviceType: 'Local SEO & Search Engine Optimization in Manhattan, New York',
+                serviceType: 'Local SEO & Search Engine Optimization in Manhattan',
                 areaServed: {
                     '@type': 'Place',
-                    name: 'Manhattan, New York',
+                    name: 'Manhattan',
                 },
                 provider: {
                     '@type': 'Person',
@@ -241,7 +241,7 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>SEO Services in Manhattan | Rank #1 in NYC Maps &amp; Search</title>
+                <title>SEO Services in Manhattan | Rank #1 on Maps &amp; Search</title>
                 <meta
                     name="description"
                     content="Grow local leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps 3-Pack and organic search across Midtown, SoHo, Chelsea, and FiDi today."
@@ -255,13 +255,13 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                 <meta name="googlebot" content="index, follow" />
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.localseoexpertpro.com/seo-services-in-manhattan" />
-                <meta property="og:title" content="SEO Services in Manhattan | Rank #1 in NYC Maps &amp; Search" />
+                <meta property="og:title" content="SEO Services in Manhattan | Rank #1 on Maps &amp; Search" />
                 <meta
                     property="og:description"
                     content="Grow local leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps 3-Pack and organic search across Midtown, SoHo, Chelsea, and FiDi today."
                 />
                 <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="SEO Services in Manhattan | Rank #1 in NYC Maps &amp; Search" />
+                <meta name="twitter:title" content="SEO Services in Manhattan | Rank #1 on Maps &amp; Search" />
                 <meta
                     name="twitter:description"
                     content="Grow local leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps 3-Pack and organic search across Midtown, SoHo, Chelsea, and FiDi today."
@@ -412,7 +412,7 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
 
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
                                 {[
-                                    { val: '#1–3', label: 'NYC Map Pack' },
+                                    { val: '#1–3', label: 'Manhattan Map Pack' },
                                     { val: '+325%', label: 'Organic Calls' },
                                     { val: '0%', label: 'Ad Click Waste' },
                                 ].map((m) => (
@@ -507,7 +507,7 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
 
                                 <rect x="425" y="20" width="375" height="115" rx="5" fill="#19211d" stroke="#10b981" strokeWidth="1.5" />
                                 <text x="443" y="46" fill="#10b981" fontSize="11" fontWeight="800">AFTER MANHATTAN SEO (MONTH 4)</text>
-                                <text x="443" y="72" fill="#ffffff" fontSize="14" fontWeight="700">#1 NYC Maps 3-Pack • Page 1 Organic</text>
+                                <text x="443" y="72" fill="#ffffff" fontSize="14" fontWeight="700">#1 Manhattan Maps 3-Pack • Page 1</text>
                                 <text x="443" y="96" fill="rgba(255,255,255,0.8)" fontSize="11">+325% Direct Calls &amp; Consultations</text>
                                 <text x="443" y="116" fill="#ff4212" fontSize="11" fontWeight="700">Suite-Synced Citations &amp; 4.9★ Reviews</text>
                             </svg>
@@ -600,7 +600,7 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                                 <line x1="185" y1="67" x2="220" y2="67" stroke="#ff4212" strokeWidth="2" />
 
                                 <rect x="220" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="#ff4212" />
-                                <text x="307" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">NYC Maps 3-Pack</text>
+                                <text x="307" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Manhattan Maps 3-Pack</text>
                                 <text x="307" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">GBP + Suite-Synced Pages</text>
 
                                 <line x1="395" y1="67" x2="430" y2="67" stroke="#ff4212" strokeWidth="2" />
@@ -630,15 +630,11 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                         </h2>
                         <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
                             Search habits in the Financial District differ sharply from residential neighborhoods on the
-                            Upper West Side. We connect your{' '}
-                            <Link to="/seo-services-in-new-york" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                New York SEO strategy
-                            </Link>{' '}
-                            and{' '}
+                            Upper West Side. We align your{' '}
                             <Link to="/locations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
                                 USA search plan
                             </Link>{' '}
-                            to each Manhattan corridor:
+                            with each Manhattan corridor:
                         </p>
                     </div>
 
@@ -796,7 +792,7 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                                     Suite-Accurate Citations &amp; Local Ranking Signals
                                 </h3>
                                 <p style={{ fontSize: '0.94rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>
-                                    Exact street and suite Name, Address, and Phone records across New York directories,
+                                    Exact street and suite Name, Address, and Phone records across Manhattan directories,
                                     steady 5-star reviews, and clean GBP categories signal credibility to both Google
                                     and Manhattan buyers.
                                 </p>
