@@ -35,7 +35,7 @@ const INDUSTRY_MENU_ITEMS = [
 const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
     const location = useLocation();
     const navigate = useNavigate();
-    const [openGroup, setOpenGroup] = useState<'services' | 'industries' | null>(null);
+    const [openGroup, setOpenGroup] = useState<'services' | 'industries' | 'locations' | null>(null);
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -288,11 +288,51 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                     </AnimatePresence>
                                 </li>
 
+                                {/* Locations Accordion */}
                                 <li>
-                                    <Link to="/locations" onClick={onClose} style={linkStyle(location.pathname === '/locations')}>
-                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>05</span>
-                                        Locations
-                                    </Link>
+                                    <button
+                                        type="button"
+                                        onClick={() => setOpenGroup((prev) => (prev === 'locations' ? null : 'locations'))}
+                                        aria-expanded={openGroup === 'locations'}
+                                        style={{ ...linkStyle(location.pathname === '/locations'), justifyContent: 'space-between' }}
+                                    >
+                                        <span style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
+                                            <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>05</span>
+                                            Locations
+                                        </span>
+                                        <span style={{ fontSize: '16px', color: 'var(--accent-color)' }}>
+                                            {openGroup === 'locations' ? '▴' : '▾'}
+                                        </span>
+                                    </button>
+                                    <AnimatePresence initial={false}>
+                                        {openGroup === 'locations' && (
+                                            <motion.div
+                                                initial={{ height: 0, opacity: 0 }}
+                                                animate={{ height: 'auto', opacity: 1 }}
+                                                exit={{ height: 0, opacity: 0 }}
+                                                style={{ overflow: 'hidden', paddingLeft: '1.75rem', paddingBottom: '0.75rem' }}
+                                            >
+                                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                                                    <Link
+                                                        to="/locations"
+                                                        onClick={() => {
+                                                            onClose();
+                                                            setOpenGroup(null);
+                                                        }}
+                                                        style={{
+                                                            color: 'var(--text-color)',
+                                                            opacity: 0.78,
+                                                            fontSize: '14px',
+                                                            textDecoration: 'none',
+                                                            padding: '4px 0',
+                                                        }}
+                                                    >
+                                                        • SEO Services in USA
+                                                    </Link>
+                                                </div>
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
                                 </li>
 
                                 <li>

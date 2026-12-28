@@ -46,7 +46,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
 
     const [isVisible, setIsVisible] = useState(true);
     const [inHeroView, setInHeroView] = useState(isHome);
-    const [openDropdown, setOpenDropdown] = useState<'services' | 'industries' | null>(null);
+    const [openDropdown, setOpenDropdown] = useState<'services' | 'industries' | 'locations' | null>(null);
     const lastScrollYRef = useRef(0);
 
     const handleSectionLink = (sectionId: string) => {
@@ -263,12 +263,40 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                         </AnimatePresence>
                     </div>
 
-                    <Link
-                        to="/locations"
-                        className={`header-nav-link ${location.pathname === '/locations' ? 'is-active' : ''}`}
+                    {/* Locations Dropdown */}
+                    <div
+                        className="header-nav-dropdown"
+                        onMouseEnter={() => setOpenDropdown('locations')}
+                        onMouseLeave={() => setOpenDropdown(null)}
                     >
-                        Locations
-                    </Link>
+                        <Link
+                            to="/locations"
+                            className={`header-nav-link ${location.pathname === '/locations' ? 'is-active' : ''}`}
+                            aria-expanded={openDropdown === 'locations'}
+                            onClick={() => setOpenDropdown(null)}
+                        >
+                            Locations <span style={{ fontSize: '11px', marginLeft: '3px' }}>▾</span>
+                        </Link>
+                        <AnimatePresence>
+                            {openDropdown === 'locations' && (
+                                <motion.div
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: 6 }}
+                                    transition={{ duration: 0.18 }}
+                                    className="header-dropdown-panel"
+                                >
+                                    <Link
+                                        to="/locations"
+                                        className="header-dropdown-item"
+                                        onClick={() => setOpenDropdown(null)}
+                                    >
+                                        SEO Services in USA
+                                    </Link>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+                    </div>
 
                     <Link
                         to="/works"
