@@ -301,7 +301,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                     >
                         <button
                             type="button"
-                            className={`header-nav-link ${location.pathname === '/locations' || location.pathname.startsWith('/seo-services-in-') ? 'is-active' : ''}`}
+                            className={`header-nav-link ${location.pathname === '/seo-services-in-usa' || location.pathname === '/locations' || location.pathname.startsWith('/seo-services-in-') ? 'is-active' : ''}`}
                             aria-expanded={openDropdown === 'locations'}
                             onClick={() => {
                                 setOpenDropdown((prev) => (prev === 'locations' ? null : 'locations'));
@@ -340,7 +340,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                 style={{ overflow: 'hidden' }}
                                             >
                                                 <Link
-                                                    to="/locations"
+                                                    to="/seo-services-in-usa"
                                                     className="header-dropdown-item"
                                                     style={{ paddingLeft: '1.35rem', fontSize: '0.84rem', opacity: 0.88 }}
                                                     onClick={() => {
@@ -349,7 +349,20 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                         setIsNySubmenuOpen(false);
                                                     }}
                                                 >
-                                                    • USA SEO Overview
+                                                    • SEO Services in USA Page
+                                                </Link>
+
+                                                <Link
+                                                    to="/moving-company-seo"
+                                                    className="header-dropdown-item"
+                                                    style={{ paddingLeft: '1.35rem', fontSize: '0.86rem', opacity: 0.88 }}
+                                                    onClick={() => {
+                                                        setOpenDropdown(null);
+                                                        setIsUsaSubmenuOpen(false);
+                                                        setIsNySubmenuOpen(false);
+                                                    }}
+                                                >
+                                                    ↳ Moving Services in New York
                                                 </Link>
 
                                                 <button
@@ -380,12 +393,12 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                             style={{ overflow: 'hidden' }}
                                                         >
                                                             {[
-                                                                { label: '• New York SEO Overview', path: '/seo-services-in-new-york' },
-                                                                { label: '↳ Manhattan', path: '/seo-services-in-manhattan' },
-                                                                { label: '↳ Brooklyn', path: '/seo-services-in-brooklyn' },
-                                                                { label: '↳ Queens', path: '/seo-services-in-queens' },
-                                                                { label: '↳ The Bronx', path: '/seo-services-in-the-bronx' },
-                                                                { label: '↳ Staten Island', path: '/seo-services-in-staten-island' },
+                                                                { label: '• SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                                { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                                { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                                { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                                { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                                { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
                                                             ].map((nySub) => (
                                                                 <Link
                                                                     key={nySub.path}

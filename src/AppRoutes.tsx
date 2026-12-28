@@ -54,6 +54,7 @@ const AppRoutes: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                     <Route path="/about" element={<AboutPage theme={theme} />} />
                     <Route path="/skills" element={<Skills theme={theme} />} />
                     <Route path="/locations" element={<Locations theme={theme} />} />
+                    <Route path="/seo-services-in-usa" element={<Locations theme={theme} />} />
                     <Route path="/local-seo" element={<LocalSEO theme={theme} />} />
                     <Route path="/google-business-profile-optimization" element={<GoogleBusinessProfile theme={theme} />} />
                     <Route path="/on-page-seo" element={<OnPageSEO theme={theme} />} />

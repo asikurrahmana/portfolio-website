@@ -348,7 +348,7 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                 style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}
                                                             >
                                                                 <Link
-                                                                    to="/locations"
+                                                                    to="/seo-services-in-usa"
                                                                     onClick={() => {
                                                                         onClose();
                                                                         setOpenGroup(null);
@@ -363,7 +363,26 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                         padding: '3px 0 3px 16px',
                                                                     }}
                                                                 >
-                                                                    ↳ USA SEO Overview
+                                                                    ↳ SEO Services in USA Page
+                                                                </Link>
+
+                                                                <Link
+                                                                    to="/moving-company-seo"
+                                                                    onClick={() => {
+                                                                        onClose();
+                                                                        setOpenGroup(null);
+                                                                        setIsUsaOpen(false);
+                                                                        setIsNyOpen(false);
+                                                                    }}
+                                                                    style={{
+                                                                        color: 'var(--text-color)',
+                                                                        opacity: 0.78,
+                                                                        fontSize: '13px',
+                                                                        textDecoration: 'none',
+                                                                        padding: '3px 0 3px 16px',
+                                                                    }}
+                                                                >
+                                                                    ↳ Moving Services in New York
                                                                 </Link>
 
                                                                 <button
@@ -399,12 +418,12 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                             style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}
                                                                         >
                                                                             {[
-                                                                                { label: '• New York SEO Overview', path: '/seo-services-in-new-york' },
-                                                                                { label: '↳ Manhattan', path: '/seo-services-in-manhattan' },
-                                                                                { label: '↳ Brooklyn', path: '/seo-services-in-brooklyn' },
-                                                                                { label: '↳ Queens', path: '/seo-services-in-queens' },
-                                                                                { label: '↳ The Bronx', path: '/seo-services-in-the-bronx' },
-                                                                                { label: '↳ Staten Island', path: '/seo-services-in-staten-island' },
+                                                                                { label: '• SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                                                { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                                                { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                                                { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                                                { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                                                { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
                                                                             ].map((nySub) => (
                                                                                 <Link
                                                                                     key={nySub.path}

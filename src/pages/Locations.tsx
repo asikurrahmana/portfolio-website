@@ -208,13 +208,13 @@ const Locations: React.FC<LocationsProps> = ({ theme }) => {
                         '@type': 'ListItem',
                         position: 2,
                         name: 'SEO Services in USA',
-                        item: 'https://www.localseoexpertpro.com/locations',
+                        item: 'https://www.localseoexpertpro.com/seo-services-in-usa',
                     },
                 ],
             },
             {
                 '@type': 'Service',
-                '@id': 'https://www.localseoexpertpro.com/locations#service',
+                '@id': 'https://www.localseoexpertpro.com/seo-services-in-usa#service',
                 name: 'SEO Services in USA',
                 serviceType: 'Search Engine Optimization & Local SEO Services in United States',
                 areaServed: {
@@ -226,7 +226,7 @@ const Locations: React.FC<LocationsProps> = ({ theme }) => {
                     name: 'Asikur Rahman Asik',
                     url: 'https://www.localseoexpertpro.com/',
                 },
-                url: 'https://www.localseoexpertpro.com/locations',
+                url: 'https://www.localseoexpertpro.com/seo-services-in-usa',
                 description:
                     'Grow organic leads with proven SEO services in USA. Rank #1 in Google Maps 3-Pack and organic search across United States cities with white-hat SEO today.',
             },
@@ -256,11 +256,11 @@ const Locations: React.FC<LocationsProps> = ({ theme }) => {
                     name="keywords"
                     content="SEO services in USA, local SEO services USA, SEO services in United States, best SEO company in USA, small business SEO USA, Google Business Profile optimization USA, technical SEO United States"
                 />
-                <link rel="canonical" href="https://www.localseoexpertpro.com/locations" />
+                <link rel="canonical" href="https://www.localseoexpertpro.com/seo-services-in-usa" />
                 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
                 <meta name="googlebot" content="index, follow" />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.localseoexpertpro.com/locations" />
+                <meta property="og:url" content="https://www.localseoexpertpro.com/seo-services-in-usa" />
                 <meta property="og:title" content="SEO Services in USA | Rank #1 on Google Maps &amp; Search" />
                 <meta
                     property="og:description"
