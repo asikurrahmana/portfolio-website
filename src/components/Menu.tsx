@@ -371,6 +371,7 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                             fontSize: '13px',
                                                                             textDecoration: 'none',
                                                                             padding: '3px 0 3px 16px',
+                                                                            whiteSpace: 'nowrap',
                                                                         }}
                                                                     >
                                                                         {sub.label}

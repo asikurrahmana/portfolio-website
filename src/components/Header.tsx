@@ -313,12 +313,13 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                     exit={{ opacity: 0, y: 6 }}
                                     transition={{ duration: 0.18 }}
                                     className="header-dropdown-panel"
+                                    style={{ minWidth: 'max-content', width: 'max-content' }}
                                 >
                                     <button
                                         type="button"
                                         className="header-dropdown-item"
                                         aria-expanded={isUsaSubmenuOpen}
-                                        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                                        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', whiteSpace: 'nowrap' }}
                                         onClick={() => setIsUsaSubmenuOpen((prev) => !prev)}
                                     >
                                         <span>SEO Services in USA</span>
@@ -350,7 +351,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                         key={sub.path}
                                                         to={sub.path}
                                                         className="header-dropdown-item"
-                                                        style={{ paddingLeft: '1.35rem', fontSize: '0.84rem', opacity: 0.88 }}
+                                                        style={{ paddingLeft: '1.35rem', fontSize: '0.84rem', opacity: 0.88, whiteSpace: 'nowrap' }}
                                                         onClick={() => {
                                                             setOpenDropdown(null);
                                                             setIsUsaSubmenuOpen(false);
