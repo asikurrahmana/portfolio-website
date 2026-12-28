@@ -317,6 +317,14 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                     >
                                         ↳ SEO Services in Manhattan
                                     </Link>
+                                    <Link
+                                        to="/seo-services-in-brooklyn"
+                                        className="header-dropdown-item"
+                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.85 }}
+                                        onClick={() => setOpenDropdown(null)}
+                                    >
+                                        ↳ SEO Services in Brooklyn
+                                    </Link>
                                 </motion.div>
                             )}
                         </AnimatePresence>

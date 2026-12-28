@@ -66,6 +66,15 @@ const routes = [
       'SEO services Manhattan, Manhattan local SEO, Manhattan SEO company, SEO consultant Manhattan, Midtown SEO services, SoHo local SEO, Financial District SEO, Upper East Side SEO',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-manhattan',
   },
+  {
+    path: 'seo-services-in-brooklyn',
+    title: 'SEO Services in Brooklyn | Rank #1 on Maps & Search',
+    description:
+      'Grow local leads with white-hat SEO services in Brooklyn. Rank #1 in Google Maps 3-Pack and organic search across Williamsburg, DUMBO, and Park Slope.',
+    keywords:
+      'SEO services Brooklyn, Brooklyn local SEO, Brooklyn SEO company, SEO consultant Brooklyn, Williamsburg SEO services, DUMBO SEO, Park Slope local SEO, Google Business Profile Brooklyn',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-brooklyn',
+  },
 ];
 
 function escapeHtml(str) {
