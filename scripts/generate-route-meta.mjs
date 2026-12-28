@@ -84,6 +84,15 @@ const routes = [
       'SEO services Queens, Queens local SEO, Queens SEO company, SEO consultant Queens, Astoria SEO services, Long Island City SEO, Flushing SEO, Forest Hills local SEO',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-queens',
   },
+  {
+    path: 'seo-services-in-the-bronx',
+    title: 'SEO Services in The Bronx | #1 on Google Maps & Search',
+    description:
+      'Grow local leads with white-hat SEO services in The Bronx. Rank #1 in Google Maps 3-Pack and organic search across Riverdale, Fordham, and Pelham Bay.',
+    keywords:
+      'SEO services The Bronx, Bronx local SEO, Bronx SEO company, SEO consultant The Bronx, Riverdale SEO services, Fordham local SEO, Pelham Bay SEO, Mott Haven SEO',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-the-bronx',
+  },
 ];
 
 function escapeHtml(str) {

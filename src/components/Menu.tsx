@@ -409,6 +409,22 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                     >
                                                         ↳ SEO Services in Queens
                                                     </Link>
+                                                    <Link
+                                                        to="/seo-services-in-the-bronx"
+                                                        onClick={() => {
+                                                            onClose();
+                                                            setOpenGroup(null);
+                                                        }}
+                                                        style={{
+                                                            color: 'var(--text-color)',
+                                                            opacity: 0.72,
+                                                            fontSize: '13px',
+                                                            textDecoration: 'none',
+                                                            padding: '3px 0 3px 16px',
+                                                        }}
+                                                    >
+                                                        ↳ SEO Services in The Bronx
+                                                    </Link>
                                                 </div>
                                             </motion.div>
                                         )}

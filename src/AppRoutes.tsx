@@ -24,6 +24,7 @@ const NewJerseySEO = lazy(() => import('./pages/NewJerseySEO'));
 const ManhattanSEO = lazy(() => import('./pages/ManhattanSEO'));
 const BrooklynSEO = lazy(() => import('./pages/BrooklynSEO'));
 const QueensSEO = lazy(() => import('./pages/QueensSEO'));
+const BronxSEO = lazy(() => import('./pages/BronxSEO'));
 
 const SectionFallback = () => (
     <div style={{ minHeight: '100vh', width: '100%', backgroundColor: 'var(--bg-color)' }} aria-hidden="true" />
@@ -66,6 +67,7 @@ const AppRoutes: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                     <Route path="/seo-services-in-manhattan" element={<ManhattanSEO theme={theme} />} />
                     <Route path="/seo-services-in-brooklyn" element={<BrooklynSEO theme={theme} />} />
                     <Route path="/seo-services-in-queens" element={<QueensSEO theme={theme} />} />
+                    <Route path="/seo-services-in-the-bronx" element={<BronxSEO theme={theme} />} />
                 </Routes>
             </Suspense>
         </AnimatePresence>
