@@ -316,6 +316,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                     style={{ minWidth: 'max-content', width: 'max-content' }}
                                 >
                                     <div
+                                        onMouseEnter={() => setIsUsaSubmenuOpen(true)}
                                         style={{
                                             display: 'flex',
                                             alignItems: 'center',
@@ -338,7 +339,9 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                             type="button"
                                             aria-label="Toggle USA locations submenu"
                                             aria-expanded={isUsaSubmenuOpen}
+                                            onMouseEnter={() => setIsUsaSubmenuOpen(true)}
                                             onClick={(e) => {
+                                                e.preventDefault();
                                                 e.stopPropagation();
                                                 setIsUsaSubmenuOpen((prev) => !prev);
                                             }}
@@ -362,55 +365,48 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                             {isUsaSubmenuOpen ? '▴' : '▾'}
                                         </button>
                                     </div>
-                                    <AnimatePresence initial={false}>
-                                        {isUsaSubmenuOpen && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: 'auto', opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                transition={{ duration: 0.16 }}
-                                                style={{
-                                                    overflow: 'hidden',
-                                                    display: 'flex',
-                                                    flexDirection: 'column',
-                                                    borderLeft: '2px solid var(--accent-color)',
-                                                    marginLeft: '0.75rem',
-                                                    marginTop: '0.25rem',
-                                                    marginBottom: '0.25rem',
-                                                }}
-                                            >
-                                                {[
-                                                    { label: 'Moving Services in New York', path: '/moving-company-seo' },
-                                                    { label: 'SEO Services in New York', path: '/seo-services-in-new-york' },
-                                                    { label: 'SEO Services in Queens', path: '/seo-services-in-queens' },
-                                                    { label: 'SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
-                                                    { label: 'SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
-                                                    { label: 'SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
-                                                    { label: 'SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
-                                                    { label: 'SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
-                                                ].map((sub) => (
-                                                    <Link
-                                                        key={sub.path}
-                                                        to={sub.path}
-                                                        className="header-dropdown-item"
-                                                        style={{
-                                                            paddingLeft: '0.85rem',
-                                                            paddingRight: '1rem',
-                                                            fontSize: '0.85rem',
-                                                            opacity: 0.9,
-                                                            whiteSpace: 'nowrap',
-                                                        }}
-                                                        onClick={() => {
-                                                            setOpenDropdown(null);
-                                                            setIsUsaSubmenuOpen(false);
-                                                        }}
-                                                    >
-                                                        {sub.label}
-                                                    </Link>
-                                                ))}
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
+                                    {isUsaSubmenuOpen && (
+                                        <div
+                                            style={{
+                                                display: 'flex',
+                                                flexDirection: 'column',
+                                                borderLeft: '2px solid var(--accent-color)',
+                                                marginLeft: '0.75rem',
+                                                marginTop: '0.25rem',
+                                                marginBottom: '0.25rem',
+                                            }}
+                                        >
+                                            {[
+                                                { label: 'Moving Services in New York', path: '/moving-company-seo' },
+                                                { label: 'SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                { label: 'SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                { label: 'SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                { label: 'SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                { label: 'SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                { label: 'SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                { label: 'SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
+                                            ].map((sub) => (
+                                                <Link
+                                                    key={sub.path}
+                                                    to={sub.path}
+                                                    className="header-dropdown-item"
+                                                    style={{
+                                                        paddingLeft: '0.85rem',
+                                                        paddingRight: '1rem',
+                                                        fontSize: '0.85rem',
+                                                        opacity: 0.9,
+                                                        whiteSpace: 'nowrap',
+                                                    }}
+                                                    onClick={() => {
+                                                        setOpenDropdown(null);
+                                                        setIsUsaSubmenuOpen(false);
+                                                    }}
+                                                >
+                                                    {sub.label}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    )}
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -558,7 +554,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                 }
                 .header-dropdown-panel {
                     position: absolute;
-                    top: calc(100% + 8px);
+                    top: 100%;
                     left: 0;
                     min-width: 260px;
                     background-color: var(--bg-color);

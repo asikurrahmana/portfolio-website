@@ -358,54 +358,48 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                             {isUsaOpen ? '▴' : '▾'}
                                                         </button>
                                                     </div>
-                                                    <AnimatePresence initial={false}>
-                                                        {isUsaOpen && (
-                                                            <motion.div
-                                                                initial={{ height: 0, opacity: 0 }}
-                                                                animate={{ height: 'auto', opacity: 1 }}
-                                                                exit={{ height: 0, opacity: 0 }}
-                                                                style={{
-                                                                    overflow: 'hidden',
-                                                                    display: 'flex',
-                                                                    flexDirection: 'column',
-                                                                    gap: '0.35rem',
-                                                                    borderLeft: '2px solid var(--accent-color)',
-                                                                    marginLeft: '0.5rem',
-                                                                }}
-                                                            >
-                                                                {[
-                                                                    { label: 'Moving Services in New York', path: '/moving-company-seo' },
-                                                                    { label: 'SEO Services in New York', path: '/seo-services-in-new-york' },
-                                                                    { label: 'SEO Services in Queens', path: '/seo-services-in-queens' },
-                                                                    { label: 'SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
-                                                                    { label: 'SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
-                                                                    { label: 'SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
-                                                                    { label: 'SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
-                                                                    { label: 'SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
-                                                                ].map((sub) => (
-                                                                    <Link
-                                                                        key={sub.path}
-                                                                        to={sub.path}
-                                                                        onClick={() => {
-                                                                            onClose();
-                                                                            setOpenGroup(null);
-                                                                            setIsUsaOpen(false);
-                                                                        }}
-                                                                        style={{
-                                                                            color: 'var(--text-color)',
-                                                                            opacity: 0.8,
-                                                                            fontSize: '13px',
-                                                                            textDecoration: 'none',
-                                                                            padding: '3px 0 3px 12px',
-                                                                            whiteSpace: 'nowrap',
-                                                                        }}
-                                                                    >
-                                                                        {sub.label}
-                                                                    </Link>
-                                                                ))}
-                                                            </motion.div>
-                                                        )}
-                                                    </AnimatePresence>
+                                                    {isUsaOpen && (
+                                                        <div
+                                                            style={{
+                                                                display: 'flex',
+                                                                flexDirection: 'column',
+                                                                gap: '0.35rem',
+                                                                borderLeft: '2px solid var(--accent-color)',
+                                                                marginLeft: '0.5rem',
+                                                            }}
+                                                        >
+                                                            {[
+                                                                { label: 'Moving Services in New York', path: '/moving-company-seo' },
+                                                                { label: 'SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                                { label: 'SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                                { label: 'SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                                { label: 'SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                                { label: 'SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                                { label: 'SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                                { label: 'SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
+                                                            ].map((sub) => (
+                                                                <Link
+                                                                    key={sub.path}
+                                                                    to={sub.path}
+                                                                    onClick={() => {
+                                                                        onClose();
+                                                                        setOpenGroup(null);
+                                                                        setIsUsaOpen(false);
+                                                                    }}
+                                                                    style={{
+                                                                        color: 'var(--text-color)',
+                                                                        opacity: 0.85,
+                                                                        fontSize: '13.5px',
+                                                                        textDecoration: 'none',
+                                                                        padding: '4px 0 4px 12px',
+                                                                        whiteSpace: 'nowrap',
+                                                                    }}
+                                                                >
+                                                                    {sub.label}
+                                                                </Link>
+                                                            ))}
+                                                        </div>
+                                                    )}
                                                 </div>
                                             </motion.div>
                                         )}
