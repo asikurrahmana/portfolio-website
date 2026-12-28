@@ -39,6 +39,15 @@ const routes = [
       'SEO services in USA, local SEO services USA, SEO services in United States, best SEO company in USA, small business SEO USA, Google Business Profile optimization USA, technical SEO United States',
     canonical: 'https://www.localseoexpertpro.com/locations',
   },
+  {
+    path: 'seo-services-in-new-york',
+    title: 'SEO Services in New York | Rank #1 in NYC Maps & Search',
+    description:
+      'Grow local leads with white-hat SEO services in New York. Rank #1 in NYC Google Maps 3-Pack and organic search across Manhattan, Brooklyn, and Queens.',
+    keywords:
+      'SEO services New York, NYC local SEO, New York SEO company, SEO consultant New York, Manhattan SEO services, Brooklyn local SEO, Queens SEO, Google Business Profile NYC',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-new-york',
+  },
 ];
 
 function escapeHtml(str) {
