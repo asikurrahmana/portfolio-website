@@ -315,18 +315,52 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                     className="header-dropdown-panel"
                                     style={{ minWidth: 'max-content', width: 'max-content' }}
                                 >
-                                    <button
-                                        type="button"
-                                        className="header-dropdown-item"
-                                        aria-expanded={isUsaSubmenuOpen}
-                                        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', whiteSpace: 'nowrap' }}
-                                        onClick={() => setIsUsaSubmenuOpen((prev) => !prev)}
+                                    <div
+                                        style={{
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            gap: '0.75rem',
+                                        }}
                                     >
-                                        <span>SEO Services in USA</span>
-                                        <span style={{ fontSize: '11px', color: 'var(--accent-color)' }}>
+                                        <Link
+                                            to="/seo-services-in-usa"
+                                            className="header-dropdown-item"
+                                            style={{ flex: 1, whiteSpace: 'nowrap', fontWeight: 700 }}
+                                            onClick={() => {
+                                                setOpenDropdown(null);
+                                                setIsUsaSubmenuOpen(false);
+                                            }}
+                                        >
+                                            SEO Services in USA
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            aria-label="Toggle USA locations submenu"
+                                            aria-expanded={isUsaSubmenuOpen}
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setIsUsaSubmenuOpen((prev) => !prev);
+                                            }}
+                                            style={{
+                                                background: 'transparent',
+                                                border: '1px solid var(--border-color)',
+                                                color: 'var(--accent-color)',
+                                                borderRadius: '4px',
+                                                width: '26px',
+                                                height: '26px',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                cursor: 'pointer',
+                                                fontSize: '12px',
+                                                flexShrink: 0,
+                                                marginRight: '0.4rem',
+                                            }}
+                                        >
                                             {isUsaSubmenuOpen ? '▴' : '▾'}
-                                        </span>
-                                    </button>
+                                        </button>
+                                    </div>
                                     <AnimatePresence initial={false}>
                                         {isUsaSubmenuOpen && (
                                             <motion.div
@@ -334,24 +368,37 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                 animate={{ height: 'auto', opacity: 1 }}
                                                 exit={{ height: 0, opacity: 0 }}
                                                 transition={{ duration: 0.16 }}
-                                                style={{ overflow: 'hidden' }}
+                                                style={{
+                                                    overflow: 'hidden',
+                                                    display: 'flex',
+                                                    flexDirection: 'column',
+                                                    borderLeft: '2px solid var(--accent-color)',
+                                                    marginLeft: '0.75rem',
+                                                    marginTop: '0.25rem',
+                                                    marginBottom: '0.25rem',
+                                                }}
                                             >
                                                 {[
-                                                    { label: '• SEO Services in USA', path: '/seo-services-in-usa' },
-                                                    { label: '↳ Moving Services in New York', path: '/moving-company-seo' },
-                                                    { label: '↳ SEO Services in New York', path: '/seo-services-in-new-york' },
-                                                    { label: '↳ SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
-                                                    { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
-                                                    { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
-                                                    { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
-                                                    { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
-                                                    { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                    { label: 'Moving Services in New York', path: '/moving-company-seo' },
+                                                    { label: 'SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                    { label: 'SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                    { label: 'SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                    { label: 'SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                    { label: 'SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                    { label: 'SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                    { label: 'SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
                                                 ].map((sub) => (
                                                     <Link
                                                         key={sub.path}
                                                         to={sub.path}
                                                         className="header-dropdown-item"
-                                                        style={{ paddingLeft: '1.35rem', fontSize: '0.84rem', opacity: 0.88, whiteSpace: 'nowrap' }}
+                                                        style={{
+                                                            paddingLeft: '0.85rem',
+                                                            paddingRight: '1rem',
+                                                            fontSize: '0.85rem',
+                                                            opacity: 0.9,
+                                                            whiteSpace: 'nowrap',
+                                                        }}
                                                         onClick={() => {
                                                             setOpenDropdown(null);
                                                             setIsUsaSubmenuOpen(false);

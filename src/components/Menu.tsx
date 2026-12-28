@@ -314,48 +314,73 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                 style={{ overflow: 'hidden', paddingLeft: '1.75rem', paddingBottom: '0.75rem' }}
                                             >
                                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => setIsUsaOpen((prev) => !prev)}
-                                                        aria-expanded={isUsaOpen}
-                                                        style={{
-                                                            background: 'transparent',
-                                                            border: 'none',
-                                                            color: 'var(--text-color)',
-                                                            opacity: 0.85,
-                                                            fontSize: '14px',
-                                                            fontWeight: 600,
-                                                            textAlign: 'left',
-                                                            padding: '4px 0',
-                                                            cursor: 'pointer',
-                                                            display: 'flex',
-                                                            justifyContent: 'space-between',
-                                                            alignItems: 'center',
-                                                        }}
-                                                    >
-                                                        <span>• SEO Services in USA</span>
-                                                        <span style={{ color: 'var(--accent-color)', fontSize: '13px' }}>
+                                                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem' }}>
+                                                        <Link
+                                                            to="/seo-services-in-usa"
+                                                            onClick={() => {
+                                                                onClose();
+                                                                setOpenGroup(null);
+                                                                setIsUsaOpen(false);
+                                                            }}
+                                                            style={{
+                                                                color: 'var(--text-color)',
+                                                                opacity: 0.9,
+                                                                fontSize: '14px',
+                                                                fontWeight: 600,
+                                                                textDecoration: 'none',
+                                                                padding: '4px 0',
+                                                                whiteSpace: 'nowrap',
+                                                            }}
+                                                        >
+                                                            • SEO Services in USA
+                                                        </Link>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setIsUsaOpen((prev) => !prev)}
+                                                            aria-label="Toggle USA locations submenu"
+                                                            aria-expanded={isUsaOpen}
+                                                            style={{
+                                                                background: 'transparent',
+                                                                border: '1px solid var(--border-color)',
+                                                                color: 'var(--accent-color)',
+                                                                borderRadius: '4px',
+                                                                width: '26px',
+                                                                height: '26px',
+                                                                display: 'flex',
+                                                                alignItems: 'center',
+                                                                justifyContent: 'center',
+                                                                cursor: 'pointer',
+                                                                fontSize: '12px',
+                                                                flexShrink: 0,
+                                                            }}
+                                                        >
                                                             {isUsaOpen ? '▴' : '▾'}
-                                                        </span>
-                                                    </button>
+                                                        </button>
+                                                    </div>
                                                     <AnimatePresence initial={false}>
                                                         {isUsaOpen && (
                                                             <motion.div
                                                                 initial={{ height: 0, opacity: 0 }}
                                                                 animate={{ height: 'auto', opacity: 1 }}
                                                                 exit={{ height: 0, opacity: 0 }}
-                                                                style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}
+                                                                style={{
+                                                                    overflow: 'hidden',
+                                                                    display: 'flex',
+                                                                    flexDirection: 'column',
+                                                                    gap: '0.35rem',
+                                                                    borderLeft: '2px solid var(--accent-color)',
+                                                                    marginLeft: '0.5rem',
+                                                                }}
                                                             >
                                                                 {[
-                                                                    { label: '• SEO Services in USA', path: '/seo-services-in-usa' },
-                                                                    { label: '↳ Moving Services in New York', path: '/moving-company-seo' },
-                                                                    { label: '↳ SEO Services in New York', path: '/seo-services-in-new-york' },
-                                                                    { label: '↳ SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
-                                                                    { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
-                                                                    { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
-                                                                    { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
-                                                                    { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
-                                                                    { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                                    { label: 'Moving Services in New York', path: '/moving-company-seo' },
+                                                                    { label: 'SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                                    { label: 'SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                                    { label: 'SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                                    { label: 'SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                                    { label: 'SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                                    { label: 'SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                                    { label: 'SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
                                                                 ].map((sub) => (
                                                                     <Link
                                                                         key={sub.path}
@@ -367,10 +392,10 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                         }}
                                                                         style={{
                                                                             color: 'var(--text-color)',
-                                                                            opacity: 0.78,
+                                                                            opacity: 0.8,
                                                                             fontSize: '13px',
                                                                             textDecoration: 'none',
-                                                                            padding: '3px 0 3px 16px',
+                                                                            padding: '3px 0 3px 12px',
                                                                             whiteSpace: 'nowrap',
                                                                         }}
                                                                     >
