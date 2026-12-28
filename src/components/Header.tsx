@@ -343,17 +343,18 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                 setIsUsaSubmenuOpen((prev) => !prev);
                                             }}
                                             style={{
-                                                background: 'transparent',
-                                                border: '1px solid var(--border-color)',
+                                                background: 'rgba(255, 66, 18, 0.14)',
+                                                border: '1.5px solid var(--accent-color)',
                                                 color: 'var(--accent-color)',
-                                                borderRadius: '4px',
-                                                width: '26px',
-                                                height: '26px',
+                                                borderRadius: '6px',
+                                                width: '34px',
+                                                height: '34px',
                                                 display: 'flex',
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
                                                 cursor: 'pointer',
-                                                fontSize: '12px',
+                                                fontSize: '16px',
+                                                fontWeight: 800,
                                                 flexShrink: 0,
                                                 marginRight: '0.4rem',
                                             }}
