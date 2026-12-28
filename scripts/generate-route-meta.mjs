@@ -93,6 +93,15 @@ const routes = [
       'SEO services The Bronx, Bronx local SEO, Bronx SEO company, SEO consultant The Bronx, Riverdale SEO services, Fordham local SEO, Pelham Bay SEO, Mott Haven SEO',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-the-bronx',
   },
+  {
+    path: 'seo-services-in-staten-island',
+    title: 'SEO Services in Staten Island | #1 on Maps & Search',
+    description:
+      'Grow local leads with white-hat SEO services in Staten Island. Rank #1 in Google Maps 3-Pack and organic search across St. George, New Dorp, and Tottenville.',
+    keywords:
+      'SEO services Staten Island, Staten Island local SEO, Staten Island SEO company, SEO consultant Staten Island, St. George SEO, New Dorp local SEO, Tottenville SEO, Great Kills SEO',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-staten-island',
+  },
 ];
 
 function escapeHtml(str) {
