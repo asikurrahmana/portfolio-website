@@ -18,6 +18,7 @@ const LocalCitations = lazy(() => import('./pages/LocalCitations'));
 const WebsiteAudit = lazy(() => import('./pages/WebsiteAudit'));
 const TechnicalSEO = lazy(() => import('./pages/TechnicalSEO'));
 const MovingSEO = lazy(() => import('./pages/MovingSEO'));
+const SEOResults = lazy(() => import('./pages/SEOResults'));
 
 const SectionFallback = () => (
     <div style={{ minHeight: '100vh', width: '100%', backgroundColor: 'var(--bg-color)' }} aria-hidden="true" />
@@ -54,6 +55,7 @@ const AppRoutes: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
                     <Route path="/website-audit" element={<WebsiteAudit theme={theme} />} />
                     <Route path="/technical-seo" element={<TechnicalSEO theme={theme} />} />
                     <Route path="/moving-company-seo" element={<MovingSEO theme={theme} />} />
+                    <Route path="/seo-results" element={<SEOResults theme={theme} />} />
                 </Routes>
             </Suspense>
         </AnimatePresence>

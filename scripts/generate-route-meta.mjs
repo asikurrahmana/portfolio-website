@@ -21,6 +21,15 @@ const routes = [
       'moving company SEO services, SEO for moving companies, local SEO for movers, Google Business Profile for movers, moving company lead generation SEO, long distance moving SEO',
     canonical: 'https://www.localseoexpertpro.com/moving-company-seo',
   },
+  {
+    path: 'seo-results',
+    title: 'Before & After SEO Results | Real Google Ranking Growth',
+    description:
+      'See real before and after SEO results: how white-hat local SEO, Google Business Profile optimization, and on-page fixes turn low traffic into #1 Map Pack leads.',
+    keywords:
+      'before and after SEO results, local SEO case study, Google Maps 3-Pack results, organic traffic growth SEO, SEO ranking proof',
+    canonical: 'https://www.localseoexpertpro.com/seo-results',
+  },
 ];
 
 function escapeHtml(str) {

@@ -277,6 +277,13 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                         Case Studies
                     </Link>
 
+                    <Link
+                        to="/seo-results"
+                        className={`header-nav-link ${location.pathname === '/seo-results' ? 'is-active' : ''}`}
+                    >
+                        Before &amp; After
+                    </Link>
+
                     <button
                         type="button"
                         className="header-nav-link"

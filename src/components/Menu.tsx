@@ -303,15 +303,22 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                 </li>
 
                                 <li>
-                                    <button type="button" onClick={() => handleSectionNav('gbp-ranking-guide')} style={linkStyle(false)}>
+                                    <Link to="/seo-results" onClick={onClose} style={linkStyle(location.pathname === '/seo-results')}>
                                         <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>07</span>
+                                        Before &amp; After
+                                    </Link>
+                                </li>
+
+                                <li>
+                                    <button type="button" onClick={() => handleSectionNav('gbp-ranking-guide')} style={linkStyle(false)}>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>08</span>
                                         Blog
                                     </button>
                                 </li>
 
                                 <li>
                                     <Link to="/contact" onClick={onClose} style={linkStyle(location.pathname === '/contact')}>
-                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>08</span>
+                                        <span style={{ fontSize: '11px', fontWeight: 700, opacity: 0.35, fontFamily: 'monospace' }}>09</span>
                                         Contact
                                     </Link>
                                 </li>
