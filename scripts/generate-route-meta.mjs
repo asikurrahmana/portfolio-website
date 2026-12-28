@@ -48,6 +48,15 @@ const routes = [
       'SEO services New York, NYC local SEO, New York SEO company, SEO consultant New York, Manhattan SEO services, Brooklyn local SEO, Queens SEO, Google Business Profile NYC',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-new-york',
   },
+  {
+    path: 'seo-services-in-new-jersey',
+    title: 'SEO Services in New Jersey | Rank #1 in NJ Maps & Google',
+    description:
+      'Grow local leads with white-hat SEO services in New Jersey. Rank #1 in Google Maps 3-Pack and organic search across Newark, Jersey City, Edison, and Bergen.',
+    keywords:
+      'SEO services New Jersey, NJ local SEO, New Jersey SEO company, SEO consultant New Jersey, Bergen County SEO, Jersey City local SEO, Newark SEO, Edison SEO',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-new-jersey',
+  },
 ];
 
 function escapeHtml(str) {
