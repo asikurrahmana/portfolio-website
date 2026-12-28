@@ -41,19 +41,23 @@ const whyManhattanSeoMatters = [
     },
 ];
 
-const manhattanKeywordResearch = [
-    { keyword: 'SEO services Manhattan', intent: 'Commercial / Hire SEO', competition: 'High', targetPage: 'Main Manhattan SEO Page' },
-    { keyword: 'Manhattan local SEO', intent: 'Commercial / Map Pack', competition: 'Medium–High', targetPage: 'Maps & Neighborhood SEO' },
-    { keyword: 'Manhattan SEO company', intent: 'Vendor Comparison', competition: 'High', targetPage: 'Case Studies & Proof' },
-    { keyword: 'SEO consultant Manhattan', intent: 'High-Intent Buyer', competition: 'Medium', targetPage: 'Audit & Consultation Page' },
-    { keyword: 'Midtown Manhattan SEO services', intent: 'Neighborhood-Specific', competition: 'Low–Medium', targetPage: 'Midtown & Commercial SEO' },
-    { keyword: 'SoHo & Tribeca local SEO', intent: 'Neighborhood-Specific', competition: 'Low', targetPage: 'Downtown Retail & Studio SEO' },
-    { keyword: 'Financial District SEO services', intent: 'B2B & Legal / Finance', competition: 'Low–Medium', targetPage: 'FiDi Professional Services SEO' },
-    { keyword: 'Upper East Side local SEO', intent: 'Medical & Boutique', competition: 'Low', targetPage: 'UES Clinic & Local SEO' },
-    { keyword: 'Google Business Profile optimization Manhattan', intent: 'Solution / Map Pack', competition: 'Low–Medium', targetPage: 'Manhattan GBP Management' },
-    { keyword: 'small business SEO Manhattan', intent: 'Commercial / SMB', competition: 'Medium', targetPage: 'Manhattan SMB Growth' },
-    { keyword: 'technical SEO services Manhattan', intent: 'Technical / Speed', competition: 'Low', targetPage: 'Core Web Vitals & Crawl Fixes' },
-    { keyword: 'white-hat link building Manhattan', intent: 'Authority / Off-Page', competition: 'Low', targetPage: 'Digital PR & NYC Links' },
+const manhattanGrowthDrivers = [
+    {
+        title: 'Dedicated Manhattan SEO Company & Local Consultant',
+        desc: 'Working with a focused SEO consultant in Manhattan ensures your website is tailored to block-by-block competition rather than generic templates. From small business SEO in Manhattan to multi-office practices, every fix targets qualified client inquiries.',
+    },
+    {
+        title: 'Midtown Manhattan SEO Services & Financial District Reach',
+        desc: 'Our Midtown Manhattan SEO services and Financial District SEO services help B2B firms, dental studios, and legal offices stand out in crowded commercial towers with suite-accurate citations and authoritative service pages.',
+    },
+    {
+        title: 'SoHo, Tribeca & Upper East Side Local SEO',
+        desc: 'Whether you run a boutique in SoHo & Tribeca or a medical clinic needing Upper East Side local SEO, we optimize neighborhood relevance so nearby shoppers and residents find your business first.',
+    },
+    {
+        title: 'Google Business Profile Optimization Manhattan & Technical Speed',
+        desc: 'Pairing Google Business Profile optimization in Manhattan with fast technical SEO services in Manhattan and white-hat link building keeps your mobile pages responsive and builds lasting domain authority.',
+    },
 ];
 
 const manhattanDistricts = [
@@ -343,7 +347,7 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                                     Get a Free Manhattan Audit ↗
                                 </Link>
                                 <a
-                                    href="#manhattan-keywords"
+                                    href="#manhattan-services"
                                     style={{
                                         border: '1px solid var(--border-color)',
                                         color: 'var(--text-color)',
@@ -355,7 +359,7 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                                         textDecoration: 'none',
                                     }}
                                 >
-                                    See Manhattan Keywords ↓
+                                    Explore Manhattan SEO ↓
                                 </a>
                             </div>
                         </motion.div>
@@ -511,9 +515,9 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 3. MANHATTAN KEYWORD RESEARCH + VISUAL #3 ───────────────── */}
+                {/* ── 3. COMPREHENSIVE MANHATTAN SEO GROWTH DRIVERS ──────────── */}
                 <section
-                    id="manhattan-keywords"
+                    id="manhattan-services"
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
                         borderTop: '1px solid var(--border-color)',
@@ -523,39 +527,49 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
                     <div className="container">
                         <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                MANHATTAN SEARCH INTENT
+                                FULL-STACK MANHATTAN STRATEGY
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                What Manhattan Business Owners Search When Hiring SEO Help
+                                How Our Manhattan SEO Company Captures High-Density Neighborhood Demand
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                Rather than repeating a single keyword awkwardly, we map natural Manhattan search
-                                queries—covering neighborhood modifiers, service deliverables, and local Maps queries—to
-                                focused pages that satisfy buyer intent:
+                                Professionals searching for a trusted <strong>Manhattan SEO company</strong> or an
+                                experienced <strong>SEO consultant in Manhattan</strong> want measurable consultations
+                                and phone calls—not bloated reports. Our campaigns connect{' '}
+                                <strong>Midtown Manhattan SEO services</strong>,{' '}
+                                <strong>Financial District SEO services</strong>, and{' '}
+                                <strong>SoHo &amp; Tribeca local SEO</strong> with fast technical execution.
                             </p>
                         </div>
 
-                        <div style={{ overflowX: 'auto', border: '1px solid var(--border-color)', marginBottom: '2.5rem' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.94rem' }}>
-                                <thead>
-                                    <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'rgba(var(--text-color-rgb), 0.04)' }}>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Manhattan Keyword</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Search Intent</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Competition</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Page Focus</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {manhattanKeywordResearch.map((row) => (
-                                        <tr key={row.keyword} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                            <td style={{ padding: '0.95rem 1rem', fontWeight: 700 }}>{row.keyword}</td>
-                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.8 }}>{row.intent}</td>
-                                            <td style={{ padding: '0.95rem 1rem', color: 'var(--accent-color)', fontWeight: 700 }}>{row.competition}</td>
-                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.8 }}>{row.targetPage}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+                                gap: '1.5rem',
+                                marginBottom: '2.5rem',
+                            }}
+                        >
+                            {manhattanGrowthDrivers.map((item) => (
+                                <div
+                                    key={item.title}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.65rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '0.7rem',
+                                    }}
+                                >
+                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
+                                        {item.title}
+                                    </h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                        {item.desc}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
 
                         {/* Visual #3: Manhattan Search-to-Lead Funnel */}

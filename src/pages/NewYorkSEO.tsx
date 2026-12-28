@@ -41,19 +41,23 @@ const whyNycSeoMatters = [
     },
 ];
 
-const nycKeywordResearch = [
-    { keyword: 'SEO services New York', intent: 'Commercial / Hire SEO', competition: 'High', targetPage: 'Main New York SEO Page' },
-    { keyword: 'NYC local SEO', intent: 'Commercial / Map Pack', competition: 'Medium', targetPage: 'Google Maps & Borough SEO' },
-    { keyword: 'New York SEO company', intent: 'Vendor Comparison', competition: 'High', targetPage: 'Case Studies & Proof' },
-    { keyword: 'SEO consultant New York', intent: 'High-Intent Buyer', competition: 'Medium', targetPage: 'Audit & Consultation Page' },
-    { keyword: 'Manhattan SEO services', intent: 'Borough-Specific', competition: 'Medium', targetPage: 'Manhattan Service Focus' },
-    { keyword: 'Brooklyn local SEO', intent: 'Borough-Specific', competition: 'Low–Medium', targetPage: 'Brooklyn Growth Strategy' },
-    { keyword: 'Queens SEO services', intent: 'Borough-Specific', competition: 'Low–Medium', targetPage: 'Queens Local Search Page' },
-    { keyword: 'Google Business Profile optimization NYC', intent: 'Solution / Map Pack', competition: 'Low–Medium', targetPage: 'NYC GBP Management' },
-    { keyword: 'small business SEO New York', intent: 'Commercial / SMB', competition: 'Medium', targetPage: 'NYC Small Business SEO' },
-    { keyword: 'technical SEO New York', intent: 'Technical / Speed', competition: 'Low', targetPage: 'Core Web Vitals & Crawl Fixes' },
-    { keyword: 'affordable SEO services NYC', intent: 'Budget-Conscious Buyer', competition: 'Medium', targetPage: 'Transparent SEO Plans' },
-    { keyword: 'white-hat link building NYC', intent: 'Authority / Off-Page', competition: 'Low', targetPage: 'Digital PR & Local Links' },
+const nycGrowthDrivers = [
+    {
+        title: 'Partnering With a Dedicated New York SEO Company & Consultant',
+        desc: 'Working directly with an experienced SEO consultant in New York means your site never gets handed off to generic templates. Whether you run a multi-location brand or need small business SEO in New York, every technical fix and page update is built around local revenue.',
+    },
+    {
+        title: 'Borough-Focused Brooklyn, Queens & Manhattan SEO Services',
+        desc: 'From Manhattan SEO services in Midtown office corridors to Brooklyn local SEO in Williamsburg and Queens SEO services in Astoria or Flushing, we tailor each page to real neighborhood demand rather than broad, low-converting phrases.',
+    },
+    {
+        title: 'Google Business Profile Optimization NYC & Affordable Plans',
+        desc: 'Our Google Business Profile optimization in NYC pairs clean category tuning with affordable SEO services in NYC—helping local storefronts and service crews win Map Pack calls without wasting budget on bloated retainers.',
+    },
+    {
+        title: 'Technical SEO New York & White-Hat Link Building NYC',
+        desc: 'Behind the scenes, technical SEO in New York keeps mobile pages fast on the go, while white-hat link building in NYC earns trusted local mentions from chambers, neighborhood blogs, and industry directories.',
+    },
 ];
 
 const nycBoroughs = [
@@ -353,7 +357,7 @@ const NewYorkSEO: React.FC<NewYorkSEOProps> = ({ theme }) => {
                                     Get a Free NYC SEO Audit ↗
                                 </Link>
                                 <a
-                                    href="#nyc-keywords"
+                                    href="#nyc-services"
                                     style={{
                                         border: '1px solid var(--border-color)',
                                         color: 'var(--text-color)',
@@ -365,7 +369,7 @@ const NewYorkSEO: React.FC<NewYorkSEOProps> = ({ theme }) => {
                                         textDecoration: 'none',
                                     }}
                                 >
-                                    See NYC Keywords ↓
+                                    Explore NYC SEO Services ↓
                                 </a>
                             </div>
                         </motion.div>
@@ -478,9 +482,9 @@ const NewYorkSEO: React.FC<NewYorkSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 3. NEW YORK KEYWORD RESEARCH ────────────────────────────── */}
+                {/* ── 3. COMPLETE NYC SEO SERVICES & GROWTH DRIVERS ──────────── */}
                 <section
-                    id="nyc-keywords"
+                    id="nyc-services"
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
                         borderTop: '1px solid var(--border-color)',
@@ -490,39 +494,49 @@ const NewYorkSEO: React.FC<NewYorkSEOProps> = ({ theme }) => {
                     <div className="container">
                         <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                NEW YORK SEARCH INTENT
+                                FULL-STACK NEW YORK SEARCH STRATEGY
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                What New York Business Owners Search When Hiring SEO Help
+                                How Our New York SEO Company Turns Local Searches Into Booked Clients
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                Instead of stuffing the same phrase into every sentence, we map natural New York search
-                                terms—covering borough modifiers, service deliverables, and local Maps queries—to
-                                dedicated landing pages so Google understands your exact expertise:
+                                When business owners look for a reliable <strong>New York SEO company</strong> or an
+                                experienced <strong>SEO consultant in New York</strong>, they want measurable phone
+                                calls—not vanity traffic reports. Our approach combines{' '}
+                                <strong>Manhattan SEO services</strong>, <strong>Brooklyn local SEO</strong>, and{' '}
+                                <strong>Queens SEO services</strong> with technical precision so your brand wins across
+                                every borough you serve.
                             </p>
                         </div>
 
-                        <div style={{ overflowX: 'auto', border: '1px solid var(--border-color)', marginBottom: '2.5rem' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.94rem' }}>
-                                <thead>
-                                    <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'rgba(var(--text-color-rgb), 0.04)' }}>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>New York Keyword</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Search Intent</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Competition</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Page Focus</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {nycKeywordResearch.map((row) => (
-                                        <tr key={row.keyword} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                            <td style={{ padding: '0.95rem 1rem', fontWeight: 700 }}>{row.keyword}</td>
-                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.8 }}>{row.intent}</td>
-                                            <td style={{ padding: '0.95rem 1rem', color: 'var(--accent-color)', fontWeight: 700 }}>{row.competition}</td>
-                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.8 }}>{row.targetPage}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+                                gap: '1.5rem',
+                                marginBottom: '2.5rem',
+                            }}
+                        >
+                            {nycGrowthDrivers.map((item) => (
+                                <div
+                                    key={item.title}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.65rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '0.7rem',
+                                    }}
+                                >
+                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
+                                        {item.title}
+                                    </h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                        {item.desc}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
 
                         <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#141414', overflow: 'hidden' }}>

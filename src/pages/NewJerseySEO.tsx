@@ -41,19 +41,23 @@ const whyNjSeoMatters = [
     },
 ];
 
-const njKeywordResearch = [
-    { keyword: 'SEO services New Jersey', intent: 'Commercial / Hire SEO', competition: 'Medium–High', targetPage: 'Main New Jersey SEO Page' },
-    { keyword: 'NJ local SEO', intent: 'Commercial / Map Pack', competition: 'Medium', targetPage: 'Google Maps & County SEO' },
-    { keyword: 'New Jersey SEO company', intent: 'Vendor Comparison', competition: 'High', targetPage: 'Case Studies & Proof' },
-    { keyword: 'SEO consultant New Jersey', intent: 'High-Intent Buyer', competition: 'Low–Medium', targetPage: 'Audit & Consultation Page' },
-    { keyword: 'Bergen County SEO services', intent: 'County-Specific', competition: 'Low–Medium', targetPage: 'North Jersey Service Focus' },
-    { keyword: 'Jersey City local SEO', intent: 'City-Specific', competition: 'Low–Medium', targetPage: 'Hudson County Growth Strategy' },
-    { keyword: 'Newark SEO services', intent: 'City-Specific', competition: 'Low–Medium', targetPage: 'Essex County Search Visibility' },
-    { keyword: 'Edison & Middlesex County SEO', intent: 'Regional / Central NJ', competition: 'Low', targetPage: 'Central Jersey Local SEO' },
-    { keyword: 'Cherry Hill & South Jersey SEO', intent: 'Regional / South NJ', competition: 'Low', targetPage: 'South Jersey Map Pack' },
-    { keyword: 'Google Business Profile optimization NJ', intent: 'Solution / Map Pack', competition: 'Low–Medium', targetPage: 'NJ GBP Management' },
-    { keyword: 'small business SEO New Jersey', intent: 'Commercial / SMB', competition: 'Medium', targetPage: 'Garden State SMB SEO' },
-    { keyword: 'technical SEO services New Jersey', intent: 'Technical / Speed', competition: 'Low', targetPage: 'Core Web Vitals & Crawl Fixes' },
+const njGrowthDrivers = [
+    {
+        title: 'Dedicated New Jersey SEO Company & Local Consultant',
+        desc: 'Partnering with a hands-on SEO consultant in New Jersey means your campaign is never built from generic templates. Whether you need small business SEO in New Jersey or multi-county visibility, every optimization targets real customer inquiries.',
+    },
+    {
+        title: 'North & Hudson Coverage: Bergen County, Jersey City & Newark',
+        desc: 'From Bergen County SEO services in Paramus and Hackensack to Jersey City local SEO and Newark SEO services, we structure your pages and Google Business Profile to win competitive North Jersey Map Pack spots.',
+    },
+    {
+        title: 'Central & South Jersey: Edison, Middlesex & Cherry Hill',
+        desc: 'Our Edison & Middlesex County SEO and Cherry Hill & South Jersey SEO strategies capture suburban homeowners and B2B buyers along Route 1, Route 9, and Camden County without losing clicks to out-of-state directories.',
+    },
+    {
+        title: 'Google Business Profile Optimization NJ & Technical Speed',
+        desc: 'Pairing Google Business Profile optimization in NJ with fast technical SEO services in New Jersey keeps mobile pages loading cleanly for commuters while turning Maps views into direct phone calls.',
+    },
 ];
 
 const njRegions = [
@@ -343,7 +347,7 @@ const NewJerseySEO: React.FC<NewJerseySEOProps> = ({ theme }) => {
                                     Get a Free NJ SEO Audit ↗
                                 </Link>
                                 <a
-                                    href="#nj-keywords"
+                                    href="#nj-services"
                                     style={{
                                         border: '1px solid var(--border-color)',
                                         color: 'var(--text-color)',
@@ -355,7 +359,7 @@ const NewJerseySEO: React.FC<NewJerseySEOProps> = ({ theme }) => {
                                         textDecoration: 'none',
                                     }}
                                 >
-                                    See NJ Keywords ↓
+                                    Explore NJ SEO Services ↓
                                 </a>
                             </div>
                         </motion.div>
@@ -511,9 +515,9 @@ const NewJerseySEO: React.FC<NewJerseySEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 3. NEW JERSEY KEYWORD RESEARCH + VISUAL #3 ──────────────── */}
+                {/* ── 3. FULL-SERVICE NEW JERSEY SEO GROWTH DRIVERS ──────────── */}
                 <section
-                    id="nj-keywords"
+                    id="nj-services"
                     style={{
                         padding: 'clamp(3.5rem, 7vw, 6rem) 0',
                         borderTop: '1px solid var(--border-color)',
@@ -523,39 +527,49 @@ const NewJerseySEO: React.FC<NewJerseySEOProps> = ({ theme }) => {
                     <div className="container">
                         <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
                             <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                NEW JERSEY SEARCH INTENT
+                                FULL-STACK GARDEN STATE STRATEGY
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                What New Jersey Business Owners Search When Hiring SEO Help
+                                How Our New Jersey SEO Company Drives Town &amp; County Growth
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                Rather than repeating one keyword unnaturally, we map real New Jersey search queries—from
-                                statewide agency searches to county-level Map Pack terms—to focused landing pages that
-                                match buyer intent:
+                                Business owners looking for a dependable <strong>New Jersey SEO company</strong> or a
+                                dedicated <strong>SEO consultant in New Jersey</strong> want real phone calls and
+                                booked jobs—not generic reports. Our work brings together{' '}
+                                <strong>Bergen County SEO services</strong>, <strong>Jersey City local SEO</strong>,{' '}
+                                <strong>Newark SEO services</strong>, and statewide technical optimization so your
+                                business ranks where local customers search.
                             </p>
                         </div>
 
-                        <div style={{ overflowX: 'auto', border: '1px solid var(--border-color)', marginBottom: '2.5rem' }}>
-                            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.94rem' }}>
-                                <thead>
-                                    <tr style={{ borderBottom: '1px solid var(--border-color)', backgroundColor: 'rgba(var(--text-color-rgb), 0.04)' }}>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>New Jersey Keyword</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Search Intent</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Competition</th>
-                                        <th style={{ padding: '1rem', fontWeight: 800, fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase' }}>Page Focus</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {njKeywordResearch.map((row) => (
-                                        <tr key={row.keyword} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                            <td style={{ padding: '0.95rem 1rem', fontWeight: 700 }}>{row.keyword}</td>
-                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.8 }}>{row.intent}</td>
-                                            <td style={{ padding: '0.95rem 1rem', color: 'var(--accent-color)', fontWeight: 700 }}>{row.competition}</td>
-                                            <td style={{ padding: '0.95rem 1rem', opacity: 0.8 }}>{row.targetPage}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                        <div
+                            style={{
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+                                gap: '1.5rem',
+                                marginBottom: '2.5rem',
+                            }}
+                        >
+                            {njGrowthDrivers.map((item) => (
+                                <div
+                                    key={item.title}
+                                    style={{
+                                        border: '1px solid var(--border-color)',
+                                        padding: '1.65rem',
+                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        gap: '0.7rem',
+                                    }}
+                                >
+                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
+                                        {item.title}
+                                    </h3>
+                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                        {item.desc}
+                                    </p>
+                                </div>
+                            ))}
                         </div>
 
                         {/* Visual #3: New Jersey Search-to-Lead Funnel */}
