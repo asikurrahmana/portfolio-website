@@ -377,7 +377,6 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                             }}
                                         >
                                             {[
-                                                { label: 'Moving Services in New York', path: '/moving-company-seo' },
                                                 { label: 'SEO Services in New York', path: '/seo-services-in-new-york' },
                                                 { label: 'SEO Services in Queens', path: '/seo-services-in-queens' },
                                                 { label: 'SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
