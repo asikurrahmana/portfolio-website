@@ -37,7 +37,6 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
     const navigate = useNavigate();
     const [openGroup, setOpenGroup] = useState<'services' | 'industries' | 'locations' | null>(null);
     const [isUsaOpen, setIsUsaOpen] = useState(false);
-    const [isNyOpen, setIsNyOpen] = useState(false);
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -347,126 +346,36 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                 exit={{ height: 0, opacity: 0 }}
                                                                 style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}
                                                             >
-                                                                <Link
-                                                                    to="/seo-services-in-usa"
-                                                                    onClick={() => {
-                                                                        onClose();
-                                                                        setOpenGroup(null);
-                                                                        setIsUsaOpen(false);
-                                                                        setIsNyOpen(false);
-                                                                    }}
-                                                                    style={{
-                                                                        color: 'var(--text-color)',
-                                                                        opacity: 0.78,
-                                                                        fontSize: '13px',
-                                                                        textDecoration: 'none',
-                                                                        padding: '3px 0 3px 16px',
-                                                                    }}
-                                                                >
-                                                                    ↳ SEO Services in USA Page
-                                                                </Link>
-
-                                                                <Link
-                                                                    to="/moving-company-seo"
-                                                                    onClick={() => {
-                                                                        onClose();
-                                                                        setOpenGroup(null);
-                                                                        setIsUsaOpen(false);
-                                                                        setIsNyOpen(false);
-                                                                    }}
-                                                                    style={{
-                                                                        color: 'var(--text-color)',
-                                                                        opacity: 0.78,
-                                                                        fontSize: '13px',
-                                                                        textDecoration: 'none',
-                                                                        padding: '3px 0 3px 16px',
-                                                                    }}
-                                                                >
-                                                                    ↳ Moving Services in New York
-                                                                </Link>
-
-                                                                <button
-                                                                    type="button"
-                                                                    onClick={() => setIsNyOpen((prev) => !prev)}
-                                                                    aria-expanded={isNyOpen}
-                                                                    style={{
-                                                                        background: 'transparent',
-                                                                        border: 'none',
-                                                                        color: 'var(--text-color)',
-                                                                        opacity: 0.82,
-                                                                        fontSize: '13px',
-                                                                        fontWeight: 600,
-                                                                        textAlign: 'left',
-                                                                        padding: '3px 0 3px 16px',
-                                                                        cursor: 'pointer',
-                                                                        display: 'flex',
-                                                                        justifyContent: 'space-between',
-                                                                        alignItems: 'center',
-                                                                    }}
-                                                                >
-                                                                    <span>↳ SEO Services in New York</span>
-                                                                    <span style={{ color: 'var(--accent-color)', fontSize: '12px' }}>
-                                                                        {isNyOpen ? '▴' : '▾'}
-                                                                    </span>
-                                                                </button>
-                                                                <AnimatePresence initial={false}>
-                                                                    {isNyOpen && (
-                                                                        <motion.div
-                                                                            initial={{ height: 0, opacity: 0 }}
-                                                                            animate={{ height: 'auto', opacity: 1 }}
-                                                                            exit={{ height: 0, opacity: 0 }}
-                                                                            style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}
-                                                                        >
-                                                                            {[
-                                                                                { label: '• SEO Services in New York', path: '/seo-services-in-new-york' },
-                                                                                { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
-                                                                                { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
-                                                                                { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
-                                                                                { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
-                                                                                { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
-                                                                            ].map((nySub) => (
-                                                                                <Link
-                                                                                    key={nySub.path}
-                                                                                    to={nySub.path}
-                                                                                    onClick={() => {
-                                                                                        onClose();
-                                                                                        setOpenGroup(null);
-                                                                                        setIsUsaOpen(false);
-                                                                                        setIsNyOpen(false);
-                                                                                    }}
-                                                                                    style={{
-                                                                                        color: 'var(--text-color)',
-                                                                                        opacity: 0.72,
-                                                                                        fontSize: '12.5px',
-                                                                                        textDecoration: 'none',
-                                                                                        padding: '2px 0 2px 30px',
-                                                                                    }}
-                                                                                >
-                                                                                    {nySub.label}
-                                                                                </Link>
-                                                                            ))}
-                                                                        </motion.div>
-                                                                    )}
-                                                                </AnimatePresence>
-
-                                                                <Link
-                                                                    to="/seo-services-in-new-jersey"
-                                                                    onClick={() => {
-                                                                        onClose();
-                                                                        setOpenGroup(null);
-                                                                        setIsUsaOpen(false);
-                                                                        setIsNyOpen(false);
-                                                                    }}
-                                                                    style={{
-                                                                        color: 'var(--text-color)',
-                                                                        opacity: 0.78,
-                                                                        fontSize: '13px',
-                                                                        textDecoration: 'none',
-                                                                        padding: '3px 0 3px 16px',
-                                                                    }}
-                                                                >
-                                                                    ↳ SEO Services in New Jersey
-                                                                </Link>
+                                                                {[
+                                                                    { label: '• SEO Services in USA', path: '/seo-services-in-usa' },
+                                                                    { label: '↳ Moving Services in New York', path: '/moving-company-seo' },
+                                                                    { label: '↳ SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                                    { label: '↳ SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
+                                                                    { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                                    { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                                    { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                                    { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                                    { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                                ].map((sub) => (
+                                                                    <Link
+                                                                        key={sub.path}
+                                                                        to={sub.path}
+                                                                        onClick={() => {
+                                                                            onClose();
+                                                                            setOpenGroup(null);
+                                                                            setIsUsaOpen(false);
+                                                                        }}
+                                                                        style={{
+                                                                            color: 'var(--text-color)',
+                                                                            opacity: 0.78,
+                                                                            fontSize: '13px',
+                                                                            textDecoration: 'none',
+                                                                            padding: '3px 0 3px 16px',
+                                                                        }}
+                                                                    >
+                                                                        {sub.label}
+                                                                    </Link>
+                                                                ))}
                                                             </motion.div>
                                                         )}
                                                     </AnimatePresence>

@@ -48,7 +48,6 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
     const [inHeroView, setInHeroView] = useState(isHome);
     const [openDropdown, setOpenDropdown] = useState<'services' | 'industries' | 'locations' | null>(null);
     const [isUsaSubmenuOpen, setIsUsaSubmenuOpen] = useState(false);
-    const [isNySubmenuOpen, setIsNySubmenuOpen] = useState(false);
     const navRef = useRef<HTMLElement | null>(null);
     const lastScrollYRef = useRef(0);
 
@@ -57,14 +56,12 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
             if (navRef.current && !navRef.current.contains(e.target as Node)) {
                 setOpenDropdown(null);
                 setIsUsaSubmenuOpen(false);
-                setIsNySubmenuOpen(false);
             }
         };
         const handleEsc = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
                 setOpenDropdown(null);
                 setIsUsaSubmenuOpen(false);
-                setIsNySubmenuOpen(false);
             }
         };
         document.addEventListener('mousedown', handleOutside);
@@ -296,7 +293,6 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                         onMouseLeave={() => {
                             setOpenDropdown(null);
                             setIsUsaSubmenuOpen(false);
-                            setIsNySubmenuOpen(false);
                         }}
                     >
                         <button
@@ -339,97 +335,30 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                 transition={{ duration: 0.16 }}
                                                 style={{ overflow: 'hidden' }}
                                             >
-                                                <Link
-                                                    to="/seo-services-in-usa"
-                                                    className="header-dropdown-item"
-                                                    style={{ paddingLeft: '1.35rem', fontSize: '0.84rem', opacity: 0.88 }}
-                                                    onClick={() => {
-                                                        setOpenDropdown(null);
-                                                        setIsUsaSubmenuOpen(false);
-                                                        setIsNySubmenuOpen(false);
-                                                    }}
-                                                >
-                                                    • SEO Services in USA Page
-                                                </Link>
-
-                                                <Link
-                                                    to="/moving-company-seo"
-                                                    className="header-dropdown-item"
-                                                    style={{ paddingLeft: '1.35rem', fontSize: '0.86rem', opacity: 0.88 }}
-                                                    onClick={() => {
-                                                        setOpenDropdown(null);
-                                                        setIsUsaSubmenuOpen(false);
-                                                        setIsNySubmenuOpen(false);
-                                                    }}
-                                                >
-                                                    ↳ Moving Services in New York
-                                                </Link>
-
-                                                <button
-                                                    type="button"
-                                                    className="header-dropdown-item"
-                                                    aria-expanded={isNySubmenuOpen}
-                                                    style={{
-                                                        paddingLeft: '1.35rem',
-                                                        fontSize: '0.86rem',
-                                                        display: 'flex',
-                                                        justifyContent: 'space-between',
-                                                        alignItems: 'center',
-                                                    }}
-                                                    onClick={() => setIsNySubmenuOpen((prev) => !prev)}
-                                                >
-                                                    <span>↳ SEO Services in New York</span>
-                                                    <span style={{ fontSize: '11px', color: 'var(--accent-color)' }}>
-                                                        {isNySubmenuOpen ? '▴' : '▾'}
-                                                    </span>
-                                                </button>
-                                                <AnimatePresence initial={false}>
-                                                    {isNySubmenuOpen && (
-                                                        <motion.div
-                                                            initial={{ height: 0, opacity: 0 }}
-                                                            animate={{ height: 'auto', opacity: 1 }}
-                                                            exit={{ height: 0, opacity: 0 }}
-                                                            transition={{ duration: 0.16 }}
-                                                            style={{ overflow: 'hidden' }}
-                                                        >
-                                                            {[
-                                                                { label: '• SEO Services in New York', path: '/seo-services-in-new-york' },
-                                                                { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
-                                                                { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
-                                                                { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
-                                                                { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
-                                                                { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
-                                                            ].map((nySub) => (
-                                                                <Link
-                                                                    key={nySub.path}
-                                                                    to={nySub.path}
-                                                                    className="header-dropdown-item"
-                                                                    style={{ paddingLeft: '2.25rem', fontSize: '0.82rem', opacity: 0.85 }}
-                                                                    onClick={() => {
-                                                                        setOpenDropdown(null);
-                                                                        setIsUsaSubmenuOpen(false);
-                                                                        setIsNySubmenuOpen(false);
-                                                                    }}
-                                                                >
-                                                                    {nySub.label}
-                                                                </Link>
-                                                            ))}
-                                                        </motion.div>
-                                                    )}
-                                                </AnimatePresence>
-
-                                                <Link
-                                                    to="/seo-services-in-new-jersey"
-                                                    className="header-dropdown-item"
-                                                    style={{ paddingLeft: '1.35rem', fontSize: '0.86rem', opacity: 0.88 }}
-                                                    onClick={() => {
-                                                        setOpenDropdown(null);
-                                                        setIsUsaSubmenuOpen(false);
-                                                        setIsNySubmenuOpen(false);
-                                                    }}
-                                                >
-                                                    ↳ SEO Services in New Jersey
-                                                </Link>
+                                                {[
+                                                    { label: '• SEO Services in USA', path: '/seo-services-in-usa' },
+                                                    { label: '↳ Moving Services in New York', path: '/moving-company-seo' },
+                                                    { label: '↳ SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                    { label: '↳ SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
+                                                    { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                    { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                    { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                    { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                    { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                ].map((sub) => (
+                                                    <Link
+                                                        key={sub.path}
+                                                        to={sub.path}
+                                                        className="header-dropdown-item"
+                                                        style={{ paddingLeft: '1.35rem', fontSize: '0.84rem', opacity: 0.88 }}
+                                                        onClick={() => {
+                                                            setOpenDropdown(null);
+                                                            setIsUsaSubmenuOpen(false);
+                                                        }}
+                                                    >
+                                                        {sub.label}
+                                                    </Link>
+                                                ))}
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
