@@ -36,6 +36,7 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
     const location = useLocation();
     const navigate = useNavigate();
     const [openGroup, setOpenGroup] = useState<'services' | 'industries' | 'locations' | null>(null);
+    const [isUsaOpen, setIsUsaOpen] = useState(false);
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
@@ -313,134 +314,70 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                 style={{ overflow: 'hidden', paddingLeft: '1.75rem', paddingBottom: '0.75rem' }}
                                             >
                                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                                                    <Link
-                                                        to="/locations"
-                                                        onClick={() => {
-                                                            onClose();
-                                                            setOpenGroup(null);
-                                                        }}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setIsUsaOpen((prev) => !prev)}
+                                                        aria-expanded={isUsaOpen}
                                                         style={{
+                                                            background: 'transparent',
+                                                            border: 'none',
                                                             color: 'var(--text-color)',
-                                                            opacity: 0.78,
+                                                            opacity: 0.85,
                                                             fontSize: '14px',
-                                                            textDecoration: 'none',
+                                                            fontWeight: 600,
+                                                            textAlign: 'left',
                                                             padding: '4px 0',
+                                                            cursor: 'pointer',
+                                                            display: 'flex',
+                                                            justifyContent: 'space-between',
+                                                            alignItems: 'center',
                                                         }}
                                                     >
-                                                        • SEO Services in USA
-                                                    </Link>
-                                                    <Link
-                                                        to="/seo-services-in-new-york"
-                                                        onClick={() => {
-                                                            onClose();
-                                                            setOpenGroup(null);
-                                                        }}
-                                                        style={{
-                                                            color: 'var(--text-color)',
-                                                            opacity: 0.72,
-                                                            fontSize: '13px',
-                                                            textDecoration: 'none',
-                                                            padding: '3px 0 3px 16px',
-                                                        }}
-                                                    >
-                                                        ↳ SEO Services in New York
-                                                    </Link>
-                                                    <Link
-                                                        to="/seo-services-in-new-jersey"
-                                                        onClick={() => {
-                                                            onClose();
-                                                            setOpenGroup(null);
-                                                        }}
-                                                        style={{
-                                                            color: 'var(--text-color)',
-                                                            opacity: 0.72,
-                                                            fontSize: '13px',
-                                                            textDecoration: 'none',
-                                                            padding: '3px 0 3px 16px',
-                                                        }}
-                                                    >
-                                                        ↳ SEO Services in New Jersey
-                                                    </Link>
-                                                    <Link
-                                                        to="/seo-services-in-manhattan"
-                                                        onClick={() => {
-                                                            onClose();
-                                                            setOpenGroup(null);
-                                                        }}
-                                                        style={{
-                                                            color: 'var(--text-color)',
-                                                            opacity: 0.72,
-                                                            fontSize: '13px',
-                                                            textDecoration: 'none',
-                                                            padding: '3px 0 3px 16px',
-                                                        }}
-                                                    >
-                                                        ↳ SEO Services in Manhattan
-                                                    </Link>
-                                                    <Link
-                                                        to="/seo-services-in-brooklyn"
-                                                        onClick={() => {
-                                                            onClose();
-                                                            setOpenGroup(null);
-                                                        }}
-                                                        style={{
-                                                            color: 'var(--text-color)',
-                                                            opacity: 0.72,
-                                                            fontSize: '13px',
-                                                            textDecoration: 'none',
-                                                            padding: '3px 0 3px 16px',
-                                                        }}
-                                                    >
-                                                        ↳ SEO Services in Brooklyn
-                                                    </Link>
-                                                    <Link
-                                                        to="/seo-services-in-queens"
-                                                        onClick={() => {
-                                                            onClose();
-                                                            setOpenGroup(null);
-                                                        }}
-                                                        style={{
-                                                            color: 'var(--text-color)',
-                                                            opacity: 0.72,
-                                                            fontSize: '13px',
-                                                            textDecoration: 'none',
-                                                            padding: '3px 0 3px 16px',
-                                                        }}
-                                                    >
-                                                        ↳ SEO Services in Queens
-                                                    </Link>
-                                                    <Link
-                                                        to="/seo-services-in-the-bronx"
-                                                        onClick={() => {
-                                                            onClose();
-                                                            setOpenGroup(null);
-                                                        }}
-                                                        style={{
-                                                            color: 'var(--text-color)',
-                                                            opacity: 0.72,
-                                                            fontSize: '13px',
-                                                            textDecoration: 'none',
-                                                            padding: '3px 0 3px 16px',
-                                                        }}
-                                                    >
-                                                        ↳ SEO Services in The Bronx
-                                                    </Link>
-                                                    <Link
-                                                        to="/seo-services-in-staten-island"
-                                                        onClick={() => {
-                                                            onClose();
-                                                            setOpenGroup(null);
-                                                        }}
-                                                        style={{
-                                                            color: 'var(--text-color)',
-                                                            opacity: 0.72,
-                                                            fontSize: '13px',
-                                                            textDecoration: 'none',
-                                                            padding: '3px 0 3px 16px',
-                                                        }}
-                                                    >
-                                                        ↳ SEO Services in Staten Island
-                                                    </Link>
+                                                        <span>• SEO Services in USA</span>
+                                                        <span style={{ color: 'var(--accent-color)', fontSize: '13px' }}>
+                                                            {isUsaOpen ? '▴' : '▾'}
+                                                        </span>
+                                                    </button>
+                                                    <AnimatePresence initial={false}>
+                                                        {isUsaOpen && (
+                                                            <motion.div
+                                                                initial={{ height: 0, opacity: 0 }}
+                                                                animate={{ height: 'auto', opacity: 1 }}
+                                                                exit={{ height: 0, opacity: 0 }}
+                                                                style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}
+                                                            >
+                                                                {[
+                                                                    { label: '↳ USA SEO Overview', path: '/locations' },
+                                                                    { label: '↳ SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                                    { label: '↳ SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
+                                                                    { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                                    { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                                    { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                                    { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                                    { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                                ].map((sub) => (
+                                                                    <Link
+                                                                        key={sub.path}
+                                                                        to={sub.path}
+                                                                        onClick={() => {
+                                                                            onClose();
+                                                                            setOpenGroup(null);
+                                                                            setIsUsaOpen(false);
+                                                                        }}
+                                                                        style={{
+                                                                            color: 'var(--text-color)',
+                                                                            opacity: 0.75,
+                                                                            fontSize: '13px',
+                                                                            textDecoration: 'none',
+                                                                            padding: '3px 0 3px 16px',
+                                                                        }}
+                                                                    >
+                                                                        {sub.label}
+                                                                    </Link>
+                                                                ))}
+                                                            </motion.div>
+                                                        )}
+                                                    </AnimatePresence>
                                                 </div>
                                             </motion.div>
                                         )}

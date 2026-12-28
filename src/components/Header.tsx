@@ -47,7 +47,30 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
     const [isVisible, setIsVisible] = useState(true);
     const [inHeroView, setInHeroView] = useState(isHome);
     const [openDropdown, setOpenDropdown] = useState<'services' | 'industries' | 'locations' | null>(null);
+    const [isUsaSubmenuOpen, setIsUsaSubmenuOpen] = useState(false);
+    const navRef = useRef<HTMLElement | null>(null);
     const lastScrollYRef = useRef(0);
+
+    useEffect(() => {
+        const handleOutside = (e: MouseEvent) => {
+            if (navRef.current && !navRef.current.contains(e.target as Node)) {
+                setOpenDropdown(null);
+                setIsUsaSubmenuOpen(false);
+            }
+        };
+        const handleEsc = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setOpenDropdown(null);
+                setIsUsaSubmenuOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleOutside);
+        window.addEventListener('keydown', handleEsc);
+        return () => {
+            document.removeEventListener('mousedown', handleOutside);
+            window.removeEventListener('keydown', handleEsc);
+        };
+    }, []);
 
     const handleSectionLink = (sectionId: string) => {
         setOpenDropdown(null);
@@ -145,7 +168,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                 </div>
 
                 {/* Center: Desktop Horizontal Navigation */}
-                <nav aria-label="Primary Navigation" className="header-desktop-nav">
+                <nav ref={navRef} aria-label="Primary Navigation" className="header-desktop-nav">
                     {[
                         { label: 'Home', path: '/' },
                         { label: 'About', path: '/about' },
@@ -172,7 +195,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                             type="button"
                             className="header-nav-link"
                             aria-expanded={openDropdown === 'services'}
-                            onClick={() => handleSectionLink('services')}
+                            onClick={() => setOpenDropdown((prev) => (prev === 'services' ? null : 'services'))}
                         >
                             Services <span style={{ fontSize: '11px', marginLeft: '3px' }}>▾</span>
                         </button>
@@ -235,7 +258,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                             type="button"
                             className="header-nav-link"
                             aria-expanded={openDropdown === 'industries'}
-                            onClick={() => handleSectionLink('services')}
+                            onClick={() => setOpenDropdown((prev) => (prev === 'industries' ? null : 'industries'))}
                         >
                             Industries <span style={{ fontSize: '11px', marginLeft: '3px' }}>▾</span>
                         </button>
@@ -267,16 +290,21 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                     <div
                         className="header-nav-dropdown"
                         onMouseEnter={() => setOpenDropdown('locations')}
-                        onMouseLeave={() => setOpenDropdown(null)}
+                        onMouseLeave={() => {
+                            setOpenDropdown(null);
+                            setIsUsaSubmenuOpen(false);
+                        }}
                     >
-                        <Link
-                            to="/locations"
-                            className={`header-nav-link ${location.pathname === '/locations' ? 'is-active' : ''}`}
+                        <button
+                            type="button"
+                            className={`header-nav-link ${location.pathname === '/locations' || location.pathname.startsWith('/seo-services-in-') ? 'is-active' : ''}`}
                             aria-expanded={openDropdown === 'locations'}
-                            onClick={() => setOpenDropdown(null)}
+                            onClick={() => {
+                                setOpenDropdown((prev) => (prev === 'locations' ? null : 'locations'));
+                            }}
                         >
                             Locations <span style={{ fontSize: '11px', marginLeft: '3px' }}>▾</span>
-                        </Link>
+                        </button>
                         <AnimatePresence>
                             {openDropdown === 'locations' && (
                                 <motion.div
@@ -286,69 +314,53 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                     transition={{ duration: 0.18 }}
                                     className="header-dropdown-panel"
                                 >
-                                    <Link
-                                        to="/locations"
+                                    <button
+                                        type="button"
                                         className="header-dropdown-item"
-                                        onClick={() => setOpenDropdown(null)}
+                                        aria-expanded={isUsaSubmenuOpen}
+                                        style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                                        onClick={() => setIsUsaSubmenuOpen((prev) => !prev)}
                                     >
-                                        SEO Services in USA
-                                    </Link>
-                                    <Link
-                                        to="/seo-services-in-new-york"
-                                        className="header-dropdown-item"
-                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.85 }}
-                                        onClick={() => setOpenDropdown(null)}
-                                    >
-                                        ↳ SEO Services in New York
-                                    </Link>
-                                    <Link
-                                        to="/seo-services-in-new-jersey"
-                                        className="header-dropdown-item"
-                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.85 }}
-                                        onClick={() => setOpenDropdown(null)}
-                                    >
-                                        ↳ SEO Services in New Jersey
-                                    </Link>
-                                    <Link
-                                        to="/seo-services-in-manhattan"
-                                        className="header-dropdown-item"
-                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.85 }}
-                                        onClick={() => setOpenDropdown(null)}
-                                    >
-                                        ↳ SEO Services in Manhattan
-                                    </Link>
-                                    <Link
-                                        to="/seo-services-in-brooklyn"
-                                        className="header-dropdown-item"
-                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.85 }}
-                                        onClick={() => setOpenDropdown(null)}
-                                    >
-                                        ↳ SEO Services in Brooklyn
-                                    </Link>
-                                    <Link
-                                        to="/seo-services-in-queens"
-                                        className="header-dropdown-item"
-                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.85 }}
-                                        onClick={() => setOpenDropdown(null)}
-                                    >
-                                        ↳ SEO Services in Queens
-                                    </Link>
-                                    <Link
-                                        to="/seo-services-in-the-bronx"
-                                        className="header-dropdown-item"
-                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.85 }}
-                                        onClick={() => setOpenDropdown(null)}
-                                    >
-                                        ↳ SEO Services in The Bronx
-                                    </Link>
-                                    <Link
-                                        to="/seo-services-in-staten-island"
-                                        className="header-dropdown-item"
-                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.85 }}
-                                        onClick={() => setOpenDropdown(null)}
-                                    >
-                                        ↳ SEO Services in Staten Island
-                                    </Link>
+                                        <span>SEO Services in USA</span>
+                                        <span style={{ fontSize: '11px', color: 'var(--accent-color)' }}>
+                                            {isUsaSubmenuOpen ? '▴' : '▾'}
+                                        </span>
+                                    </button>
+                                    <AnimatePresence initial={false}>
+                                        {isUsaSubmenuOpen && (
+                                            <motion.div
+                                                initial={{ height: 0, opacity: 0 }}
+                                                animate={{ height: 'auto', opacity: 1 }}
+                                                exit={{ height: 0, opacity: 0 }}
+                                                transition={{ duration: 0.16 }}
+                                                style={{ overflow: 'hidden' }}
+                                            >
+                                                {[
+                                                    { label: '• USA SEO Overview', path: '/locations' },
+                                                    { label: '↳ SEO Services in New York', path: '/seo-services-in-new-york' },
+                                                    { label: '↳ SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
+                                                    { label: '↳ SEO Services in Manhattan', path: '/seo-services-in-manhattan' },
+                                                    { label: '↳ SEO Services in Brooklyn', path: '/seo-services-in-brooklyn' },
+                                                    { label: '↳ SEO Services in Queens', path: '/seo-services-in-queens' },
+                                                    { label: '↳ SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
+                                                    { label: '↳ SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
+                                                ].map((sub) => (
+                                                    <Link
+                                                        key={sub.path}
+                                                        to={sub.path}
+                                                        className="header-dropdown-item"
+                                                        style={{ paddingLeft: '1.5rem', fontSize: '0.84rem', opacity: 0.88 }}
+                                                        onClick={() => {
+                                                            setOpenDropdown(null);
+                                                            setIsUsaSubmenuOpen(false);
+                                                        }}
+                                                    >
+                                                        {sub.label}
+                                                    </Link>
+                                                ))}
+                                            </motion.div>
+                                        )}
+                                    </AnimatePresence>
                                 </motion.div>
                             )}
                         </AnimatePresence>
