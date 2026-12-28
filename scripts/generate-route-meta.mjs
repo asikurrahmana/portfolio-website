@@ -30,6 +30,15 @@ const routes = [
       'before and after SEO results, local SEO case study, Google Maps 3-Pack results, organic traffic growth SEO, SEO ranking proof',
     canonical: 'https://www.localseoexpertpro.com/seo-results',
   },
+  {
+    path: 'locations',
+    title: 'SEO Services in USA | Rank #1 on Google Maps & Search',
+    description:
+      'Grow organic leads with proven SEO services in USA. Rank #1 in Google Maps 3-Pack and organic search across United States cities with white-hat SEO today.',
+    keywords:
+      'SEO services in USA, local SEO services USA, SEO services in United States, best SEO company in USA, small business SEO USA, Google Business Profile optimization USA, technical SEO United States',
+    canonical: 'https://www.localseoexpertpro.com/locations',
+  },
 ];
 
 function escapeHtml(str) {
