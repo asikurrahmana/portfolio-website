@@ -377,6 +377,7 @@ const Menu: React.FC<MenuProps> = ({ isOpen, onClose }) => {
                                                                 { label: 'SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
                                                                 { label: 'SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
                                                                 { label: 'SEO Services in Texas', path: '/seo-services-in-texas' },
+                                                                { label: 'SEO Services in Jacksonville, FL', path: '/seo-services-in-jacksonville-fl' },
                                                             ].map((sub) => (
                                                                 <Link
                                                                     key={sub.path}

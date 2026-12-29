@@ -111,6 +111,15 @@ const routes = [
       'SEO services in Texas, Texas local SEO, Texas SEO company, SEO consultant in Texas, Houston SEO services, Dallas Fort Worth SEO, Austin SEO services, San Antonio local SEO, small business SEO Texas',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-texas',
   },
+  {
+    path: 'seo-services-in-jacksonville-fl',
+    title: 'SEO Services in Jacksonville FL | #1 on Maps & Search',
+    description:
+      'Grow local leads with white-hat SEO services in Jacksonville FL. Rank #1 in Google Maps 3-Pack and organic search across Duval County, Mandarin, and Beaches.',
+    keywords:
+      'SEO services Jacksonville FL, Jacksonville SEO company, Jacksonville local SEO, SEO consultant Jacksonville FL, First Coast SEO, Duval County local SEO, Mandarin SEO, Jacksonville Beach SEO',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-jacksonville-fl',
+  },
 ];
 
 function escapeHtml(str) {
