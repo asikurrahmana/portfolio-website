@@ -138,6 +138,15 @@ const routes = [
       'SEO services Philadelphia PA, Philadelphia SEO company, Philadelphia local SEO, SEO consultant Philadelphia, Center City SEO, Main Line SEO, Fishtown local SEO, Google Business Profile Philadelphia',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-philadelphia-pa',
   },
+  {
+    path: 'seo-services-in-phoenix-az',
+    title: 'SEO Services in Phoenix AZ | Rank #1 on Google Maps',
+    description:
+      'Grow local leads with white-hat SEO services in Phoenix AZ. Rank #1 in Google Maps 3-Pack and organic search across Scottsdale, Mesa, Chandler, and Tempe.',
+    keywords:
+      'SEO services Phoenix AZ, Phoenix SEO company, Phoenix local SEO, SEO consultant Phoenix, Scottsdale SEO, Mesa local SEO, Chandler SEO, Tempe SEO, Google Business Profile Phoenix',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-phoenix-az',
+  },
 ];
 
 function escapeHtml(str) {
