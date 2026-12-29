@@ -120,6 +120,15 @@ const routes = [
       'SEO services Jacksonville FL, Jacksonville SEO company, Jacksonville local SEO, SEO consultant Jacksonville FL, First Coast SEO, Duval County local SEO, Mandarin SEO, Jacksonville Beach SEO',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-jacksonville-fl',
   },
+  {
+    path: 'seo-services-in-san-diego-ca',
+    title: 'SEO Services in San Diego CA | Rank #1 on Google Maps',
+    description:
+      'Grow local leads with white-hat SEO services in San Diego CA. Rank #1 in Google Maps 3-Pack and organic search across La Jolla, North Park, and Carlsbad.',
+    keywords:
+      'SEO services San Diego CA, San Diego SEO company, San Diego local SEO, SEO consultant San Diego, La Jolla SEO, North County San Diego SEO, Carlsbad SEO, Google Business Profile San Diego',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-san-diego-ca',
+  },
 ];
 
 function escapeHtml(str) {
