@@ -384,6 +384,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenMenu, isOpen, theme, isInverted }
                                                 { label: 'SEO Services in The Bronx', path: '/seo-services-in-the-bronx' },
                                                 { label: 'SEO Services in Staten Island', path: '/seo-services-in-staten-island' },
                                                 { label: 'SEO Services in New Jersey', path: '/seo-services-in-new-jersey' },
+                                                { label: 'SEO Services in Texas', path: '/seo-services-in-texas' },
                                             ].map((sub) => (
                                                 <Link
                                                     key={sub.path}

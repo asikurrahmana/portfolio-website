@@ -102,6 +102,15 @@ const routes = [
       'SEO services Staten Island, Staten Island local SEO, Staten Island SEO company, SEO consultant Staten Island, St. George SEO, New Dorp local SEO, Tottenville SEO, Great Kills SEO',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-staten-island',
   },
+  {
+    path: 'seo-services-in-texas',
+    title: 'SEO Services in Texas | Rank #1 on Google Maps & Search',
+    description:
+      'Grow organic leads with white-hat SEO services in Texas. Rank #1 in Google Maps 3-Pack and organic search across Houston, Dallas, Austin, and San Antonio.',
+    keywords:
+      'SEO services in Texas, Texas local SEO, Texas SEO company, SEO consultant in Texas, Houston SEO services, Dallas Fort Worth SEO, Austin SEO services, San Antonio local SEO, small business SEO Texas',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-texas',
+  },
 ];
 
 function escapeHtml(str) {
