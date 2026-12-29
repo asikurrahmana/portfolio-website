@@ -129,6 +129,15 @@ const routes = [
       'SEO services San Diego CA, San Diego SEO company, San Diego local SEO, SEO consultant San Diego, La Jolla SEO, North County San Diego SEO, Carlsbad SEO, Google Business Profile San Diego',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-san-diego-ca',
   },
+  {
+    path: 'seo-services-in-philadelphia-pa',
+    title: 'SEO Services in Philadelphia PA | #1 on Maps & Search',
+    description:
+      'Grow local leads with white-hat SEO services in Philadelphia PA. Rank #1 in Google Maps 3-Pack and organic search across Center City, Fishtown, and Main Line.',
+    keywords:
+      'SEO services Philadelphia PA, Philadelphia SEO company, Philadelphia local SEO, SEO consultant Philadelphia, Center City SEO, Main Line SEO, Fishtown local SEO, Google Business Profile Philadelphia',
+    canonical: 'https://www.localseoexpertpro.com/seo-services-in-philadelphia-pa',
+  },
 ];
 
 function escapeHtml(str) {
