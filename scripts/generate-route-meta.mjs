@@ -140,11 +140,11 @@ const routes = [
   },
   {
     path: 'seo-services-in-phoenix-az',
-    title: 'SEO Services in Phoenix AZ | Rank #1 on Google Maps',
+    title: 'SEO Services in Phoenix AZ | Rank #1 on Maps & Search',
     description:
-      'Grow local leads with white-hat SEO services in Phoenix AZ. Rank #1 in Google Maps 3-Pack and organic search across Scottsdale, Mesa, Chandler, and Tempe.',
+      'Grow local leads with white-hat SEO services in Phoenix AZ. Rank #1 in Google Maps 3-Pack and organic search across Scottsdale, Mesa, Tempe, and Chandler.',
     keywords:
-      'SEO services Phoenix AZ, Phoenix SEO company, Phoenix local SEO, SEO consultant Phoenix, Scottsdale SEO, Mesa local SEO, Chandler SEO, Tempe SEO, Google Business Profile Phoenix',
+      'SEO services Phoenix AZ, Phoenix SEO company, Phoenix local SEO, SEO consultant Phoenix AZ, Scottsdale & East Valley SEO, Maricopa County local SEO, Google Business Profile optimization Phoenix, small business SEO Phoenix AZ, technical SEO Phoenix',
     canonical: 'https://www.localseoexpertpro.com/seo-services-in-phoenix-az',
   },
 ];
