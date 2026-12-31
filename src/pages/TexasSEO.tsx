@@ -94,28 +94,28 @@ const texasFaqs = [
     },
     {
         id: '02',
-        q: 'Can one Texas business rank in multiple cities across a wide metro like DFW or Houston?',
-        a: 'Yes. While your Google Business Profile anchors closest to your verified address, well-structured metro and suburb landing pages—backed by local citations and regional links—allow service-area companies to rank organically across surrounding Texas cities.',
+        q: 'Can a single Texas company win organic traffic across sprawling metros like DFW or Houston?',
+        a: 'Yes. Even though Google Maps favors proximity near your main office, dedicated metro and suburb hubs—reinforced by Texas directory citations and regional backlinks—help multi-city operators capture organic leads across neighboring communities.',
     },
     {
         id: '03',
-        q: 'How do you avoid Google penalties when targeting 15 or 20 Texas cities?',
-        a: 'We never spin or copy-paste thin city pages where only the city name changes. Each Texas city or corridor page includes unique service context, local logistics, relevant FAQs, and genuine customer proof so Google treats it as helpful content.',
+        q: 'How do you expand into 15 or 20 Texas cities without doorway-page risks?',
+        a: 'We reject thin city-swapping templates. Every Texas metro or corridor page is authored with distinct industry angles, regional logistics context, and local proof so search engines index each URL on its own merits.',
     },
     {
         id: '04',
-        q: 'Do you work with service-area contractors in Texas who do not have a retail storefront?',
-        a: 'Yes. Plumbers, roofers, HVAC technicians, movers, and remodelers operating from a shop or home base follow specific Google service-area rules. We configure your profile properly so you stay compliant and avoid suspensions.',
+        q: 'Can dispatch-only Texas contractors rank on Google Maps without a retail lobby?',
+        a: 'Definitely. Field-service teams—from roofers and HVAC crews to commercial movers—can verify cleanly as Service Area Businesses under Google guidelines without exposing a residential address.',
     },
     {
         id: '05',
-        q: 'Why choose organic Texas SEO over running Google Ads alone?',
-        a: 'Google Ads clicks in Texas metro markets keep getting costlier every summer, and traffic disappears the moment you pause your budget. White-hat SEO builds an owned organic asset that lowers your cost per booked job quarter after quarter.',
+        q: 'Why shift budget from Texas Google Ads into long-term organic SEO?',
+        a: 'Peak-season PPC auctions across Houston, Dallas, Austin, and San Antonio drain cash rapidly and stop generating calls whenever budgets pause. Organic authority creates a durable pipeline asset with falling cost per lead.',
     },
     {
         id: '06',
-        q: 'How do we track ROI from a Texas SEO campaign?',
-        a: 'Every campaign includes GA4 conversion tracking for quote forms and click-to-call taps, monthly Google Business Profile call and direction insights, and clear ranking reports across your priority Texas metros.',
+        q: 'How is return on investment measured for statewide Texas SEO?',
+        a: 'Monthly reporting connects Search Console growth with tracked phone calls, quote requests, and metro-level Map Pack rankings across your priority Texas service areas.',
     },
 ];
 

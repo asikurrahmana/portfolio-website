@@ -113,33 +113,33 @@ const phillyRolloutPhases = [
 const phillyFaqs = [
     {
         id: '01',
-        q: 'How long do SEO services in Philadelphia, PA take to bring more calls?',
-        a: 'Most Philadelphia businesses see early Google Maps visibility and call growth within 30 to 60 days after Google Business Profile tuning and citation cleanup. Competitive Page-1 organic rankings across Center City, Fishtown, or the Main Line typically build steadily over 90 to 120 days.',
+        q: 'How soon do Greater Philadelphia businesses notice momentum from local SEO?',
+        a: 'Once technical crawl errors are cleared and your Philadelphia Google Business Profile is aligned, Map Pack impressions and phone actions typically climb within the first 45 to 60 days, while broader Center City and Main Line rankings mature over three to six months.',
     },
     {
         id: '02',
-        q: 'Can one Philadelphia business rank in both Center City and the Main Line suburbs?',
-        a: 'Yes. While your Google Business Profile anchors closest to your verified address, structured Main Line and suburban service pages—supported by local reviews and regional links—allow service-area companies to rank organically across Greater Philadelphia.',
+        q: 'Is it realistic to rank across both Center City and Main Line suburbs?',
+        a: 'Yes—though proximity rules mean your Map Pack listing performs strongest near your physical Philly office. Reaching Ardmore, Bryn Mawr, and King of Prussia organically depends on building dedicated suburban corridor pages and earning Pennsylvania authority links.',
     },
     {
         id: '03',
-        q: 'How do you avoid Google penalties when targeting multiple Philly neighborhoods?',
-        a: 'We never publish cookie-cutter templates with only the neighborhood name swapped. Every regional page includes unique service details, local homeowner context, and relevant FAQs so Google treats it as helpful content.',
+        q: 'How do you keep multi-neighborhood Philly pages compliant with Google quality updates?',
+        a: 'We write each corridor hub from scratch around real local buyer needs—covering rowhome renovation quirks in South Philly or commercial expectations in Center City—so no two URLs share boilerplate copy.',
     },
     {
         id: '04',
-        q: 'Do you work with service-area contractors in Philadelphia without a storefront?',
-        a: 'Yes. Contractors, movers, and home-service crews operating from a shop or home office follow specific Google service-area rules. We configure your profile cleanly to avoid suspensions.',
+        q: 'Can Philadelphia trades and service fleets rank without a walk-in retail office?',
+        a: 'Yes. Dispatch-based contractors, roofers, and remodelers operating out of a shop or private office can configure Google Business Profile as a compliant Service Area Business targeting Montgomery, Bucks, and Delaware Counties.',
     },
     {
         id: '05',
-        q: 'Why invest in Philadelphia local SEO instead of running Google Ads alone?',
-        a: 'Greater Philly ad clicks in legal, medical, and home-service categories keep getting costlier, and calls stop the moment you pause your budget. Organic SEO builds an owned asset that lowers your cost per lead quarter after quarter.',
+        q: 'What makes local SEO a smarter bet than relying purely on Philly PPC campaigns?',
+        a: 'Legal, healthcare, and contractor ad auctions across Southeastern Pennsylvania grow more expensive each year, and lead flow stops whenever campaigns pause. Organic search builds permanent equity on your domain.',
     },
     {
         id: '06',
-        q: 'How do we measure ROI from a Philadelphia SEO campaign?',
-        a: 'We wire GA4 conversion tracking on quote forms and click-to-call taps, monitor Google Business Profile call and direction insights, and report ranking progress across your priority Greater Philadelphia zip codes every month.',
+        q: 'How do we verify lead growth from a Philadelphia SEO investment?',
+        a: 'Monthly reporting pairs Search Console non-branded traffic with tracked phone calls, quote form completions, and geo-grid ranking snapshots across your priority Philadelphia neighborhoods.',
     },
 ];
 

@@ -113,33 +113,33 @@ const sanDiegoNinetyDaySprint = [
 const sanDiegoFaqs = [
     {
         id: '01',
-        q: 'How long do SEO services in San Diego, CA take to generate more calls?',
-        a: 'Most San Diego businesses see early Google Maps visibility and call growth within 30 to 60 days after Google Business Profile tuning and citation cleanup. Competitive Page-1 organic rankings across La Jolla, North Park, or Carlsbad typically build steadily over 90 to 120 days.',
+        q: 'What timeline should San Diego companies expect for Google Maps and organic gains?',
+        a: 'In Southern California, cleaning up Google Business Profile categories and coastal citations usually lifts Map Pack impressions within four to eight weeks. Stronger organic movement for competitive terms across La Jolla, Pacific Beach, and Carlsbad generally compounds between months three and five.',
     },
     {
         id: '02',
-        q: 'Can one San Diego company rank in both Downtown and North County?',
-        a: 'Yes. While your Google Business Profile anchors closest to your verified address, structured North County and Central San Diego service pages—supported by local reviews and regional links—allow service-area companies to rank organically across the county.',
+        q: 'How can a San Diego business win searches in both Downtown and North County?',
+        a: 'Map Pack rankings cluster tightly around your verified street address, so reaching Carlsbad, Encinitas, or Poway organically requires dedicated North County landing pages, local project proof, and regional California backlinks.',
     },
     {
         id: '03',
-        q: 'How do you prevent Google penalties when targeting multiple San Diego neighborhoods?',
-        a: 'We never publish cookie-cutter templates with only the neighborhood name swapped. Every regional page includes unique service details, local customer context, and relevant FAQs so Google treats it as helpful content.',
+        q: 'Will creating separate pages for La Jolla, North Park, and Chula Vista hurt our site?',
+        a: 'Only if those pages repeat identical text. When each Southern California neighborhood hub explains real local demand, landmarks, and service specifics in original prose, Google rewards every URL cleanly.',
     },
     {
         id: '04',
-        q: 'Do you work with service-area contractors in San Diego without a retail storefront?',
-        a: 'Yes. Contractors, movers, and home-service crews operating from a warehouse or home office follow specific Google service-area rules. We configure your profile cleanly to avoid suspensions.',
+        q: 'Can mobile trades and home-service fleets in San Diego rank without a public showroom?',
+        a: 'Absolutely. Mobile dispatch teams—such as solar installers, plumbers, and movers—can hide their residential or shop address inside Google Business Profile while targeting approved San Diego County service areas.',
     },
     {
         id: '05',
-        q: 'Why invest in San Diego local SEO instead of running Google Ads alone?',
-        a: 'Southern California ad clicks in legal, solar, medical, and home trades can easily exceed $40 to $85+ per click, and calls stop the moment you pause your budget. Organic SEO builds an owned asset that lowers your cost per lead quarter after quarter.',
+        q: 'How does organic search compare against Southern California PPC costs?',
+        a: 'Paid clicks for San Diego legal, dental, and solar terms regularly spike past $50 to $90 each, and phone calls vanish as soon as ad spend stops. Organic visibility builds lasting domain equity that reduces acquisition costs over time.',
     },
     {
         id: '06',
-        q: 'How do we measure ROI from a San Diego SEO campaign?',
-        a: 'We wire GA4 conversion tracking on quote forms and click-to-call taps, monitor Google Business Profile call and direction insights, and report ranking gains across your priority San Diego County zip codes every month.',
+        q: 'How will we verify that San Diego SEO is bringing real inquiries?',
+        a: 'Every monthly report connects Google Search Console query data with UTM-tagged GBP call counts, form submissions, and ZIP-code rank tracking across your highest-margin San Diego County markets.',
     },
 ];
 

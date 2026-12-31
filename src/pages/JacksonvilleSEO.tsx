@@ -103,33 +103,33 @@ const jaxVsAds = [
 const jaxFaqs = [
     {
         id: '01',
-        q: 'How long do SEO services in Jacksonville, FL take to bring more calls?',
-        a: 'Most Jacksonville businesses see early Google Maps visibility and call growth within 30 to 60 days after Google Business Profile tuning and citation cleanup. Competitive Page-1 organic rankings across Duval County, Mandarin, and the Beaches typically build steadily over 90 to 120 days.',
+        q: 'When do Jacksonville companies start seeing more calls from local SEO?',
+        a: 'After fixing Florida directory mismatches and tuning your Google Business Profile categories, Duval County call and direction clicks usually rise within four to eight weeks, while competitive First Coast organic keywords build over three to six months.',
     },
     {
         id: '02',
-        q: 'Why is ranking across all of Jacksonville harder than in smaller cities?',
-        a: 'Jacksonville is the largest city by land area in the continental United States. A single Google Business Profile address naturally ranks strongest nearby, so reaching Southside, Mandarin, and Jacksonville Beach requires structured service-area pages, local reviews, and regional authority.',
+        q: 'Why does ranking across all of Jacksonville require a different strategy?',
+        a: 'Because Jacksonville covers over 840 square miles, a single office location cannot rely on proximity alone to reach Mandarin, Southside, and the Beaches. Distinct corridor pages and regional Northeast Florida links bridge that geographic gap.',
     },
     {
         id: '03',
-        q: 'Do you create separate pages for Jacksonville Beach, Mandarin, and Orange Park?',
-        a: 'Yes—when your team genuinely serves those areas and each page offers unique, helpful local details. We never publish repetitive doorway templates with only the neighborhood name swapped.',
+        q: 'Should we build separate pages for Jacksonville Beach, Mandarin, and Orange Park?',
+        a: 'When your crew actively works in those communities, yes—provided each page delivers genuinely useful neighborhood context rather than swapped city names.',
     },
     {
         id: '04',
-        q: 'Can you optimize a Jacksonville service-area business without a walk-in storefront?',
-        a: 'Yes. Contractors, movers, and home-service crews operating from a shop or home office follow specific Google service-area rules. We configure your profile cleanly to avoid suspensions.',
+        q: 'Can field-service contractors in Jacksonville rank without a public storefront?',
+        a: 'Certainly. Mobile trades like HVAC, roofing, and plumbing can operate as verified Service Area Businesses in Google Business Profile, keeping home addresses private while ranking across Duval and St. Johns Counties.',
     },
     {
         id: '05',
-        q: 'Why invest in Jacksonville local SEO instead of relying only on Google Ads?',
-        a: 'Duval County ad clicks in trades, legal, and medical niches keep getting costlier, and leads stop the moment you pause your budget. Organic SEO builds a permanent asset that lowers your cost per booked job over time.',
+        q: 'How does First Coast local SEO compare to buying Google Ads every month?',
+        a: 'Paid search clicks in Jacksonville’s legal, medical, and home-service auctions climb steadily and stop delivering the instant you pause spend. Organic search earns compounding traffic that lowers blended lead costs.',
     },
     {
         id: '06',
-        q: 'How do we track ROI from Jacksonville SEO services?',
-        a: 'We set up GA4 conversion tracking for quote forms and click-to-call taps, monitor Google Business Profile call and direction insights, and report ranking progress across your priority First Coast zip codes every month.',
+        q: 'What metrics prove that Jacksonville SEO is generating real business?',
+        a: 'We track quote-form submissions, tap-to-call clicks, Google Business Profile phone actions, and 7x7 geo-grid Map Pack positions across your target Duval County ZIP codes.',
     },
 ];
 
