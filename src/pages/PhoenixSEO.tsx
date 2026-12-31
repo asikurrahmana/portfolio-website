@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import Footer from '../sections/Footer';
 import {
   ArrowRight,
   Award,
@@ -244,7 +245,7 @@ const PhoenixSEO: React.FC<PhoenixSEOProps> = ({ theme = 'dark' }) => {
 
   return (
     <div
-      className={`min-h-screen pt-24 pb-20 transition-colors duration-300 ${
+      className={`loc-page min-h-screen pt-24 pb-20 transition-colors duration-300 ${
         isDark ? 'bg-[#1a1311] text-stone-100' : 'bg-stone-50 text-stone-900'
       }`}
     >
@@ -695,6 +696,7 @@ const PhoenixSEO: React.FC<PhoenixSEOProps> = ({ theme = 'dark' }) => {
           </div>
         </div>
       </section>
+      <Footer theme={theme} />
     </div>
   );
 };

@@ -1,0 +1,335 @@
+/* Mobile-first responsive layout & theme system for Location SEO Pages */
+.loc-page {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  width: 100%;
+  padding-top: calc(var(--header-height) + 24px);
+  overflow-x: hidden;
+  font-family: var(--font-primary);
+}
+
+.loc-page section {
+  width: 100%;
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  box-sizing: border-box;
+}
+
+.loc-page .max-w-6xl,
+.loc-page .max-w-5xl,
+.loc-page .max-w-4xl,
+.loc-page .max-w-3xl,
+.loc-page .max-w-2xl {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 4vw, 32px);
+  padding-right: clamp(16px, 4vw, 32px);
+  box-sizing: border-box;
+}
+
+.loc-page .max-w-6xl { max-width: 1200px; }
+.loc-page .max-w-5xl { max-width: 1040px; }
+.loc-page .max-w-4xl { max-width: 896px; }
+.loc-page .max-w-3xl { max-width: 768px; padding-left: 0; padding-right: 0; }
+.loc-page .max-w-2xl { max-width: 672px; padding-left: 0; padding-right: 0; }
+
+.loc-page .mx-auto { margin-left: auto; margin-right: auto; }
+.loc-page .text-center { text-align: center; }
+.loc-page .text-left { text-align: left; }
+
+/* Typography */
+.loc-page h1 {
+  font-size: clamp(1.85rem, 4.2vw, 3.05rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+  margin: 0 0 1.25rem 0;
+}
+
+.loc-page h2 {
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text-color);
+  margin: 0 0 1rem 0;
+}
+
+.loc-page h3 {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-color);
+  margin: 0 0 0.5rem 0;
+}
+
+.loc-page p {
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  line-height: 1.72;
+  color: rgba(var(--text-color-rgb), 0.84);
+  margin: 0 0 1rem 0;
+}
+
+.loc-page ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.loc-page li {
+  line-height: 1.65;
+  color: rgba(var(--text-color-rgb), 0.85);
+}
+
+.loc-page img,
+.loc-page svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Grid System (Mobile-first) */
+.loc-page .grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.loc-page .grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.loc-page .grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 520px) {
+  .loc-page .grid-cols-2,
+  .loc-page .grid-cols-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 640px) {
+  .loc-page .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loc-page .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .loc-page .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .loc-page .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .loc-page .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .loc-page .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .loc-page .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .loc-page .lg\:col-span-5 { grid-column: span 5 / span 5; }
+  .loc-page .lg\:col-span-6 { grid-column: span 6 / span 6; }
+  .loc-page .lg\:col-span-7 { grid-column: span 7 / span 7; }
+}
+
+/* Flex & Alignment */
+.loc-page .flex { display: flex; }
+.loc-page .inline-flex { display: inline-flex; }
+.loc-page .inline-block { display: inline-block; }
+.loc-page .flex-wrap { flex-wrap: wrap; }
+.loc-page .items-center { align-items: center; }
+.loc-page .items-start { align-items: flex-start; }
+.loc-page .justify-between { justify-content: space-between; }
+.loc-page .justify-center { justify-content: center; }
+.loc-page .shrink-0 { flex-shrink: 0; }
+.loc-page .gap-1\.5 { gap: 0.375rem; }
+.loc-page .gap-2 { gap: 0.5rem; }
+.loc-page .gap-2\.5 { gap: 0.625rem; }
+.loc-page .gap-3 { gap: 0.75rem; }
+.loc-page .gap-4 { gap: 1rem; }
+.loc-page .gap-6 { gap: 1.5rem; }
+.loc-page .gap-8 { gap: 2rem; }
+.loc-page .gap-10 { gap: clamp(1.5rem, 3vw, 2.5rem); }
+
+/* Spacing */
+.loc-page .space-y-2 > * + * { margin-top: 0.5rem; }
+.loc-page .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+.loc-page .space-y-3 > * + * { margin-top: 0.75rem; }
+.loc-page .space-y-4 > * + * { margin-top: 1rem; }
+.loc-page .space-y-5 > * + * { margin-top: 1.25rem; }
+.loc-page .space-y-6 > * + * { margin-top: 1.5rem; }
+.loc-page .space-y-12 > * + * { margin-top: 2.5rem; }
+
+.loc-page .p-3 { padding: 0.75rem; }
+.loc-page .p-3\.5 { padding: 0.875rem; }
+.loc-page .p-4 { padding: 1rem; }
+.loc-page .p-5 { padding: 1.25rem; }
+.loc-page .p-6 { padding: clamp(1.15rem, 2.5vw, 1.5rem); }
+.loc-page .p-8 { padding: clamp(1.35rem, 3.5vw, 2.25rem); }
+.loc-page .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.loc-page .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.loc-page .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+.loc-page .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+.loc-page .px-6 { padding-left: 1.35rem; padding-right: 1.35rem; }
+.loc-page .px-7 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.loc-page .py-3\.5 { padding-top: 0.85rem; padding-bottom: 0.85rem; }
+.loc-page .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.loc-page .pb-5 { padding-bottom: 1.25rem; }
+.loc-page .mb-1 { margin-bottom: 0.25rem; }
+.loc-page .mb-1\.5 { margin-bottom: 0.375rem; }
+.loc-page .mb-2 { margin-bottom: 0.5rem; }
+.loc-page .mb-3 { margin-bottom: 0.75rem; }
+.loc-page .mb-4 { margin-bottom: 1rem; }
+.loc-page .mb-5 { margin-bottom: 1.25rem; }
+.loc-page .mb-6 { margin-bottom: 1.5rem; }
+.loc-page .mb-8 { margin-bottom: 2rem; }
+.loc-page .mb-10 { margin-bottom: 2.25rem; }
+.loc-page .mb-12 { margin-bottom: 2.75rem; }
+.loc-page .mb-14 { margin-bottom: 3rem; }
+.loc-page .mt-1 { margin-top: 0.25rem; }
+.loc-page .mt-3 { margin-top: 0.75rem; }
+
+/* Cards, Borders & Surfaces */
+.loc-page .rounded-lg { border-radius: 0.5rem; }
+.loc-page .rounded-xl { border-radius: 0.75rem; }
+.loc-page .rounded-2xl { border-radius: 1rem; }
+.loc-page .rounded-3xl { border-radius: 1.25rem; }
+.loc-page .rounded-full { border-radius: 9999px; }
+.loc-page .overflow-hidden { overflow: hidden; }
+.loc-page .w-full { width: 100%; }
+
+.loc-page .border {
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+}
+
+.loc-page .border-y {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background-color: rgba(var(--text-color-rgb), 0.025);
+}
+
+.loc-page .border-t {
+  border-top: 1px solid var(--border-color);
+}
+
+/* Badges & Accent Labels */
+.loc-page .rounded-full.border {
+  background-color: rgba(230, 59, 0, 0.12);
+  border-color: rgba(230, 59, 0, 0.35);
+  color: var(--accent-color);
+}
+
+.loc-page .text-xs { font-size: 0.78rem; line-height: 1.4; }
+.loc-page .text-sm { font-size: 0.92rem; line-height: 1.65; }
+.loc-page .text-base { font-size: 1rem; line-height: 1.7; }
+.loc-page .text-lg { font-size: 1.125rem; line-height: 1.5; }
+.loc-page .text-xl { font-size: 1.25rem; line-height: 1.35; }
+.loc-page .font-semibold { font-weight: 600; }
+.loc-page .font-bold { font-weight: 700; }
+.loc-page .font-extrabold { font-weight: 800; }
+.loc-page .uppercase { text-transform: uppercase; }
+.loc-page .tracking-wider { letter-spacing: 0.08em; }
+
+/* Accent text colors */
+.loc-page .text-orange-400,
+.loc-page .text-blue-400,
+.loc-page .text-emerald-400,
+.loc-page .text-amber-400,
+.loc-page .text-violet-400,
+.loc-page .text-cyan-400,
+.loc-page .text-lime-400,
+.loc-page .text-rose-400 {
+  color: var(--accent-color);
+}
+
+.loc-page .text-red-400 { color: #ef4444; }
+
+/* Buttons & Links */
+.loc-page a {
+  text-decoration: none;
+}
+
+.loc-page a.inline-flex {
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.loc-page a.inline-flex:hover {
+  transform: translateY(-1px);
+}
+
+.loc-page .bg-orange-500,
+.loc-page .bg-blue-600,
+.loc-page .bg-emerald-600,
+.loc-page .bg-amber-500,
+.loc-page .bg-violet-600,
+.loc-page .bg-cyan-500,
+.loc-page .bg-lime-500,
+.loc-page .bg-rose-500 {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.loc-page a.border {
+  background-color: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+/* Bottom Gradient CTA Card */
+.loc-page .bg-gradient-to-br {
+  background: linear-gradient(135deg, var(--accent-color) 0%, #b82d00 100%);
+  color: #ffffff;
+  border: none;
+}
+
+.loc-page .bg-gradient-to-br h2,
+.loc-page .bg-gradient-to-br p {
+  color: #ffffff;
+}
+
+.loc-page .bg-gradient-to-br p {
+  opacity: 0.92;
+}
+
+.loc-page .bg-gradient-to-br .bg-white,
+.loc-page .bg-gradient-to-br .bg-zinc-950,
+.loc-page .bg-gradient-to-br .bg-slate-950,
+.loc-page .bg-gradient-to-br .bg-stone-950 {
+  background-color: #ffffff;
+  color: #111111;
+}
+
+/* FAQ Accordion Button */
+.loc-page button {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  width: 100%;
+}
+
+/* Icon Sizing */
+.loc-page .w-3\.5 { width: 0.875rem; height: 0.875rem; }
+.loc-page .w-4 { width: 1rem; height: 1rem; }
+.loc-page .w-5 { width: 1.25rem; height: 1.25rem; }
+.loc-page .w-6 { width: 1.5rem; height: 1.5rem; }
+.loc-page .w-7 { width: 1.75rem; height: 1.75rem; }
+.loc-page .w-10 { width: 2.5rem; height: 2.5rem; }
+
+/* Dark inner tiles inside SVG/metric cards */
+.loc-page .bg-\[\#1a1311\],
+.loc-page .bg-\[\#121417\],
+.loc-page .bg-\[\#0b0d12\],
+.loc-page .bg-\[\#121016\],
+.loc-page .bg-\[\#0e1418\],
+.loc-page .bg-\[\#111311\],
+.loc-page .bg-\[\#0f1318\],
+.loc-page .bg-slate-900\/90 {
+  background-color: rgba(var(--text-color-rgb), 0.04);
+}

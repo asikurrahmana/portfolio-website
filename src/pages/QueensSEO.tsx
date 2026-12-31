@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import Footer from '../sections/Footer';
 import {
   ArrowRight,
   Bot,
@@ -148,7 +149,7 @@ const QueensSEO: React.FC<QueensSEOProps> = ({ theme = 'dark' }) => {
   };
 
   return (
-    <div className={`min-h-screen pt-24 pb-20 transition-colors duration-300 ${isDark ? 'bg-[#0e1418] text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
+    <div className={`loc-page min-h-screen pt-24 pb-20 transition-colors duration-300 ${isDark ? 'bg-[#0e1418] text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
@@ -508,6 +509,7 @@ const QueensSEO: React.FC<QueensSEOProps> = ({ theme = 'dark' }) => {
           </div>
         </div>
       </section>
+      <Footer theme={theme} />
     </div>
   );
 };
