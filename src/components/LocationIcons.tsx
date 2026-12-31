@@ -6,9 +6,22 @@ interface IconProps {
 
 const makeIcon =
   (paths: React.ReactNode): React.FC<IconProps> =>
-  ({ className = 'w-5 h-5' }) =>
-    (
+  ({ className = 'w-5 h-5' }) => {
+    const size = className.includes('w-3.5')
+      ? 14
+      : className.includes('w-4')
+        ? 16
+        : className.includes('w-6')
+          ? 24
+          : className.includes('w-7')
+            ? 28
+            : className.includes('w-10')
+              ? 36
+              : 20;
+    return (
       <svg
+        width={size}
+        height={size}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -16,11 +29,13 @@ const makeIcon =
         strokeLinecap="round"
         strokeLinejoin="round"
         className={className}
+        style={{ flexShrink: 0, display: 'inline-block' }}
         aria-hidden="true"
       >
         {paths}
       </svg>
     );
+  };
 
 export const ArrowRight = makeIcon(
   <>
