@@ -28,7 +28,7 @@ const Footer: React.FC<FooterProps> = () => {
             opacity: 1,
             transition: {
                 duration: 0.8,
-                ease: [0.16, 1, 0.3, 1] as any
+                ease: [0.16, 1, 0.3, 1] as const
             }
         }
     };
@@ -72,7 +72,7 @@ const Footer: React.FC<FooterProps> = () => {
                 className="footer-watermark"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 0.03 }}
-                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] as any }}
+                transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] as const }}
                 viewport={{ once: false, amount: 0.2 }}
                 style={{
                     fontWeight: 900,

@@ -126,7 +126,7 @@ const PhoenixSEO: React.FC<PhoenixSEOProps> = ({ theme = 'dark' }) => {
     },
     {
       name: 'Law Firms & Legal Practices',
-      note: 'Rank for high-value personal injury, family law, and business litigation terms in Downtown Phoenix and Scottsdale without burning \$80+ per ad click.',
+      note: 'Rank for high-value personal injury, family law, and business litigation terms in Downtown Phoenix and Scottsdale without burning $80+ per ad click.',
     },
     {
       name: 'Dental, MedSpa & Healthcare Clinics',

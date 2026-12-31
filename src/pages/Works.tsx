@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { projects } from '../data/projects';
 import HoverButton from '../components/HoverButton';
@@ -27,9 +27,11 @@ const Works: React.FC<{ theme: 'light' | 'dark' }> = ({ theme }) => {
     }, [filteredProjects, currentPage]);
 
     // Reset page when filter changes
-    useEffect(() => {
+    const [prevFilter, setPrevFilter] = useState(activeFilter);
+    if (activeFilter !== prevFilter) {
+        setPrevFilter(activeFilter);
         setCurrentPage(1);
-    }, [activeFilter]);
+    }
 
     // Scroll to top on page change
     const handlePageChange = (page: number) => {

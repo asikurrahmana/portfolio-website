@@ -1,7 +1,7 @@
-import { Config, Context } from "@netlify/functions";
+import { Config } from "@netlify/functions";
 import nodemailer from 'nodemailer';
 
-export default async (req: Request, context: Context) => {
+export default async (req: Request) => {
     // ─── CORS HANDLING ───────────────────────────────────────────────────────
     // Netlify Functions handle OPTIONS and CORS slightly differently if using redirects,
     // but we'll include headers for direct calls.
@@ -22,7 +22,7 @@ export default async (req: Request, context: Context) => {
     let body;
     try {
         body = await req.json();
-    } catch (e) {
+    } catch {
         return new Response(JSON.stringify({ error: 'Invalid JSON' }), { status: 400, headers: { ...headers, 'Content-Type': 'application/json' } });
     }
 
@@ -172,9 +172,10 @@ export default async (req: Request, context: Context) => {
         ]);
 
         return new Response(JSON.stringify({ success: true }), { status: 200, headers: { ...headers, 'Content-Type': 'application/json' } });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Mail Error:', error);
-        return new Response(JSON.stringify({ error: 'Failed to send transmission', details: error?.message || error }), { status: 500, headers: { ...headers, 'Content-Type': 'application/json' } });
+        const details = error instanceof Error ? error.message : String(error);
+        return new Response(JSON.stringify({ error: 'Failed to send transmission', details }), { status: 500, headers: { ...headers, 'Content-Type': 'application/json' } });
     }
 };
 

@@ -172,7 +172,7 @@ app.post('/api/contact', async (req, res) => {
         ]);
 
         res.status(200).json({ success: true });
-    } catch (error: any) {
+    } catch (error) {
         console.error('Mail Error:', error);
         res.status(500).json({ error: 'Failed to send transmission', details: error?.message || error });
     }

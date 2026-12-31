@@ -10,10 +10,9 @@ interface ProjectCardProps {
 const ProjectCard: React.FC<ProjectCardProps> = memo(({ project, index }) => {
     const [hovered, setHovered] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
-    const [isMobile, setIsMobile] = useState(false);
+    const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 768 : false));
 
     useEffect(() => {
-        setIsMobile(window.innerWidth < 768);
         const handleResize = () => setIsMobile(window.innerWidth < 768);
         window.addEventListener('resize', handleResize);
         return () => window.removeEventListener('resize', handleResize);

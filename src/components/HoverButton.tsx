@@ -109,7 +109,7 @@ const HoverButton: React.FC<HoverButtonProps> = ({
                     willChange: 'clip-path',
                     '--x': `${hoverPos.x}px`,
                     '--y': `${hoverPos.y}px`
-                } as any}
+                } as React.CSSProperties}
             >
                 <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>{children}</span>
             </motion.div>

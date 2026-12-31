@@ -187,7 +187,12 @@ const StatCounter = ({ value, label, index }: { value: string, label: string, in
 };
 
 interface ProcessCardProps {
-    step: any;
+    step: {
+        id: string;
+        title: string;
+        desc: string;
+        icon: React.ReactNode;
+    };
 }
 
 const ProcessCard: React.FC<ProcessCardProps> = ({ step }) => {
@@ -288,7 +293,7 @@ const ProcessCard: React.FC<ProcessCardProps> = ({ step }) => {
                     flexDirection: 'column',
                     '--x': `${hoverPos.x}px`,
                     '--y': `${hoverPos.y}px`
-                } as any}
+                } as React.CSSProperties}
             >
                 <div style={{ height: 'calc(12px + 1.5rem + 42px)', marginBottom: '2.5rem' }} />
                 {textContent('var(--bg-color)')}
@@ -313,19 +318,19 @@ const AnimatedHeading = ({ text }: { text: string }) => {
             opacity: 1,
             y: 0,
             transition: {
-                type: "spring",
+                type: "spring" as const,
                 damping: 25,
                 stiffness: 100,
-            } as any,
+            },
         },
         hidden: {
             opacity: 0,
             y: 50,
             transition: {
-                type: "spring",
+                type: "spring" as const,
                 damping: 25,
                 stiffness: 100,
-            } as any,
+            },
         },
     };
 
@@ -395,7 +400,7 @@ const About: React.FC<AboutProps> = ({ showMethodology = true, showStats = true 
             opacity: 1,
             transition: {
                 duration: 0.8,
-                ease: [0.16, 1, 0.3, 1] as any
+                ease: [0.16, 1, 0.3, 1] as const
             }
         }
     };

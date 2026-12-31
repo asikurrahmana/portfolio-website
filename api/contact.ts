@@ -168,8 +168,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         ]);
 
         return res.status(200).json({ success: true });
-    } catch (error: any) {
+    } catch (error: unknown) {
         console.error('Mail Error:', error);
-        return res.status(500).json({ error: 'Failed to send transmission', details: error?.message || error });
+        const details = error instanceof Error ? error.message : String(error);
+        return res.status(500).json({ error: 'Failed to send transmission', details });
     }
 }
