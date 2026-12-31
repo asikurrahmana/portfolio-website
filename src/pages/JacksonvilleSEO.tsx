@@ -103,33 +103,33 @@ const jaxVsAds = [
 const jaxFaqs = [
     {
         id: '01',
-        q: 'How long do SEO services in Jacksonville, FL take to bring more calls?',
-        a: 'Most Jacksonville businesses see early Google Maps visibility and call growth within 30 to 60 days after Google Business Profile tuning and citation cleanup. Competitive Page-1 organic rankings across Duval County, Mandarin, and the Beaches typically build steadily over 90 to 120 days.',
+        q: 'How soon do First Coast businesses see call growth from Jacksonville SEO?',
+        a: 'Early Map Pack momentum—especially around your primary Duval County office—frequently appears within four to eight weeks once GBP categories and directory citations are corrected. Broader page-one organic rankings across Mandarin, Southside, and the Beaches typically build over months three through five.',
     },
     {
         id: '02',
-        q: 'Why is ranking across all of Jacksonville harder than in smaller cities?',
-        a: 'Jacksonville is the largest city by land area in the continental United States. A single Google Business Profile address naturally ranks strongest nearby, so reaching Southside, Mandarin, and Jacksonville Beach requires structured service-area pages, local reviews, and regional authority.',
+        q: 'Why does ranking across all of Jacksonville require a different playbook than smaller Florida towns?',
+        a: 'Because Jacksonville covers over 840 square miles, Google Maps proximity drops off quickly across the St. Johns River bridges. Reaching San Marco, Orange Park, and Ponte Vedra requires dedicated corridor hubs, localized customer reviews, and regional First Coast backlinks.',
     },
     {
         id: '03',
-        q: 'Do you create separate pages for Jacksonville Beach, Mandarin, and Orange Park?',
-        a: 'Yes—when your team genuinely serves those areas and each page offers unique, helpful local details. We never publish repetitive doorway templates with only the neighborhood name swapped.',
+        q: 'Should we publish separate pages for Jacksonville Beach, Mandarin, and Riverside?',
+        a: 'Only when your crews actively serve those neighborhoods and each page delivers original project context, local FAQs, and distinct service details. Thin city-swapped pages get filtered out by Google.',
     },
     {
         id: '04',
-        q: 'Can you optimize a Jacksonville service-area business without a walk-in storefront?',
-        a: 'Yes. Mobile crews, HVAC technicians, and movers dispatching from a home office or warehouse must follow strict Google service-area verification guidelines. We hide street addresses where required and structure Duval County coverage cleanly so your profile stays compliant.',
+        q: 'How do you set up Google Business Profiles for mobile Jacksonville contractors?',
+        a: 'For plumbers, roofers, and movers dispatching from a warehouse or residential address, we hide the street address per Google guidelines, define compliant Duval and St. Johns County service areas, and verify documentation cleanly.',
     },
     {
         id: '05',
-        q: 'Why invest in Jacksonville local SEO instead of relying only on Google Ads?',
-        a: 'Paid search clicks across Duval County trades, medical clinics, and law firms keep getting pricier, and phone calls vanish as soon as campaigns are paused. Search engine optimization creates lasting First Coast rankings that compound your return over time.',
+        q: 'How does Jacksonville local SEO compare to buying Google Ads or Angi leads?',
+        a: 'Paid clicks and shared lead platforms force you to bid repeatedly for the same customer. Search engine optimization creates lasting organic real estate on your own website that keeps generating exclusive First Coast calls long after ad budgets pause.',
     },
     {
         id: '06',
-        q: 'How do we track ROI from Jacksonville SEO services?',
-        a: 'We set up GA4 conversion tracking for quote forms and click-to-call taps, monitor Google Business Profile call and direction insights, and report ranking progress across your priority First Coast zip codes every month.',
+        q: 'What reporting metrics prove Jacksonville SEO is working?',
+        a: 'Monthly reports tie Search Console non-branded impressions directly to click-to-call events, quote form submissions, and 7x7 geo-grid Map Pack rankings across your target Duval County ZIP codes.',
     },
 ];
 
@@ -820,8 +820,11 @@ const JacksonvilleSEO: React.FC<JacksonvilleSEOProps> = ({ theme }) => {
                             <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
                                 Every action is tracked against real phone calls, direction requests, and qualified quote submissions—giving your Jacksonville business a measurable, compounding return on investment.
                             </p>
-                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
                                 Whether you operate a single clinic in San Marco, a home-service fleet covering Mandarin and Southside, or a multi-location brand stretching out to Ponte Vedra and Amelia Island, consistent First Coast SEO builds lasting organic authority that outlasts paid ad budgets.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                By uniting clean technical Core Web Vitals, Duval County citation hygiene, and AI-ready structured schema, your Jacksonville website turns local intent into steady phone calls and booked estimates year-round.
                             </p>
                         </div>
 

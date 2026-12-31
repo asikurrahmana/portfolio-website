@@ -90,22 +90,22 @@ const phillyRolloutPhases = [
     },
     {
         phase: 'DAYS 31–60',
-        heading: 'Service Page Rewrites, Schema & Review Velocity',
+        heading: 'Corridor Copywriting, Schema Graphs & Review Momentum',
         bullets: [
-            'Rewriting core service pages around natural Philadelphia buyer intent',
-            'Publishing distinct Center City, Fishtown, South Philly, and Main Line pages',
-            'Deploying LocalBusiness, Service, and FAQPage JSON-LD structured data',
-            'Launching a simple post-job review workflow for steady 5-star velocity',
+            'Writing authoritative service pages tailored to Greater Philadelphia decision-makers',
+            'Building separate Center City, Fishtown, South Philly, and Main Line resource hubs',
+            'Implementing validated LocalBusiness, Service, and FAQPage structured markup',
+            'Activating ethical post-completion review workflows to grow 5-star local proof',
         ],
     },
     {
         phase: 'DAYS 61–90+',
-        heading: 'Pennsylvania Authority Links & Map Pack Expansion',
+        heading: 'Pennsylvania Digital PR & Suburban Map Expansion',
         bullets: [
-            'Earning white-hat links from Greater Philadelphia chambers, local media, and partners',
-            'Tracking organic phone calls, quote forms, and Map Pack grid rankings',
-            'Refining call-to-action placement to lift booked jobs per organic visit',
-            'Expanding keyword reach into adjacent Montgomery, Bucks, and Delaware County towns',
+            'Acquiring regional backlinks from Philly business journals, chambers, and trade groups',
+            'Auditing inbound call logs, form leads, and 7x7 Map Pack geo-grid visibility',
+            'Optimizing mobile conversion paths to lift consultation bookings per visit',
+            'Scaling organic reach into Ardmore, King of Prussia, Bucks, and Delaware County',
         ],
     },
 ];
@@ -113,33 +113,33 @@ const phillyRolloutPhases = [
 const phillyFaqs = [
     {
         id: '01',
-        q: 'How long do SEO services in Philadelphia, PA take to bring more calls?',
-        a: 'Philadelphia businesses usually notice initial Google Maps call and impression lifts within 30 to 60 days once GBP categories and citations are cleaned up. High-competition organic terms across Center City, Fishtown, and the Main Line typically compound over three to five months.',
+        q: 'When do Philadelphia SEO campaigns start producing measurable leads?',
+        a: 'Technical cleanup and Google Business Profile optimization frequently lift local Map Pack calls within 30 to 60 days. Broader organic rankings for competitive Center City and Main Line commercial queries generally compound across months three to six.',
     },
     {
         id: '02',
-        q: 'Can one Philadelphia business rank in both Center City and the Main Line suburbs?',
-        a: 'Yes. Although Google Maps weights proximity strongest around your verified Philadelphia office, dedicated Main Line and suburban corridor pages—backed by local citations and regional authority—help service providers rank organically across Greater Philly.',
+        q: 'Can a Center City firm also capture organic traffic on the Main Line?',
+        a: 'Yes. Even though Google Maps prioritizes proximity around your downtown office, dedicated Main Line and Montgomery County landing pages supported by regional Pennsylvania backlinks allow your brand to win organic searches across the suburbs.',
     },
     {
         id: '03',
-        q: 'How do you avoid Google penalties when targeting multiple Philly neighborhoods?',
-        a: 'Rather than duplicating boilerplate copy with swapped suburb names, we author distinct corridor hubs reflecting real Greater Philadelphia neighborhoods, housing stock, and commercial buyer expectations.',
+        q: 'What keeps Philadelphia neighborhood pages from looking like spam to Google?',
+        a: 'Instead of duplicating one template across twenty towns, we craft original pages with neighborhood-specific buyer concerns, local landmarks, and distinct heading structures that pass Google’s helpful content evaluation.',
     },
     {
         id: '04',
-        q: 'Do you work with service-area contractors in Philadelphia without a storefront?',
-        a: 'Yes. Contractors, plumbers, and mobile crews operating from a dispatch office or home base must follow Google’s service-area business guidelines. We configure your profile accurately so you qualify for local visibility without suspension risks.',
+        q: 'Can home-service trades in Philly rank on Google Maps without a public showroom?',
+        a: 'Yes. Plumbers, roofers, HVAC technicians, and movers operating out of a commercial garage or private office can rank strongly by properly configuring Service Area Business settings and maintaining consistent Pennsylvania citations.',
     },
     {
         id: '05',
-        q: 'Why invest in Philadelphia local SEO instead of running Google Ads alone?',
-        a: 'Greater Philadelphia ad auctions for attorneys, healthcare clinics, and home trades grow more expensive every year, and inquiries dry up the instant ad spend pauses. Organic search builds long-term metro equity that lowers your cost per client.',
+        q: 'Why prioritize Philadelphia local SEO over paying for every Google Ads click?',
+        a: 'In Greater Philadelphia’s legal, medical, and contracting markets, paid search auctions grow pricier every year and vanish when ad spend pauses. Organic rankings build long-term domain authority that steadily reduces your cost per acquired client.',
     },
     {
         id: '06',
-        q: 'How do we measure ROI from a Philadelphia SEO campaign?',
-        a: 'We track consultation forms, tap-to-call events, Google Business Profile direction clicks, and neighborhood keyword movement across Southeast Pennsylvania inside monthly Search Console and GA4 reports.',
+        q: 'How is success measured in a Greater Philadelphia SEO campaign?',
+        a: 'Every monthly report tracks GA4 phone-call clicks, quote form submissions, UTM-tagged GBP actions, and non-branded Search Console growth across your priority Philly ZIP codes.',
     },
 ];
 
@@ -719,18 +719,18 @@ const PhiladelphiaSEO: React.FC<PhiladelphiaSEOProps> = ({ theme }) => {
                             Building Durable Rankings Across Greater Philadelphia
                         </h2>
                         <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Long-term search visibility across Southeast Pennsylvania comes from addressing real Philly
-                            customer questions clearly rather than relying on thin templates. Combining structured{' '}
+                            Sustainable visibility across Pennsylvania comes from aligning every page with real buyer
+                            questions rather than shortcuts. Connecting clean{' '}
                             <Link to="/seo-services-in-usa" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                US search foundations
+                                USA SEO architecture
                             </Link>{' '}
-                            with fast mobile rendering, synchronized Pennsylvania directory records, and steady client
-                            reviews protects your rankings through core updates.
+                            with fast mobile performance, verified Pennsylvania citations, and authentic customer
+                            reviews ensures your rankings hold steady through Google updates.
                         </p>
                         <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                            Every speed improvement, corridor page, and regional citation is documented transparently in
-                            Google Search Console and GA4—showing exact Greater Philadelphia phone calls and quote
-                            leads each month.
+                            Every technical fix, content update, and local link is tracked transparently in Google
+                            Search Console and GA4—so you see exact Greater Philadelphia call growth and estimate
+                            requests every month.
                         </p>
                     </div>
                 </section>
@@ -838,8 +838,11 @@ const PhiladelphiaSEO: React.FC<PhiladelphiaSEOProps> = ({ theme }) => {
                             <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
                                 With clean technical architecture, verified Pennsylvania citations, steady 4.8★+ review momentum, and AI-ready structured schema, your Philadelphia business captures exclusive local calls and consultation requests without paying inflated per-click ad rates.
                             </p>
-                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
                                 Partner with a dedicated Philadelphia SEO specialist who builds lasting organic authority across Center City, Fishtown, South Philly, and the Main Line—with zero long-term contracts and full monthly reporting transparency.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                Every technical fix, Pennsylvania directory citation, and corridor-focused service page strengthens your Greater Philadelphia visibility in Google Maps, organic search, and AI answer engines so high-intent local buyers choose your business first.
                             </p>
                         </div>
 
