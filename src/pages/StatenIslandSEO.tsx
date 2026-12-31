@@ -23,9 +23,9 @@ const StatenIslandSEO: React.FC<StatenIslandSEOProps> = ({ theme = 'dark' }) => 
   const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageTitle = 'SEO Services in Staten Island | Local SEO & Maps Expert';
+  const pageTitle = 'Reliable Staten Island SEO | Outrank Off-Island Rivals';
   const pageDescription =
-    'Capture exclusive leads with white-hat SEO services in Staten Island NY. Rank #1 in Google Maps and organic search across St. George, New Dorp, and Tottenville.';
+    'Keep Richmond County customers from calling off-island rivals. Rank top-three on Google Maps from St. George to Tottenville with local Staten Island SEO.';
   const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-staten-island';
 
   const islandZones = [

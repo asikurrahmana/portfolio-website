@@ -26,9 +26,9 @@ const NewYorkSEO: React.FC<NewYorkSEOProps> = ({ theme = 'dark' }) => {
   const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageTitle = 'SEO Services in New York | NYC Local SEO & Map Pack Expert';
+  const pageTitle = 'Top New York SEO Agency | #1 Five-Borough Map Rankings';
   const pageDescription =
-    'Outrank NYC competitors with white-hat SEO services in New York. Capture Google Maps 3-Pack leads, organic search traffic, and AI citations across all 5 boroughs.';
+    'Cut wasted NYC ad spend with New York SEO built for tough five-borough SERPs. Climb Google Maps and convert local searches into steady client calls now.';
   const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-new-york';
 
   const boroughSignals = [

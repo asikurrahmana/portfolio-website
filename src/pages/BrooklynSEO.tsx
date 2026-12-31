@@ -25,9 +25,9 @@ const BrooklynSEO: React.FC<BrooklynSEOProps> = ({ theme = 'dark' }) => {
   const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageTitle = 'SEO Services in Brooklyn | Rank #1 on Brooklyn Maps & Search';
+  const pageTitle = 'Results-Driven Brooklyn SEO | Rank Higher in Maps Today';
   const pageDescription =
-    'Grow local calls with white-hat SEO services in Brooklyn NY. Rank #1 in Google Maps 3-Pack and organic search across Williamsburg, Park Slope, DUMBO, and Bay Ridge.';
+    'Turn neighborhood searches in Williamsburg, DUMBO, Park Slope, and Bay Ridge into booked jobs with Brooklyn local SEO and Google Maps 3-Pack authority.';
   const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-brooklyn';
 
   const corridors = [

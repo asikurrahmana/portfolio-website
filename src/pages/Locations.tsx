@@ -247,10 +247,10 @@ const Locations: React.FC<LocationsProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>SEO Services in USA | Rank #1 on Google Maps &amp; Search</title>
+                <title>Best SEO Services in USA | Proven National Search Growth</title>
                 <meta
                     name="description"
-                    content="Grow organic leads with proven SEO services in USA. Rank #1 in Google Maps 3-Pack and organic search across United States cities with white-hat SEO today."
+                    content="Attract high-intent US buyers with proven SEO services in USA. Boost Google Maps 3-Pack rankings, organic traffic, and inbound leads nationwide today."
                 />
                 <meta
                     name="keywords"

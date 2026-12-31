@@ -29,9 +29,9 @@ const PhoenixSEO: React.FC<PhoenixSEOProps> = ({ theme = 'dark' }) => {
   const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageTitle = 'SEO Services in Phoenix AZ | Rank #1 on Maps & Search';
+  const pageTitle = 'High-ROI Phoenix AZ SEO | Dominate Valley Local Search';
   const pageDescription =
-    'Grow local leads with white-hat SEO services in Phoenix AZ. Rank #1 in Google Maps 3-Pack and organic search across Scottsdale, Mesa, Tempe, and Chandler.';
+    'Claim Maricopa County Map Pack spots across Phoenix, Scottsdale, Mesa, Tempe, and Chandler. Local search and AI visibility built for Valley businesses.';
   const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-phoenix-az';
 
   const pillars = [

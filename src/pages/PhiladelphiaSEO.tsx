@@ -207,10 +207,10 @@ const PhiladelphiaSEO: React.FC<PhiladelphiaSEOProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>SEO Services in Philadelphia PA | #1 on Maps &amp; Search</title>
+                <title>Affordable Philadelphia SEO | Greater Philly Lead Engine</title>
                 <meta
                     name="description"
-                    content="Grow local leads with white-hat SEO services in Philadelphia PA. Rank #1 in Google Maps 3-Pack and organic search across Center City, Fishtown, and Main Line."
+                    content="Outrank national directories in Center City, Fishtown, South Philly, and the Main Line. Data-driven Philadelphia SEO built for steady inbound clients."
                 />
                 <meta
                     name="keywords"

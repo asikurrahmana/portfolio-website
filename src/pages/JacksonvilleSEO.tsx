@@ -197,10 +197,10 @@ const JacksonvilleSEO: React.FC<JacksonvilleSEOProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>SEO Services in Jacksonville FL | #1 on Maps &amp; Search</title>
+                <title>Expert Jacksonville FL SEO | Win Duval County Map Pack</title>
                 <meta
                     name="description"
-                    content="Grow local leads with white-hat SEO services in Jacksonville FL. Rank #1 in Google Maps 3-Pack and organic search across Duval County, Mandarin, and Beaches."
+                    content="Dominate Duval County search results from San Marco and Mandarin to the Beaches. Proven Jacksonville local SEO that drives exclusive calls and inquiries."
                 />
                 <meta
                     name="keywords"

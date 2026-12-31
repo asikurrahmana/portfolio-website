@@ -23,9 +23,9 @@ const BronxSEO: React.FC<BronxSEOProps> = ({ theme = 'dark' }) => {
   const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageTitle = 'SEO Services in The Bronx | Bronx Local SEO & Maps Expert';
+  const pageTitle = 'Dedicated Bronx SEO Specialist | Mobile-First Local Leads';
   const pageDescription =
-    'Get more local calls with white-hat SEO services in The Bronx NY. Rank #1 in Google Maps and organic search across Riverdale, Fordham, Mott Haven, and Pelham Bay.';
+    'Reach mobile buyers in Riverdale, Fordham, Mott Haven, and Pelham Bay. Fast-loading pages and Google Maps tuning designed to grow Bronx bookings fast.';
   const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-the-bronx';
 
   const bronxZones = [

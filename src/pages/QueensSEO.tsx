@@ -24,9 +24,9 @@ const QueensSEO: React.FC<QueensSEOProps> = ({ theme = 'dark' }) => {
   const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageTitle = 'SEO Services in Queens | Queens NY Local SEO & Maps Expert';
+  const pageTitle = 'Leading Queens NY SEO Services | Capture More Local Calls';
   const pageDescription =
-    'Drive qualified local calls with white-hat SEO services in Queens NY. Rank #1 in Google Maps and organic search across Astoria, LIC, Flushing, and Forest Hills.';
+    'Win more calls across Astoria, Long Island City, Flushing, and Forest Hills. Fix Queens citation gaps and climb Google Maps without overpaying for ads.';
   const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-queens';
 
   const queensHubs = [

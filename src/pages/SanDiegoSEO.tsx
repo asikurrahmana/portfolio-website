@@ -207,10 +207,10 @@ const SanDiegoSEO: React.FC<SanDiegoSEOProps> = ({ theme }) => {
     return (
         <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
             <Helmet>
-                <title>SEO Services in San Diego CA | Rank #1 on Google Maps</title>
+                <title>Custom San Diego SEO Strategy | SoCal Organic Visibility</title>
                 <meta
                     name="description"
-                    content="Grow local leads with white-hat SEO services in San Diego CA. Rank #1 in Google Maps 3-Pack and organic search across La Jolla, North Park, and Carlsbad."
+                    content="Stand out across La Jolla, Downtown, and North County San Diego. Technical speed upgrades and local SEO that convert SoCal searches into booked leads."
                 />
                 <meta
                     name="keywords"

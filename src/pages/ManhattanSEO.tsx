@@ -24,9 +24,9 @@ const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme = 'dark' }) => {
   const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageTitle = 'SEO Services in Manhattan | Rank #1 on NYC Maps & Search';
+  const pageTitle = 'Premier Manhattan SEO Consultant | Midtown & FiDi Growth';
   const pageDescription =
-    'Capture high-value leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps and organic search across Midtown, FiDi, SoHo, and Upper East Side.';
+    'Outperform rivals block by block in Manhattan. Get suite-synced citations, E-E-A-T authority, and page-one organic rankings across Midtown, SoHo & FiDi.';
   const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-manhattan';
 
   const districts = [

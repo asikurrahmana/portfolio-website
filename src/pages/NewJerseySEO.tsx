@@ -24,9 +24,9 @@ const NewJerseySEO: React.FC<NewJerseySEOProps> = ({ theme = 'dark' }) => {
   const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const pageTitle = 'SEO Services in New Jersey | NJ Local SEO & Map Pack Expert';
+  const pageTitle = 'Trusted New Jersey SEO Company | County-Wide Local Leads';
   const pageDescription =
-    'Grow qualified leads with white-hat SEO services in New Jersey. Rank #1 across Bergen, Essex, Middlesex, and Monmouth Counties in Google Maps and organic search.';
+    'Earn consistent leads across Bergen, Essex, and Middlesex Counties. Tailored New Jersey SEO strategies that win Map Pack spots and local quote requests.';
   const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-new-jersey';
 
   const njRegions = [
