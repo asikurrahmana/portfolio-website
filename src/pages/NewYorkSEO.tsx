@@ -15,7 +15,7 @@ import {
   MapPin,
   Search,
   ShieldCheck,
-} from 'lucide-react';
+} from '../components/LocationIcons';
 
 interface NewYorkSEOProps {
   theme?: 'light' | 'dark';

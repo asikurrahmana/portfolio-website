@@ -14,7 +14,7 @@ import {
   Star,
   Store,
   Wrench,
-} from 'lucide-react';
+} from '../components/LocationIcons';
 
 interface BrooklynSEOProps {
   theme?: 'light' | 'dark';

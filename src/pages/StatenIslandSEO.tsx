@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Star,
   TrendingUp,
-} from 'lucide-react';
+} from '../components/LocationIcons';
 
 interface StatenIslandSEOProps {
   theme?: 'light' | 'dark';

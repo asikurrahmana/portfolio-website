@@ -12,7 +12,7 @@ import {
   ShieldAlert,
   Smartphone,
   TrendingUp,
-} from 'lucide-react';
+} from '../components/LocationIcons';
 
 interface BronxSEOProps {
   theme?: 'light' | 'dark';

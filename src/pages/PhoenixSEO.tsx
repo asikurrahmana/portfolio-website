@@ -18,7 +18,7 @@ import {
   ShieldCheck,
   Sun,
   TrendingUp,
-} from 'lucide-react';
+} from '../components/LocationIcons';
 
 interface PhoenixSEOProps {
   theme?: 'light' | 'dark';

@@ -11,10 +11,9 @@ import {
   Layers,
   MapPin,
   PhoneCall,
-  Search,
   ShieldCheck,
   TrendingUp,
-} from 'lucide-react';
+} from '../components/LocationIcons';
 
 interface QueensSEOProps {
   theme?: 'light' | 'dark';

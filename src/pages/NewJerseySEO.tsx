@@ -13,7 +13,7 @@ import {
   PhoneCall,
   Route,
   TrendingUp,
-} from 'lucide-react';
+} from '../components/LocationIcons';
 
 interface NewJerseySEOProps {
   theme?: 'light' | 'dark';

@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
   TrendingUp,
-} from 'lucide-react';
+} from '../components/LocationIcons';
 
 interface ManhattanSEOProps {
   theme?: 'light' | 'dark';
