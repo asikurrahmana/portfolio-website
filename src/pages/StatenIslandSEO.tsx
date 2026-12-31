@@ -1,24 +1,25 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
   Award,
   Bot,
+  ChevronDown,
+  ChevronUp,
   Home,
   MapPin,
   ShieldCheck,
   Star,
   TrendingUp,
-} from 'lucide-react';
-import Footer from '../sections/Footer';
+} from '../components/LocationIcons';
 
 interface StatenIslandSEOProps {
-  theme: 'light' | 'dark';
+  theme?: 'light' | 'dark';
 }
 
-const StatenIslandSEO: React.FC<StatenIslandSEOProps> = ({ theme }) => {
+const StatenIslandSEO: React.FC<StatenIslandSEOProps> = ({ theme = 'dark' }) => {
+  const isDark = theme === 'dark';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const pageTitle = 'SEO Services in Staten Island | Local SEO & Maps Expert';
@@ -117,7 +118,7 @@ const StatenIslandSEO: React.FC<StatenIslandSEOProps> = ({ theme }) => {
   };
 
   return (
-    <div style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)', minHeight: '100vh' }}>
+    <div className={`min-h-screen pt-24 pb-20 transition-colors duration-300 ${isDark ? 'bg-[#0f1318] text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
@@ -126,93 +127,41 @@ const StatenIslandSEO: React.FC<StatenIslandSEOProps> = ({ theme }) => {
         <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
       </Helmet>
 
-      <main style={{ paddingTop: 'calc(var(--header-height) + 2rem)' }}>
-        {/* HERO */}
-        <section className="container" style={{ paddingBottom: 'clamp(3rem, 6vw, 5rem)' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.45rem 0.9rem',
-              borderRadius: '999px',
-              border: '1px solid var(--border-color)',
-              backgroundColor: 'rgba(var(--text-color-rgb), 0.03)',
-              fontSize: '11px',
-              fontWeight: 800,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-              color: 'var(--accent-color)',
-              marginBottom: '1.5rem',
-            }}
-          >
-            <Home size={14} /> St. George • New Dorp • Great Kills • Tottenville Local SEO
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-rose-500/15 text-rose-400 border border-rose-500/30 mb-6">
+          <Home className="w-3.5 h-3.5" />
+          St. George • New Dorp • Great Kills • Tottenville Local SEO
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-6">
+              Staten Island SEO Services Built to Keep Local Leads on the Island
+            </h1>
+            <p className={`text-base sm:text-lg leading-relaxed mb-5 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+              Staten Island has its own tight-knit residential economy—and local homeowners and families strongly prefer hiring island businesses over companies crossing the Verrazzano or Outerbridge. Yet weak local SEO often hands top Google spots to Brooklyn or New Jersey advertisers.
+            </p>
+            <p className={`text-base leading-relaxed mb-8 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              My white-hat Staten Island SEO campaigns strengthen your Google Business Profile, clean up directory citations, and build fast, trustworthy service pages so your business becomes the first call from North Shore to South Shore.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold transition-all shadow-lg shadow-rose-500/20">
+                Request Free Staten Island Audit <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/local-seo" className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold border transition-all ${isDark ? 'border-slate-700 bg-slate-900 text-slate-200 hover:border-rose-500/50' : 'border-slate-300 bg-white text-slate-800'}`}>
+                Explore Local SEO Process
+              </Link>
+            </div>
           </div>
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-              gap: 'clamp(2rem, 4vw, 3.5rem)',
-              alignItems: 'center',
-            }}
-          >
-            <div>
-              <h1 style={{ fontSize: 'clamp(2.1rem, 4.8vw, 3.6rem)', fontWeight: 800, lineHeight: 1.08, margin: '0 0 1.25rem 0' }}>
-                Staten Island SEO Services Built to Keep Local Leads on the Island
-              </h1>
-              <p style={{ fontSize: '1.05rem', lineHeight: 1.75, opacity: 0.88, margin: '0 0 1rem 0' }}>
-                Staten Island has its own tight-knit residential economy—and local homeowners and families strongly prefer hiring island businesses over companies crossing the Verrazzano or Outerbridge. Yet weak local SEO often hands top Google spots to Brooklyn or New Jersey advertisers.
-              </p>
-              <p style={{ fontSize: '0.98rem', lineHeight: 1.75, opacity: 0.78, margin: '0 0 2rem 0' }}>
-                My white-hat Staten Island SEO campaigns strengthen your Google Business Profile, clean up directory citations, and build fast, trustworthy service pages so your business becomes the first call from North Shore to South Shore.
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-                <Link
-                  to="/contact"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    backgroundColor: 'var(--accent-color)',
-                    color: '#ffffff',
-                    padding: '1rem 1.8rem',
-                    fontSize: '12px',
-                    fontWeight: 800,
-                    letterSpacing: '0.14em',
-                    textTransform: 'uppercase',
-                    textDecoration: 'none',
-                  }}
-                >
-                  Request Free Staten Island Audit <ArrowRight size={15} />
-                </Link>
-                <Link
-                  to="/local-seo"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    border: '1px solid var(--border-color)',
-                    color: 'var(--text-color)',
-                    padding: '1rem 1.8rem',
-                    fontSize: '12px',
-                    fontWeight: 800,
-                    letterSpacing: '0.14em',
-                    textTransform: 'uppercase',
-                    textDecoration: 'none',
-                  }}
-                >
-                  Explore Local SEO Process
-                </Link>
-              </div>
-            </div>
-
-            {/* Visual 1 */}
-            <div style={{ border: '1px solid var(--border-color)', padding: '1.5rem', backgroundColor: '#090c10' }}>
-              <div style={{ fontSize: '11px', fontWeight: 800, letterSpacing: '0.18em', color: '#fb7185', marginBottom: '0.85rem', textTransform: 'uppercase' }}>
+          {/* Visual 1: North Shore to South Shore Geo-Grid SVG */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border shadow-2xl ${isDark ? 'bg-[#171d24] border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-rose-400 mb-3">
                 Staten Island Island-Wide Map Pack Coverage
               </div>
-              <svg viewBox="0 0 400 205" style={{ width: '100%', height: 'auto', display: 'block' }} role="img" aria-label="Staten Island Map Pack Coverage">
+              <svg viewBox="0 0 400 205" className="w-full h-auto" role="img" aria-label="Staten Island Map Pack Coverage">
                 <rect x="0" y="0" width="400" height="205" rx="12" fill="#090c10" />
                 <text x="18" y="28" fill="#fda4af" fontSize="11" fontWeight="700">ZIP 10301 – 10314 VISIBILITY TARGETS</text>
                 <path d="M 310 55 L 220 105 L 110 155" stroke="#f43f5e" strokeWidth="3" fill="none" />
@@ -229,26 +178,28 @@ const StatenIslandSEO: React.FC<StatenIslandSEOProps> = ({ theme }) => {
               </svg>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* H2 #1 & #2 */}
-        <section style={{ padding: 'clamp(3.5rem, 6vw, 5.5rem) 0', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
-          <div className="container">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2.5rem', alignItems: 'center', marginBottom: '3.5rem' }}>
-              <div>
-                <h2 style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.7rem)', fontWeight: 800, lineHeight: 1.1, margin: '0 0 1rem 0' }}>
-                  Keeping Staten Island Searches Local Instead of Losing Leads Off-Island
-                </h2>
-                <p style={{ fontSize: '0.98rem', lineHeight: 1.75, opacity: 0.84, margin: '0 0 0.9rem 0' }}>
-                  When Google lacks strong island-specific entity proof, it pulls search results from neighboring Brooklyn or Middlesex County. Dedicated Staten Island content, ZIP-code citations, and localized schema ensure island searchers find and hire you first.
-                </p>
-                <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: 0 }}>
-                  Whether a homeowner in Great Kills needs emergency roof repair or a family in New Dorp searches for a pediatric dentist, local search signals—like verified Staten Island NAP records, 10301–10314 ZIP relevance, and fast mobile pages—keep high-intent leads on the island instead of leaking across the bridges.
-                </p>
-              </div>
-
-              <div style={{ border: '1px solid var(--border-color)', padding: '1.5rem', backgroundColor: '#090c10' }}>
-                <svg viewBox="0 0 380 140" style={{ width: '100%', height: 'auto', display: 'block' }} role="img" aria-label="Staten Island Lead Retention Chart">
+      {/* H2 #1 & #2 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#171d24]/60 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 items-center mb-12">
+            <div className="lg:col-span-7">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+                Keeping Staten Island Searches Local Instead of Losing Leads Off-Island
+              </h2>
+              <p className={`text-base leading-relaxed mb-3 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                When Google lacks strong island-specific entity proof, it pulls search results from neighboring Brooklyn or Middlesex County. Dedicated Staten Island content, ZIP-code citations, and localized schema ensure island searchers find and hire you first.
+              </p>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                Whether a homeowner in Great Kills needs emergency roof repair or a family in New Dorp searches for a pediatric dentist, local search signals—like verified Staten Island NAP records, 10301–10314 ZIP relevance, and fast mobile pages—keep high-intent leads on the island instead of leaking across the bridges.
+              </p>
+            </div>
+            {/* Visual 2: Cross-Bridge Leakage Chart SVG */}
+            <div className="lg:col-span-5">
+              <div className={`p-5 rounded-2xl border ${isDark ? 'bg-[#0f1318] border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                <svg viewBox="0 0 380 140" className="w-full h-auto" role="img" aria-label="Staten Island Lead Retention Chart">
                   <rect x="0" y="0" width="380" height="140" rx="10" fill="#090c10" />
                   <text x="16" y="26" fill="#fda4af" fontSize="10" fontWeight="700">ON-ISLAND LEAD CAPTURE SHARE</text>
                   <text x="16" y="54" fill="#cbd5e1" fontSize="10">Before Optimization (Off-Island Leakage)</text>
@@ -260,237 +211,232 @@ const StatenIslandSEO: React.FC<StatenIslandSEOProps> = ({ theme }) => {
                 </svg>
               </div>
             </div>
+          </div>
 
-            <h2 style={{ fontSize: 'clamp(1.35rem, 2.5vw, 1.8rem)', fontWeight: 800, color: 'var(--accent-color)', margin: '0 0 1.5rem 0' }}>
-              North Shore, Mid-Island &amp; South Shore Search Behavior Explained
+          <h2 className="text-xl sm:text-2xl font-bold mb-6 text-rose-400">
+            North Shore, Mid-Island &amp; South Shore Search Behavior Explained
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {islandZones.map((z) => (
+              <div key={z.zone} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#0f1318] border-stone-800' : 'bg-stone-50 border-stone-200'}`}>
+                <MapPin className="w-5 h-5 text-rose-400 mb-2" />
+                <h3 className="text-base font-bold mb-2">{z.zone}</h3>
+                <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{z.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #3 & #4 + Visual 3 & 4 */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-14">
+          <div className="lg:col-span-6">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Turning Word-of-Mouth Reputation Into #1 Google Maps Dominance
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
-              {islandZones.map((z) => (
-                <div key={z.zone} style={{ border: '1px solid var(--border-color)', padding: '1.75rem', backgroundColor: 'rgba(var(--text-color-rgb), 0.02)' }}>
-                  <MapPin size={20} style={{ color: 'var(--accent-color)', marginBottom: '0.65rem' }} />
-                  <h3 style={{ fontSize: '1.08rem', fontWeight: 800, margin: '0 0 0.5rem 0' }}>{z.zone}</h3>
-                  <p style={{ fontSize: '0.92rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>{z.detail}</p>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+              Staten Island runs on reputation. We help you convert happy past clients into steady Google reviews, pair them with real local project photos, and sync every directory so word-of-mouth trust translates directly into Map Pack #1 rankings.
+            </p>
+            <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              When prospects compare three listings in the Map Pack, a 4.9-star profile with detailed responses mentioning St. George, New Dorp, or Tottenville wins the phone call far more often than an unverified listing with generic stock imagery.
+            </p>
+          </div>
+          {/* Visual 3: Reputation Flywheel */}
+          <div className="lg:col-span-6">
+            <div className={`p-5 rounded-2xl border ${isDark ? 'bg-[#171d24] border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-400 mb-3">
+                <Star className="w-4 h-4" /> Homeowner Reputation Flywheel
+              </div>
+              <div className="grid grid-cols-3 gap-3 text-center text-xs">
+                <div className="p-3 rounded-xl bg-[#0f1318] border border-slate-800 text-slate-200 font-semibold">Verified 5★ Reviews</div>
+                <div className="p-3 rounded-xl bg-[#0f1318] border border-slate-800 text-slate-200 font-semibold">Top-3 Map Pack</div>
+                <div className="p-3 rounded-xl bg-[#0f1318] border border-slate-800 text-emerald-400 font-bold">+More Local Calls</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 className="text-2xl sm:text-3xl font-bold mb-6">
+          Home Improvement, Dental &amp; Legal SEO Built for Staten Island Families
+        </h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          {residentialVerticals.map((v) => (
+            <div key={v.name} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#171d24] border-slate-800' : 'bg-white border-slate-200'}`}>
+              <Award className="w-6 h-6 text-rose-400 mb-3" />
+              <h3 className="text-lg font-bold mb-2">{v.name}</h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{v.note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* H2 #5 & #6 & #7 + Visual 4 & 5 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#171d24]/60 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+                Structured Data, Local Citations &amp; Technical Hygiene That Hold Page One
+              </h2>
+              <p className={`text-base leading-relaxed mb-3 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                Fast mobile load times, clean LocalBusiness + Service JSON-LD, and synchronized citations across 60+ portals ensure your rankings stay resilient through every Google algorithm update.
+              </p>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                We eliminate broken redirects, slow hero scripts, and duplicate directory entries so search engines crawl and index your Staten Island service pages cleanly.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-400 mb-2">
+                <Bot className="w-4 h-4" /> AI Search Optimization
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+                Winning Recommendations in ChatGPT, Perplexity &amp; Google AI Overviews
+              </h2>
+              <p className={`text-base leading-relaxed mb-3 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                Answer-first formatting and consistent Staten Island entity records help AI engines recommend your business when residents ask for trusted local providers.
+              </p>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+                Clear pricing context, verified service areas, and structured FAQPage schema make it easy for modern AI search tools to cite your brand directly.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-6">
+              Your Staten Island Execution Cadence
+            </h2>
+            {/* Visual 4 & 5: Execution Cadence + Service Page Blueprint */}
+            <div className="grid md:grid-cols-3 gap-6">
+              {cadence.map((c) => (
+                <div key={c.window} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#0f1318] border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                  <div className="text-xs font-bold uppercase tracking-wider text-rose-400 mb-2 flex items-center gap-1.5">
+                    <TrendingUp className="w-4 h-4" /> {c.window}
+                  </div>
+                  <h3 className="text-base font-bold mb-2">{c.focus}</h3>
+                  <p className={`text-sm ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{c.note}</p>
                 </div>
               ))}
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* H2 #3 & #4 */}
-        <section className="container" style={{ padding: 'clamp(3.5rem, 6vw, 5.5rem) 0' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2.5rem', alignItems: 'center', marginBottom: '3.5rem' }}>
-            <div>
-              <h2 style={{ fontSize: 'clamp(1.65rem, 3.3vw, 2.4rem)', fontWeight: 800, lineHeight: 1.12, margin: '0 0 1rem 0' }}>
-                Turning Word-of-Mouth Reputation Into #1 Google Maps Dominance
-              </h2>
-              <p style={{ fontSize: '0.98rem', lineHeight: 1.75, opacity: 0.84, margin: '0 0 0.9rem 0' }}>
-                Staten Island runs on reputation. We help you convert happy past clients into steady Google reviews, pair them with real local project photos, and sync every directory so word-of-mouth trust translates directly into Map Pack #1 rankings.
-              </p>
-              <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: 0 }}>
-                When prospects compare three listings in the Map Pack, a 4.9-star profile with detailed responses mentioning St. George, New Dorp, or Tottenville wins the phone call far more often than an unverified listing with generic stock imagery.
-              </p>
-            </div>
-
-            <div style={{ border: '1px solid var(--border-color)', padding: '1.5rem', backgroundColor: 'rgba(var(--text-color-rgb), 0.02)' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '11px', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent-color)', marginBottom: '1rem' }}>
-                <Star size={15} /> Homeowner Reputation Flywheel
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem', textAlign: 'center', fontSize: '0.86rem' }}>
-                <div style={{ padding: '1rem 0.5rem', border: '1px solid var(--border-color)', fontWeight: 700 }}>Verified 5★ Reviews</div>
-                <div style={{ padding: '1rem 0.5rem', border: '1px solid var(--border-color)', fontWeight: 700 }}>Top-3 Map Pack</div>
-                <div style={{ padding: '1rem 0.5rem', border: '1px solid rgba(16, 185, 129, 0.45)', color: '#10b981', fontWeight: 800 }}>+More Local Calls</div>
-              </div>
-            </div>
-          </div>
-
-          <h2 style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.7rem)', fontWeight: 800, lineHeight: 1.1, margin: '0 0 1.75rem 0' }}>
-            Home Improvement, Dental &amp; Legal SEO Built for Staten Island Families
+      {/* H2 #8: Staten Island Keyword Blueprint */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+        <div className={`p-8 rounded-3xl border ${isDark ? 'bg-[#171d24] border-slate-800' : 'bg-white border-slate-200'}`}>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            Staten Island Keyword Blueprint: Turning Local Intent Into Booked Revenue
           </h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.5rem' }}>
-            {residentialVerticals.map((v) => (
-              <div key={v.name} style={{ border: '1px solid var(--border-color)', padding: '1.75rem', backgroundColor: 'rgba(var(--text-color-rgb), 0.02)' }}>
-                <Award size={22} style={{ color: 'var(--accent-color)', marginBottom: '0.85rem' }} />
-                <h3 style={{ fontSize: '1.14rem', fontWeight: 800, margin: '0 0 0.55rem 0' }}>{v.name}</h3>
-                <p style={{ fontSize: '0.92rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>{v.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* H2 #5, #6, #7 */}
-        <section style={{ padding: 'clamp(3.5rem, 6vw, 5.5rem) 0', borderTop: '1px solid var(--border-color)', borderBottom: '1px solid var(--border-color)' }}>
-          <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2.5rem' }}>
-              <div>
-                <h2 style={{ fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 800, lineHeight: 1.12, margin: '0 0 0.9rem 0' }}>
-                  Structured Data, Local Citations &amp; Technical Hygiene That Hold Page One
-                </h2>
-                <p style={{ fontSize: '0.96rem', lineHeight: 1.75, opacity: 0.84, margin: '0 0 0.85rem 0' }}>
-                  Fast mobile load times, clean LocalBusiness + Service JSON-LD, and synchronized citations across 60+ portals ensure your rankings stay resilient through every Google algorithm update.
-                </p>
-                <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: 0 }}>
-                  We eliminate broken redirects, slow hero scripts, and duplicate directory entries so search engines crawl and index your Staten Island service pages cleanly.
-                </p>
-              </div>
-              <div>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '11px', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent-color)', marginBottom: '0.6rem' }}>
-                  <Bot size={15} /> AI Search Optimization
-                </div>
-                <h2 style={{ fontSize: 'clamp(1.65rem, 3.2vw, 2.3rem)', fontWeight: 800, lineHeight: 1.12, margin: '0 0 0.9rem 0' }}>
-                  Winning Recommendations in ChatGPT, Perplexity &amp; Google AI Overviews
-                </h2>
-                <p style={{ fontSize: '0.96rem', lineHeight: 1.75, opacity: 0.84, margin: '0 0 0.85rem 0' }}>
-                  Answer-first formatting and consistent Staten Island entity records help AI engines recommend your business when residents ask for trusted local providers.
-                </p>
-                <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: 0 }}>
-                  Clear pricing context, verified service areas, and structured FAQPage schema make it easy for modern AI search tools to cite your brand directly.
-                </p>
-              </div>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            Unlike transient commuter markets, Staten Island’s search landscape is driven by homeowners, families, and long-term local business owners who value reliability and proximity. Yet when you inspect page one for high-value Staten Island queries—from roofing and kitchen remodeling to family dentistry and personal injury law—off-island Brooklyn and New Jersey companies frequently capture clicks simply because local island websites lack technical optimization and structured corridor pages.
+          </p>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            To reverse that leakage, we build a two-layer keyword and authority architecture tailored specifically to Richmond County. On the top tier, we target high-volume commercial keywords such as "Staten Island SEO services," "Staten Island roofing contractor," and "Staten Island dental office." On the second tier, we capture lower-competition, high-converting neighborhood and corridor searches across St. George, New Dorp, Great Kills, Eltingville, and Tottenville.
+          </p>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Every page is crafted in clear, natural American English without keyword stuffing or generic boilerplate. We highlight real island service coverage across ZIP codes 10301 through 10314, showcase verified 5-star customer proof, and embed LocalBusiness, Service, and FAQPage JSON-LD schema so both Google Maps and AI search engines like ChatGPT, Perplexity, and Google AI Overviews recognize your business as Staten Island’s trusted local choice.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            As your rankings strengthen across Hylan Boulevard, Richmond Avenue, and Forest Avenue, your business earns consistent inbound phone calls and quote requests from neighbors who are ready to hire—without paying inflated cross-borough ad clicks.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            A thorough look at Staten Island’s search results shows why dedicated local SEO pays off so quickly: many island businesses rely solely on word-of-mouth referrals while their websites sit outdated, slow on mobile, and disconnected from their Google Business Profile. Meanwhile, Brooklyn and New Jersey companies run aggressive paid ads and broad regional landing pages to siphon off Richmond County homeowners and families. By tightening your technical SEO, synchronizing ZIP-level citations across 60+ trusted directories, and publishing genuinely helpful island-specific service pages, you reclaim that local demand permanently.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Every monthly sprint includes Core Web Vitals monitoring, Google Business Profile optimization and posting, authentic review-generation workflows, local authority link building, and clear Search Console plus call-tracking reports. You see exact movement across North Shore, Mid-Island, and South Shore neighborhoods—from St. George and New Dorp down to Great Kills and Tottenville—with zero long-term contracts and 100% white-hat practices designed for lasting Google and AI search visibility.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            When Staten Island residents ask Google, ChatGPT, or Perplexity for a reliable local provider near them, your business stands ready with verified credentials, strong reviews, and clear conversion paths.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Before launching your Staten Island SEO campaign, we benchmark your current website and Google Business Profile directly against the top three Map Pack and organic competitors in Richmond County. We examine why those businesses rank—evaluating their review velocity, local citation accuracy across St. George, New Dorp, Great Kills, and Tottenville, service-page structure, and mobile speed—so we can build a clear, measurable plan to overtake them.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Every piece of content is crafted specifically for Staten Island homeowners, families, and local decision-makers without robotic phrasing or generic city-swapped templates. Paired with clean JSON-LD schema, authentic review workflows, and steady local link acquisition, your business builds lasting search equity that keeps leads on-island instead of losing them to Brooklyn or New Jersey advertisers.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Request your free Staten Island SEO audit today to see exact ranking gaps, quick-win keyword opportunities, and a transparent 90-day roadmap tailored to your business.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Whether you serve homeowners in Tottenville and Great Kills, families in New Dorp and Dongan Hills, or commercial clients near St. George and West Brighton, our Staten Island SEO framework builds lasting authority across Google Maps, organic search, and AI-powered recommendations. By combining fast mobile performance, synchronized Richmond County citations, authentic 5-star review velocity, and helpful neighborhood content, your business captures steady on-island leads without relying on expensive paid ads.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Unlike national agencies that treat Staten Island as an afterthought inside a generic New York City campaign, we structure every page, citation, and schema property around how Richmond County residents actually search. We highlight island-wide service coverage, eliminate off-island leakage to Brooklyn and New Jersey competitors, and build clear conversion paths so neighbors can call or request a quote in seconds.
+          </p>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            With transparent monthly reporting, Search Console verification, and zero long-term contracts, you can build permanent local search equity across Staten Island with complete confidence.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Your free Staten Island audit benchmarks your website and Google Business Profile directly against the top three Richmond County Map Pack leaders—highlighting exact citation mismatches, mobile speed improvements, review-velocity targets, and neighborhood keyword opportunities from St. George and New Dorp to Great Kills and Tottenville so you can start capturing more on-island calls right away.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Everything is built on clean technical hygiene, authentic Staten Island local copy, and transparent monthly reporting—giving your business a reliable competitive advantage across every island ZIP code.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            When Staten Island families, homeowners, and business owners search Google or ask AI assistants for trusted local help, your brand will be positioned right at the top where decisions happen.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Whether your priority is home improvement, dental care, legal representation, or local trade services across Richmond County, white-hat Staten Island SEO gives you a permanent edge over off-island competitors and paid ad auctions.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 text-xs">
+            <div className="p-4 rounded-xl bg-[#0f1318] border border-slate-800">
+              <div className="text-rose-400 font-bold uppercase mb-1">North Shore Focus</div>
+              <div className="text-slate-300">St. George, Tompkinsville &amp; West Brighton: legal, medical, ferry-corridor commerce</div>
             </div>
-
-            <div>
-              <h2 style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.7rem)', fontWeight: 800, lineHeight: 1.1, margin: '0 0 1.75rem 0' }}>
-                Your Staten Island Execution Cadence
-              </h2>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
-                {cadence.map((c) => (
-                  <div key={c.window} style={{ border: '1px solid var(--border-color)', padding: '1.75rem', backgroundColor: 'rgba(var(--text-color-rgb), 0.02)' }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '11px', fontWeight: 800, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--accent-color)', marginBottom: '0.5rem' }}>
-                      <TrendingUp size={15} /> {c.window}
-                    </div>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, margin: '0 0 0.5rem 0' }}>{c.focus}</h3>
-                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>{c.note}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="p-4 rounded-xl bg-[#0f1318] border border-slate-800">
+              <div className="text-rose-400 font-bold uppercase mb-1">Mid-Island Corridors</div>
+              <div className="text-slate-300">New Dorp, Dongan Hills &amp; Heartland Village: Hylan Blvd retail, dental &amp; services</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#0f1318] border border-slate-800">
+              <div className="text-rose-400 font-bold uppercase mb-1">South Shore Homeowners</div>
+              <div className="text-slate-300">Great Kills, Eltingville &amp; Tottenville: roofing, HVAC, remodeling &amp; family care</div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* H2 #8: Staten Island Keyword Blueprint */}
-        <section className="container" style={{ paddingTop: 'clamp(3.5rem, 6vw, 5.5rem)' }}>
-          <div style={{ border: '1px solid var(--border-color)', padding: 'clamp(1.75rem, 4vw, 3rem)', backgroundColor: 'rgba(var(--text-color-rgb), 0.02)' }}>
-            <h2 style={{ fontSize: 'clamp(1.65rem, 3.4vw, 2.5rem)', fontWeight: 800, lineHeight: 1.12, margin: '0 0 1rem 0' }}>
-              Staten Island Keyword Blueprint: Turning Local Intent Into Booked Revenue
-            </h2>
-            <p style={{ fontSize: '0.98rem', lineHeight: 1.75, opacity: 0.84, margin: '0 0 1rem 0' }}>
-              Unlike transient commuter markets, Staten Island’s search landscape is driven by homeowners, families, and long-term local business owners who value reliability and proximity. Yet when you inspect page one for high-value Staten Island queries—from roofing and kitchen remodeling to family dentistry and personal injury law—off-island Brooklyn and New Jersey companies frequently capture clicks simply because local island websites lack technical optimization and structured corridor pages.
-            </p>
-            <p style={{ fontSize: '0.95rem', lineHeight: 1.75, opacity: 0.8, margin: '0 0 1rem 0' }}>
-              To reverse that leakage, we build a two-layer keyword and authority architecture tailored specifically to Richmond County. On the top tier, we target high-volume commercial keywords such as "Staten Island SEO services," "Staten Island roofing contractor," and "Staten Island dental office." On the second tier, we capture lower-competition, high-converting neighborhood and corridor searches across St. George, New Dorp, Great Kills, Eltingville, and Tottenville.
-            </p>
-            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: '0 0 1rem 0' }}>
-              A thorough look at Staten Island’s search results shows why dedicated local SEO pays off so quickly: many island businesses rely solely on word-of-mouth referrals while their websites sit outdated, slow on mobile, and disconnected from their Google Business Profile. By tightening your technical SEO, synchronizing ZIP-level citations across 60+ trusted directories, and publishing genuinely helpful island-specific service pages, you reclaim that local demand permanently.
-            </p>
-            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: '0 0 1rem 0' }}>
-              Whether your priority is home improvement, dental care, legal representation, or local trade services across Richmond County, white-hat Staten Island SEO gives you a permanent edge over off-island competitors and paid ad auctions—with transparent Search Console reporting and zero long-term contracts.
-            </p>
-            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: '0 0 1rem 0' }}>
-              Unlike national agencies that treat Staten Island as an afterthought inside a generic New York City campaign, we structure every page, citation, and schema property around how Richmond County residents actually search. We highlight island-wide service coverage across ZIP codes 10301 through 10314, eliminate off-island leakage to Brooklyn and New Jersey competitors, and build clear conversion paths so neighbors can call or request a quote in seconds.
-            </p>
-            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: '0 0 1rem 0' }}>
-              Every monthly sprint includes Core Web Vitals monitoring, Google Business Profile optimization and posting, authentic review-generation workflows, local authority link building, and clear Search Console plus call-tracking reports. You see exact movement across North Shore, Mid-Island, and South Shore neighborhoods—from St. George and New Dorp down to Great Kills and Tottenville.
-            </p>
-            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: '0 0 1rem 0' }}>
-              Your free Staten Island audit benchmarks your website and Google Business Profile directly against the top three Richmond County Map Pack leaders—highlighting exact citation mismatches, mobile speed improvements, review-velocity targets, and neighborhood keyword opportunities so you can start capturing more on-island calls right away.
-            </p>
-            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, opacity: 0.78, margin: 0 }}>
-              When Staten Island families, homeowners, and business owners search Google or ask AI assistants like ChatGPT and Perplexity for trusted local help, your brand stands ready with verified credentials and strong 5-star reviews.
-            </p>
-          </div>
-        </section>
+      {/* H2 #9: FAQ */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-10">
+          Staten Island Local SEO Questions Answered
+        </h2>
+        <div className="space-y-4">
+          {faqs.map((f, idx) => {
+            const open = openFaq === idx;
+            return (
+              <div key={f.q} className={`rounded-2xl border overflow-hidden ${isDark ? 'bg-[#171d24] border-slate-800' : 'bg-white border-slate-200'}`}>
+                <button type="button" onClick={() => setOpenFaq(open ? null : idx)} className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold">
+                  <span>{f.q}</span>
+                  {open ? <ChevronUp className="w-5 h-5 text-rose-400 shrink-0" /> : <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />}
+                </button>
+                {open && <div className={`px-6 pb-5 text-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>{f.a}</div>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
-        {/* H2 #9: FAQ */}
-        <section className="container" style={{ padding: 'clamp(3.5rem, 6vw, 5.5rem) 0' }}>
-          <h2 style={{ fontSize: 'clamp(1.75rem, 3.6vw, 2.7rem)', fontWeight: 800, marginBottom: '2rem' }}>
-            Staten Island Local SEO Questions Answered
+      {/* H2 #9: CTA */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-rose-500 to-pink-600 text-white text-center shadow-2xl">
+          <ShieldCheck className="w-10 h-10 mx-auto mb-4 text-rose-200" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
+            Become the First Call Across Staten Island
           </h2>
-          <div style={{ borderTop: '1px solid var(--border-color)' }}>
-            {faqs.map((f, idx) => {
-              const open = openFaq === idx;
-              return (
-                <div key={f.q} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(open ? null : idx)}
-                    style={{
-                      width: '100%',
-                      padding: '1.35rem 0',
-                      background: 'none',
-                      border: 'none',
-                      color: 'inherit',
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      gap: '1rem',
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                    }}
-                  >
-                    <span style={{ fontSize: '1.08rem', fontWeight: 700 }}>{f.q}</span>
-                    <span style={{ fontSize: '1.3rem', color: 'var(--accent-color)' }}>{open ? '−' : '+'}</span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {open && (
-                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} style={{ overflow: 'hidden' }}>
-                        <p style={{ margin: '0 0 1.4rem 0', maxWidth: '780px', lineHeight: 1.75, opacity: 0.82 }}>{f.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* H2 #10: CTA */}
-        <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
-          <div
-            style={{
-              border: '1px solid var(--border-color)',
-              padding: 'clamp(2rem, 5vw, 4rem)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '2rem',
-              backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-            }}
-          >
-            <div style={{ maxWidth: '640px' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', fontSize: '10px', fontWeight: 800, letterSpacing: '0.24em', color: 'var(--accent-color)', textTransform: 'uppercase' }}>
-                <ShieldCheck size={14} /> READY TO KEEP LEADS ON-ISLAND?
-              </div>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                Become the First Call Across Staten Island
-              </h2>
-              <p style={{ fontSize: '1rem', lineHeight: 1.65, opacity: 0.82, margin: 0 }}>
-                Get a free Staten Island SEO &amp; Google Maps audit showing how to capture top-three visibility from St. George to Tottenville.
-              </p>
-            </div>
-            <Link
-              to="/contact"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                backgroundColor: 'var(--accent-color)',
-                color: '#ffffff',
-                padding: '1.1rem 2rem',
-                fontSize: '12px',
-                fontWeight: 800,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
-              }}
-            >
-              Get Free Staten Island Audit <ArrowRight size={15} />
+          <p className="text-base sm:text-lg text-rose-100 max-w-2xl mx-auto mb-8">
+            Get a free Staten Island SEO &amp; Google Maps audit showing how to capture top-three visibility from St. George to Tottenville.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link to="/contact" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white text-slate-950 font-bold hover:bg-slate-100 transition-all">
+              Get Free Staten Island Audit <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/seo-services-in-new-york" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-slate-950/30 hover:bg-slate-950/50 text-white font-semibold border border-white/25 transition-all">
+              All NYC Services
             </Link>
           </div>
-        </section>
-      </main>
-
-      <Footer theme={theme} />
+        </div>
+      </section>
     </div>
   );
 };
