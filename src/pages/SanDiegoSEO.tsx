@@ -90,22 +90,22 @@ const sanDiegoNinetyDaySprint = [
     },
     {
         phase: 'DAYS 31–60',
-        heading: 'Coastal & North County Hubs, Schema & Reputation Velocity',
+        heading: 'Service Page Rewrites, Schema & Review Velocity',
         bullets: [
-            'Crafting persuasion-focused service copy tailored to Southern California consumers',
-            'Launching unique La Jolla, Carlsbad, Encinitas, and Downtown San Diego pages',
-            'Validating LocalBusiness, Service, and FAQPage JSON-LD for rich search snippets',
-            'Implementing automated post-appointment review requests for steady 5-star proof',
+            'Rewriting core service pages for natural Southern California buyer intent',
+            'Publishing distinct La Jolla, North County, and Central San Diego landing pages',
+            'Deploying LocalBusiness, Service, and FAQPage JSON-LD structured data',
+            'Launching a simple post-service review workflow for steady 5-star growth',
         ],
     },
     {
         phase: 'DAYS 61–90+',
-        heading: 'SoCal Editorial Links & Conversion Rate Tuning',
+        heading: 'Southern California Authority Links & Lead Scaling',
         bullets: [
-            'Securing white-hat placements across San Diego chambers, trade associations, and local press',
-            'Monitoring organic phone leads, consultation bookings, and 7x7 Map Pack heatmaps',
-            'Testing mobile above-the-fold CTAs to maximize booked jobs per organic visitor',
-            'Extending keyword visibility into Poway, Escondido, Chula Vista, and Coronado',
+            'Earning white-hat links from San Diego chambers, local media, and trade partners',
+            'Tracking organic phone calls, form submissions, and Map Pack grid movement',
+            'Refining call-to-action placement to lift booked estimates per organic visit',
+            'Expanding keyword reach into adjacent coastal and inland suburbs',
         ],
     },
 ];
@@ -113,33 +113,33 @@ const sanDiegoNinetyDaySprint = [
 const sanDiegoFaqs = [
     {
         id: '01',
-        q: 'What is a realistic timeline for San Diego SEO results?',
-        a: 'Fixing technical crawl leaks and tuning your Google Business Profile typically lifts local impressions and calls within the first 45 to 60 days. High-competition organic keywords across La Jolla, UTC, and North County usually gain strong page-one traction between months three and six.',
+        q: 'How long do SEO services in San Diego, CA take to generate more calls?',
+        a: 'Most San Diego businesses see early Google Maps visibility and call growth within 30 to 60 days after Google Business Profile tuning and citation cleanup. Competitive Page-1 organic rankings across La Jolla, North Park, or Carlsbad typically build steadily over 90 to 120 days.',
     },
     {
         id: '02',
-        q: 'Can one San Diego office capture leads in both Downtown and North County?',
-        a: 'Google Maps favors proximity near your verified street address, so organic landing pages do the heavy lifting farther north. By building authoritative hubs for Carlsbad, Encinitas, and Del Mar backed by regional citations, your business earns county-wide visibility.',
+        q: 'Can one San Diego company rank in both Downtown and North County?',
+        a: 'Yes. While your Google Business Profile anchors closest to your verified address, structured North County and Central San Diego service pages—supported by local reviews and regional links—allow service-area companies to rank organically across the county.',
     },
     {
         id: '03',
-        q: 'How do you target multiple San Diego neighborhoods safely without duplicate content?',
-        a: 'Each coastal or inland page is written from scratch around that community’s housing stock, commercial profile, and buyer expectations—never spun from a generic template.',
+        q: 'How do you prevent Google penalties when targeting multiple San Diego neighborhoods?',
+        a: 'We never publish cookie-cutter templates with only the neighborhood name swapped. Every regional page includes unique service details, local customer context, and relevant FAQs so Google treats it as helpful content.',
     },
     {
         id: '04',
-        q: 'Do you help San Diego mobile trades and home-service fleets without a showroom?',
-        a: 'Absolutely. Whether you dispatch solar installers, plumbers, or movers from an industrial park or home base, we configure Service Area Business settings strictly inside Google’s verification rules.',
+        q: 'Do you work with service-area contractors in San Diego without a retail storefront?',
+        a: 'Yes. Contractors, movers, and home-service crews operating from a warehouse or home office follow specific Google service-area rules. We configure your profile cleanly to avoid suspensions.',
     },
     {
         id: '05',
-        q: 'Why choose San Diego local SEO over increasing Google Ads spend?',
-        a: 'In Southern California, competitive clicks for legal, medical, solar, and home improvement routinely run $45 to $90+. Investing in organic search builds permanent domain equity that continues generating qualified inquiries even when ad auctions spike.',
+        q: 'Why invest in San Diego local SEO instead of running Google Ads alone?',
+        a: 'Southern California ad clicks in legal, solar, medical, and home trades can easily exceed $40 to $85+ per click, and calls stop the moment you pause your budget. Organic SEO builds an owned asset that lowers your cost per lead quarter after quarter.',
     },
     {
         id: '06',
-        q: 'How is ROI tracked throughout a San Diego SEO engagement?',
-        a: 'We connect GA4 event tracking to every click-to-call button and consultation form, tag GBP links with UTM parameters, and share monthly Search Console and geo-grid reports.',
+        q: 'How do we measure ROI from a San Diego SEO campaign?',
+        a: 'We wire GA4 conversion tracking on quote forms and click-to-call taps, monitor Google Business Profile call and direction insights, and report ranking gains across your priority San Diego County zip codes every month.',
     },
 ];
 
@@ -836,11 +836,8 @@ const SanDiegoSEO: React.FC<SanDiegoSEOProps> = ({ theme }) => {
                             <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
                                 Get your free San Diego SEO audit today and discover the exact technical, citation, and content improvements that will unlock top-three Map Pack calls across Southern California.
                             </p>
-                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
-                                From coastal neighborhoods like La Jolla and Pacific Beach to inland hubs in Poway, Escondido, and Chula Vista, white-hat local SEO gives your business a durable competitive edge in both Google Search and AI-powered recommendations.
-                            </p>
                             <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                Every technical upgrade, local citation, and corridor landing page compounds your Southern California authority so qualified prospects find and call your team first.
+                                From coastal neighborhoods like La Jolla and Pacific Beach to inland hubs in Poway, Escondido, and Chula Vista, white-hat local SEO gives your business a durable competitive edge in both Google Search and AI-powered recommendations.
                             </p>
                         </div>
 
