@@ -11,7 +11,6 @@ import {
   Layers,
   MapPin,
   PhoneCall,
-  Search,
   ShieldCheck,
   TrendingUp,
 } from '../components/LocationIcons';
