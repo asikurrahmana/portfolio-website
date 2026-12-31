@@ -1,993 +1,582 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import Footer from '../sections/Footer';
+import {
+  ArrowRight,
+  Bot,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  MapPin,
+  PhoneCall,
+  Route,
+  ShieldCheck,
+  TrendingUp,
+} from 'lucide-react';
 
 interface NewJerseySEOProps {
-    theme: 'light' | 'dark';
+  theme?: 'light' | 'dark';
 }
 
-const whyNjSeoMatters = [
-    {
-        num: '01',
-        title: 'Stand Out Across Suburban Counties & Urban Corridors',
-        desc: 'New Jersey search behavior shifts rapidly from dense Hudson County waterfront towns to sprawling suburban townships in Bergen, Middlesex, and Monmouth. Ranking in the top three Google Maps spots ensures local residents call your business before scrolling down to out-of-state competitors.',
-    },
-    {
-        num: '02',
-        title: 'Stop Losing Margin to Expensive Tri-State Ad Clicks',
-        desc: 'Paid search clicks in New Jersey often carry New York metro pricing—frequently $30 to $75+ per click for contractors, medical clinics, and legal offices. Investing in organic rankings through white-hat SEO services in New Jersey builds steady phone inquiries without paying for every single tap.',
-    },
-    {
-        num: '03',
-        title: 'Match How Garden State Residents Search by Town & County',
-        desc: 'Customers in New Jersey rarely search by state name alone. They search by town, county, or highway corridor—looking for providers in Paramus, Hoboken, Edison, Morristown, Princeton, or Cherry Hill. Structuring your website around genuine town-level intent captures ready-to-book traffic.',
-    },
-    {
-        num: '04',
-        title: 'Win Commuter & Mobile "Near Me" Searches',
-        desc: 'Thousands of residents search on their phones while commuting along Route 1, Route 9, the Garden State Parkway, or NJ Transit lines. A well-maintained Google Business Profile with accurate service hours, real team photos, and fast click-to-call buttons turns mobile searches into booked estimates.',
-    },
-    {
-        num: '05',
-        title: 'Build Immediate Trust With Discerning NJ Homeowners',
-        desc: 'Whether someone is hiring a roofer in Wayne or a dentist in Bridgewater, they check reviews, licensing details, and website speed before making contact. Consistent directory listings and authentic 5-star customer feedback give local buyers confidence to choose you first.',
-    },
-    {
-        num: '06',
-        title: 'Appear in Google AI Overviews & Local Recommendations',
-        desc: 'More searchers now ask full questions in Google AI Overviews and voice assistants before selecting a local company. Clear service explanations, clean schema markup, and trusted New Jersey citations help search engines surface your business accurately.',
-    },
-];
+const NewJerseySEO: React.FC<NewJerseySEOProps> = ({ theme = 'dark' }) => {
+  const isDark = theme === 'dark';
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-const njGrowthDrivers = [
-    {
-        title: 'Dedicated New Jersey SEO Company & Local Consultant',
-        desc: 'Partnering with a hands-on SEO consultant in New Jersey means your campaign is never built from generic templates. Whether you need small business SEO in New Jersey or multi-county visibility, every optimization targets real customer inquiries.',
-    },
-    {
-        title: 'North & Hudson Coverage: Bergen County, Jersey City & Newark',
-        desc: 'From Bergen County SEO services in Paramus and Hackensack to Jersey City local SEO and Newark SEO services, we structure your pages and Google Business Profile to win competitive North Jersey Map Pack spots.',
-    },
-    {
-        title: 'Central & South Jersey: Edison, Middlesex & Cherry Hill',
-        desc: 'Our Edison & Middlesex County SEO and Cherry Hill & South Jersey SEO strategies capture suburban homeowners and B2B buyers along Route 1, Route 9, and Camden County without losing clicks to out-of-state directories.',
-    },
-    {
-        title: 'Google Business Profile Optimization NJ & Technical Speed',
-        desc: 'Pairing Google Business Profile optimization in NJ with fast technical SEO services in New Jersey keeps mobile pages loading cleanly for commuters while turning Maps views into direct phone calls.',
-    },
-];
+  const pageTitle = 'SEO Services in New Jersey | NJ Local SEO & Map Pack Expert';
+  const pageDescription =
+    'Grow qualified leads with white-hat SEO services in New Jersey. Rank #1 across Bergen, Essex, Middlesex, and Monmouth Counties in Google Maps and organic search.';
+  const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-new-jersey';
 
-const njRegions = [
+  const njRegions = [
     {
-        region: 'North Jersey',
-        towns: 'Newark, Jersey City, Hoboken, Paramus, Hackensack, Fort Lee, Morristown, Wayne, Paterson',
-        focus: 'High-density Hudson, Bergen, Essex, and Morris County Map Pack competition, commuter-oriented mobile search, and B2B authority.',
+      region: 'North Jersey & Gateway Corridor',
+      counties: 'Bergen, Essex, Hudson, Passaic, Morris',
+      cities: 'Jersey City, Hoboken, Newark, Hackensack, Paramus, Morristown, Montclair',
+      notes:
+        'Dense commuter hubs and affluent suburbs where proximity overlaps with NYC spillover. Success requires sharp Google Business Profile category tuning and strong county-level entity authority.',
     },
     {
-        region: 'Central Jersey',
-        towns: 'Edison, New Brunswick, Woodbridge, Princeton, Red Bank, Freehold, Toms River, Brick',
-        focus: 'Middlesex, Mercer, Monmouth, and Ocean County service-area pages, clean NAP citations, and steady 5-star review growth.',
+      region: 'Central Jersey Commercial Belt',
+      counties: 'Middlesex, Somerset, Mercer, Union',
+      cities: 'Edison, New Brunswick, Woodbridge, Princeton, Elizabeth, Bridgewater',
+      notes:
+        'High-volume Route 1, I-287, and NJ Turnpike corridors packed with B2B suppliers, healthcare networks, and home-service fleets competing for multi-town Map Pack reach.',
     },
     {
-        region: 'South Jersey',
-        towns: 'Cherry Hill, Marlton, Mount Laurel, Voorhees, Vineland, Atlantic City, Egg Harbor Township',
-        focus: 'Burlington, Camden, Gloucester, and Atlantic County visibility—capturing local homeowners without losing traffic to Philadelphia portals.',
+      region: 'Jersey Shore & South Jersey',
+      counties: 'Monmouth, Ocean, Camden, Burlington, Atlantic',
+      cities: 'Red Bank, Freehold, Toms River, Cherry Hill, Mount Laurel, Atlantic City',
+      notes:
+        'Seasonal coastal surges alongside year-round Philadelphia-metro suburban demand. Clean service-area pages capture both local residents and shore property owners.',
     },
-];
+  ];
 
-const njDeliverables = [
-    {
-        num: '01',
-        title: 'New Jersey Google Business Profile Optimization',
-        desc: 'Aligning primary and secondary categories, configuring county and town service areas properly, publishing local updates, adding real truck or office photos, and building a guideline-safe customer review process.',
-    },
-    {
-        num: '02',
-        title: 'County & Town Landing Pages Without Spam',
-        desc: 'Writing original, helpful pages for priority New Jersey counties and towns—reflecting real local service logistics and customer questions rather than publishing thin copy-pasted templates.',
-    },
-    {
-        num: '03',
-        title: 'On-Page SEO for Garden State Search Intent',
-        desc: 'Structuring clear H1–H3 headings, concise title tags, persuasive meta descriptions, and internal links that guide New Jersey visitors directly to your quote form or phone number.',
-    },
-    {
-        num: '04',
-        title: 'NJ Directory Citations & NAP Cleanup',
-        desc: 'Auditing and correcting mismatched suite numbers, old phone lines, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, Angi, and New Jersey business directories.',
-    },
-    {
-        num: '05',
-        title: 'Technical SEO, Mobile Speed & Schema',
-        desc: 'Fixing slow mobile scripts, crawl bottlenecks, and canonical issues while adding LocalBusiness, Service, and FAQPage JSON-LD schema so search engines read your New Jersey footprint clearly.',
-    },
-    {
-        num: '06',
-        title: 'White-Hat NJ Digital PR & Local Backlinks',
-        desc: 'Earning real editorial links from New Jersey chambers of commerce, regional business journals, trade associations, and community partners to build durable domain strength.',
-    },
-];
+  const sabChecklist = [
+    'Hide or verify physical storefront vs. Service Area Business (SAB) radius settings properly to avoid GBP suspensions',
+    'Build genuinely distinct county and major-town landing pages with local landmarks, ZIP codes, and project proof',
+    'Eliminate outdated suite numbers and duplicate NJ directory records across Apple Maps, Bing, BBB, and Yelp',
+    'Embed Service + AreaServed JSON-LD schema so Google and AI engines connect your brand to target NJ counties',
+  ];
 
-const njRoadmap = [
+  const njSectors = [
     {
-        period: 'MONTH 1 • AUDIT & SYNC',
-        title: 'New Jersey Technical Audit, GBP Tune-Up & Citations',
-        points: [
-            'Full website crawl, Core Web Vitals check, and mobile quote-form review',
-            'Google Business Profile category, service-area, and Q&A optimization for NJ',
-            'Cleaning inconsistent Name, Address, and Phone citations across directories',
-            'Mapping town, county, and service keywords to high-intent pages',
+      name: 'HVAC, Plumbing, Roofing & Remodeling',
+      desc: 'Win emergency and replacement calls across Bergen, Morris, and Middlesex homeowners instead of buying shared leads from national aggregators.',
+    },
+    {
+      name: 'Personal Injury, Family & Business Law',
+      desc: 'Rank for high-value New Jersey legal queries in Newark, Hackensack, Cherry Hill, and Morristown where paid clicks routinely exceed $90.',
+    },
+    {
+      name: 'Dental, Orthopedic & MedSpa Clinics',
+      desc: 'Attract local patients searching near suburban shopping corridors with practitioner schema, review velocity, and fast mobile booking.',
+    },
+    {
+      name: 'B2B Logistics, Warehousing & Industrial',
+      desc: 'Capture commercial contracts along the NJ Turnpike, Port Newark, and I-78 corridors with technical spec pages and regional authority.',
+    },
+  ];
+
+  const quarterlyPlan = [
+    {
+      phase: 'Quarter 1 (Days 1–30)',
+      title: 'Technical Diagnostics & GBP Stabilization',
+      bullets: [
+        'Audit Core Web Vitals, crawl depth, and duplicate URLs across existing NJ town pages.',
+        'Optimize Google Business Profile categories, service menus, UTM call tracking, and spam-listing takedowns.',
+        'Research high-volume and low-competition New Jersey SEO keywords by county.',
+      ],
+    },
+    {
+      phase: 'Quarter 1 (Days 31–60)',
+      title: 'County Hubs, Copywriting & Citation Cleanup',
+      bullets: [
+        'Publish unique, conversion-driven landing pages for priority NJ counties and commercial hubs.',
+        'Standardize Name, Address, and Phone records across 60+ trusted NJ and national business directories.',
+        'Launch structured review-request workflows that build steady 4.8★+ local proof.',
+      ],
+    },
+    {
+      phase: 'Quarter 1 (Days 61–90+)',
+      title: 'Regional Backlinks, Geo-Grids & AI Readiness',
+      bullets: [
+        'Earn editorial links from New Jersey chambers, sponsorships, and industry publications.',
+        'Track 7x7 geo-grid rankings across North, Central, and South Jersey to expand Map Pack reach.',
+        'Refine FAQ and answer-first blocks so Google AI Overviews and ChatGPT cite your business.',
+      ],
+    },
+  ];
+
+  const faqs = [
+    {
+      q: 'Can one New Jersey office rank in Google Maps across multiple counties?',
+      a: 'Google Maps relies heavily on proximity, so a single office cannot magically rank #1 in every corner of New Jersey. However, combining strong domain authority, county-specific landing pages, regional NJ citations, and consistent review velocity significantly expands your Map Pack radius while capturing top organic rankings across neighboring towns.',
+    },
+    {
+      q: 'How do you avoid doorway page penalties when targeting multiple New Jersey towns?',
+      a: 'Doorway penalties happen when sites swap only the city name across identical paragraphs. We write genuinely distinct pages organized around real NJ county corridors, local buyer concerns, project examples, and unique heading structures so every URL provides standalone value.',
+    },
+    {
+      q: 'What keywords do New Jersey business owners search when hiring SEO help?',
+      a: 'High-intent commercial searches include "New Jersey SEO company," "NJ local SEO services," "SEO consultant Bergen County," "small business SEO New Jersey," and town-specific queries like "Jersey City SEO expert" or "Cherry Hill digital marketing." We pair these competitive terms with faster-ranking, low-competition niche keywords.',
+    },
+    {
+      q: 'How does AEO and GEO help my New Jersey business show up in AI search?',
+      a: 'When prospects ask ChatGPT, Perplexity, or Google AI Overviews for trusted providers in New Jersey, AI models rely on clear factual copy, consistent NAP citations, and validated LocalBusiness schema. We structure your pages so AI systems can verify and recommend your brand.',
+    },
+    {
+      q: 'How long does New Jersey local SEO take to generate measurable phone calls?',
+      a: 'Most Garden State businesses see noticeable lifts in Google Business Profile calls, direction requests, and long-tail county rankings within 45 to 60 days. Broader statewide and competitive multi-county head terms typically compound across months three to six.',
+    },
+    {
+      q: 'Do you optimize both storefronts and mobile service-area businesses in NJ?',
+      a: 'Yes. Whether you operate a physical clinic in Paramus or Red Bank, or run mobile dispatch crews across Central Jersey without a public walk-in office, we configure your Google Business Profile and local schema strictly within Google guidelines.',
+    },
+    {
+      q: 'What makes your New Jersey SEO approach different from large national agencies?',
+      a: 'Large agencies often assign your account to junior coordinators using generic templates. You work directly with an experienced local SEO strategist who understands New Jersey’s county geography, highway corridors, and competitive CPC landscape.',
+    },
+  ];
+
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.localseoexpertpro.com/' },
+          { '@type': 'ListItem', position: 2, name: 'SEO Services in USA', item: 'https://www.localseoexpertpro.com/seo-services-in-usa' },
+          { '@type': 'ListItem', position: 3, name: 'SEO Services in New Jersey', item: canonicalUrl },
         ],
-    },
-    {
-        period: 'MONTH 2 • CONTENT & ON-PAGE',
-        title: 'Service Pages, County Content & Structured Data',
-        points: [
-            'Rewriting core service pages for natural New Jersey buyer intent',
-            'Publishing unique North, Central, and South Jersey landing pages',
-            'Implementing LocalBusiness, Service, and FAQPage JSON-LD schema',
-            'Launching a simple post-job review request workflow for 5-star velocity',
-        ],
-    },
-    {
-        period: 'MONTH 3–4 • AUTHORITY & LEADS',
-        title: 'Local NJ Backlinks & Map Pack Expansion',
-        points: [
-            'Building white-hat links from New Jersey local and industry publications',
-            'Tracking organic phone calls, form submissions, and Map Pack rankings',
-            'Refining call-to-action placement to increase booked estimates per visit',
-            'Expanding coverage into neighboring townships based on capacity',
-        ],
-    },
-];
+      },
+      {
+        '@type': 'Service',
+        name: 'SEO Services in New Jersey',
+        serviceType: 'New Jersey Local SEO & Multi-County Search Strategy',
+        description: pageDescription,
+        url: canonicalUrl,
+        areaServed: { '@type': 'State', name: 'New Jersey' },
+        provider: { '@type': 'ProfessionalService', name: 'Asikur Rahman Asik', url: 'https://www.localseoexpertpro.com/' },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
 
-const njFaqs = [
-    {
-        id: '01',
-        q: 'How long do SEO services in New Jersey take to deliver more calls?',
-        a: 'Most New Jersey businesses notice stronger Google Maps visibility and call activity within 30 to 60 days after Google Business Profile tuning and citation cleanup. Competitive Page-1 organic rankings across North, Central, and South Jersey typically build steadily over 90 to 120 days.',
-    },
-    {
-        id: '02',
-        q: 'Can a New Jersey business rank in multiple counties without separate offices?',
-        a: 'Yes. While your Google Business Profile ties closest to your verified address, well-written county and town service pages—backed by local reviews and relevant regional links—allow service-area companies to rank organically across surrounding New Jersey counties.',
-    },
-    {
-        id: '03',
-        q: 'How do you stop Philadelphia or New York competitors from taking NJ clicks?',
-        a: 'Google prefers authentic local relevance for town and county searches. By emphasizing New Jersey service areas, local phone signals, Garden State citations, and town-specific customer reviews, your business earns stronger local trust than out-of-state directories.',
-    },
-    {
-        id: '04',
-        q: 'Do you follow Google guidelines for service-area businesses in New Jersey?',
-        a: 'Yes. If you operate from a warehouse, shop, or home office without walk-in storefront hours, we configure your Google Business Profile service areas properly and avoid risky virtual-office addresses that trigger suspensions.',
-    },
-    {
-        id: '05',
-        q: 'Why invest in NJ local SEO instead of relying only on Google Ads?',
-        a: 'Tri-state ad clicks keep getting more expensive every season, and leads stop immediately when you pause your ad spend. White-hat SEO builds a permanent organic presence in Google Maps and Page 1 that reduces your cost per booked job over time.',
-    },
-    {
-        id: '06',
-        q: 'How will we measure ROI from New Jersey SEO?',
-        a: 'We track click-to-call taps, completed quote forms in GA4, Google Business Profile call and direction insights, and organic keyword movement across your target New Jersey towns every month.',
-    },
-];
+  return (
+    <div className={`min-h-screen pt-24 pb-20 transition-colors duration-300 ${isDark ? 'bg-[#121417] text-stone-100' : 'bg-stone-50 text-stone-900'}`}>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={canonicalUrl} />
+        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+      </Helmet>
 
-const NewJerseySEO: React.FC<NewJerseySEOProps> = ({ theme }) => {
-    const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-    const schemaData = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            {
-                '@type': 'BreadcrumbList',
-                itemListElement: [
-                    {
-                        '@type': 'ListItem',
-                        position: 1,
-                        name: 'Home',
-                        item: 'https://www.localseoexpertpro.com/',
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 2,
-                        name: 'SEO Services in USA',
-                        item: 'https://www.localseoexpertpro.com/locations',
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 3,
-                        name: 'SEO Services in New Jersey',
-                        item: 'https://www.localseoexpertpro.com/seo-services-in-new-jersey',
-                    },
-                ],
-            },
-            {
-                '@type': 'Service',
-                '@id': 'https://www.localseoexpertpro.com/seo-services-in-new-jersey#service',
-                name: 'SEO Services in New Jersey',
-                serviceType: 'Local SEO & Search Engine Optimization in New Jersey',
-                areaServed: {
-                    '@type': 'State',
-                    name: 'New Jersey',
-                },
-                provider: {
-                    '@type': 'Person',
-                    name: 'Asikur Rahman Asik',
-                    url: 'https://www.localseoexpertpro.com/',
-                },
-                url: 'https://www.localseoexpertpro.com/seo-services-in-new-jersey',
-                description:
-                    'Grow local leads with white-hat SEO services in New Jersey. Rank #1 in Google Maps 3-Pack and organic search across Newark, Jersey City, Edison, and Bergen.',
-            },
-            {
-                '@type': 'FAQPage',
-                mainEntity: njFaqs.map((f) => ({
-                    '@type': 'Question',
-                    name: f.q,
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: f.a,
-                    },
-                })),
-            },
-        ],
-    };
-
-    return (
-        <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
-            <Helmet>
-                <title>SEO Services in New Jersey | Rank #1 in NJ Maps &amp; Google</title>
-                <meta
-                    name="description"
-                    content="Grow local leads with white-hat SEO services in New Jersey. Rank #1 in Google Maps 3-Pack and organic search across Newark, Jersey City, Edison, and Bergen."
-                />
-                <meta
-                    name="keywords"
-                    content="SEO services New Jersey, NJ local SEO, New Jersey SEO company, SEO consultant New Jersey, Bergen County SEO, Jersey City local SEO, Newark SEO, Edison SEO"
-                />
-                <link rel="canonical" href="https://www.localseoexpertpro.com/seo-services-in-new-jersey" />
-                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-                <meta name="googlebot" content="index, follow" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.localseoexpertpro.com/seo-services-in-new-jersey" />
-                <meta property="og:title" content="SEO Services in New Jersey | Rank #1 in NJ Maps &amp; Google" />
-                <meta
-                    property="og:description"
-                    content="Grow local leads with white-hat SEO services in New Jersey. Rank #1 in Google Maps 3-Pack and organic search across Newark, Jersey City, Edison, and Bergen."
-                />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="SEO Services in New Jersey | Rank #1 in NJ Maps &amp; Google" />
-                <meta
-                    name="twitter:description"
-                    content="Grow local leads with white-hat SEO services in New Jersey. Rank #1 in Google Maps 3-Pack and organic search across Newark, Jersey City, Edison, and Bergen."
-                />
-                <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
-            </Helmet>
-
-            <main style={{ paddingTop: 'calc(var(--header-height, 80px) + clamp(3rem, 6vw, 5rem))' }}>
-                {/* ── 1. HERO SECTION + VISUAL #1 ─────────────────────────────── */}
-                <section className="container" style={{ paddingBottom: 'clamp(3.5rem, 7vw, 6rem)' }}>
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                            gap: 'clamp(2rem, 5vw, 4.5rem)',
-                            alignItems: 'center',
-                        }}
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}
-                        >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
-                                <span
-                                    style={{
-                                        fontSize: '10px',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.3em',
-                                        opacity: 0.75,
-                                        textTransform: 'uppercase',
-                                    }}
-                                >
-                                    GARDEN STATE SEARCH GROWTH
-                                </span>
-                            </div>
-
-                            <h1
-                                style={{
-                                    fontSize: 'clamp(2.1rem, 4.5vw, 3.8rem)',
-                                    fontWeight: 900,
-                                    lineHeight: 1.03,
-                                    letterSpacing: '-0.04em',
-                                    margin: 0,
-                                }}
-                            >
-                                SEO Services in New Jersey Built for{' '}
-                                <span style={{ color: 'var(--accent-color)' }}>Local Calls &amp; Leads.</span>
-                            </h1>
-
-                            <p
-                                style={{
-                                    fontSize: 'clamp(1rem, 1.3vw, 1.15rem)',
-                                    lineHeight: 1.7,
-                                    fontWeight: 300,
-                                    opacity: 0.85,
-                                    margin: 0,
-                                }}
-                            >
-                                Ranking across New Jersey takes more than generic templates—it requires understanding
-                                how customers search from Bergen County to Cherry Hill. Our white-hat{' '}
-                                <strong>SEO services in New Jersey</strong> position your business in the{' '}
-                                <strong>Google Maps 3-Pack</strong> and on Page 1 for high-intent local queries so
-                                steady phone calls and quote requests come straight to your team.
-                            </p>
-
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.25rem' }}>
-                                <Link
-                                    to="/contact"
-                                    style={{
-                                        backgroundColor: 'var(--accent-color)',
-                                        color: '#ffffff',
-                                        padding: '1rem 1.85rem',
-                                        fontSize: '12px',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.14em',
-                                        textTransform: 'uppercase',
-                                        textDecoration: 'none',
-                                    }}
-                                >
-                                    Get a Free NJ SEO Audit ↗
-                                </Link>
-                                <a
-                                    href="#nj-services"
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        color: 'var(--text-color)',
-                                        padding: '1rem 1.85rem',
-                                        fontSize: '12px',
-                                        fontWeight: 700,
-                                        letterSpacing: '0.14em',
-                                        textTransform: 'uppercase',
-                                        textDecoration: 'none',
-                                    }}
-                                >
-                                    Explore NJ SEO Services ↓
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        {/* Visual #1: NJ Statewide & County SEO Growth Dashboard */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.97 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.7, delay: 0.1 }}
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#111111',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '1.25rem',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    NEW JERSEY ORGANIC &amp; MAPS GROWTH
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>21 COUNTIES</span>
-                            </div>
-
-                            <svg
-                                viewBox="0 0 420 175"
-                                role="img"
-                                aria-label="New Jersey SEO growth chart showing rising organic calls across North, Central, and South Jersey"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="0" y="0" width="420" height="175" rx="6" fill="#1a1a1a" />
-                                <line x1="24" y1="140" x2="396" y2="140" stroke="rgba(255,255,255,0.12)" />
-                                <path
-                                    d="M 28 134 C 95 126, 165 98, 230 70 C 295 42, 345 28, 392 20"
-                                    fill="none"
-                                    stroke="#10b981"
-                                    strokeWidth="3"
-                                    strokeLinecap="round"
-                                />
-                                <circle cx="28" cy="134" r="4" fill="#ff4212" />
-                                <circle cx="165" cy="98" r="4" fill="#ff4212" />
-                                <circle cx="295" cy="42" r="4" fill="#ff4212" />
-                                <circle cx="392" cy="20" r="5" fill="#10b981" />
-                                <text x="28" y="160" fill="rgba(255,255,255,0.55)" fontSize="10">NORTH NJ</text>
-                                <text x="176" y="160" fill="rgba(255,255,255,0.55)" fontSize="10">CENTRAL NJ</text>
-                                <text x="325" y="160" fill="#10b981" fontSize="10" fontWeight="700">SOUTH NJ</text>
-                            </svg>
-
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
-                                {[
-                                    { val: '#1–3', label: 'NJ Map Pack' },
-                                    { val: '+290%', label: 'Organic Calls' },
-                                    { val: '0%', label: 'Ad Click Waste' },
-                                ].map((m) => (
-                                    <div key={m.label} style={{ border: '1px solid rgba(255,255,255,0.1)', padding: '0.75rem' }}>
-                                        <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ff4212' }}>{m.val}</div>
-                                        <div style={{ fontSize: '11px', opacity: 0.72 }}>{m.label}</div>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* ── 2. WHY NEW JERSEY BUSINESSES NEED LOCAL SEO + VISUAL #2 ─── */}
-                <section style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderTop: '1px solid var(--border-color)' }}>
-                    <div className="container">
-                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                WHY GARDEN STATE SEARCH MATTERS
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                Why New Jersey Businesses Choose Organic SEO Over Costly Paid Ads
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                New Jersey combines dense metro suburbs with busy commercial highways, meaning local
-                                customers have dozens of choices within a ten-mile drive. When someone searches on
-                                Google, they rarely scroll past the Maps 3-Pack and first few organic links. Here is why{' '}
-                                <strong>NJ local SEO</strong> gives Garden State companies a lasting edge:
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {whyNjSeoMatters.map((item) => (
-                                <div
-                                    key={item.num}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.75rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        {item.num}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #2: New Jersey Before vs. After 120 Days */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    NEW JERSEY SEO: BEFORE VS. AFTER 120 DAYS
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>BERGEN, HUDSON &amp; MIDDLESEX BENCHMARK</span>
-                            </div>
-                            <svg
-                                viewBox="0 0 820 155"
-                                role="img"
-                                aria-label="Before and after New Jersey SEO comparison showing Page 4 to Page 1 and #1 Map Pack growth"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="0" y="0" width="820" height="155" rx="6" fill="#1a1a1a" />
-                                <rect x="20" y="20" width="375" height="115" rx="5" fill="#222" stroke="rgba(255,255,255,0.12)" />
-                                <text x="38" y="46" fill="#ef4444" fontSize="11" fontWeight="800">BEFORE NJ SEO (DAY 0)</text>
-                                <text x="38" y="72" fill="#ffffff" fontSize="14" fontWeight="700">Page 4 Rankings • Invisible in Maps</text>
-                                <text x="38" y="96" fill="rgba(255,255,255,0.65)" fontSize="11">$35–$70/click paid ad burn</text>
-                                <text x="38" y="116" fill="rgba(255,255,255,0.65)" fontSize="11">Inconsistent NJ town &amp; suite citations</text>
-
-                                <rect x="425" y="20" width="375" height="115" rx="5" fill="#19211d" stroke="#10b981" strokeWidth="1.5" />
-                                <text x="443" y="46" fill="#10b981" fontSize="11" fontWeight="800">AFTER NJ SEO (MONTH 4)</text>
-                                <text x="443" y="72" fill="#ffffff" fontSize="14" fontWeight="700">#1 NJ Maps 3-Pack • Page 1 Organic</text>
-                                <text x="443" y="96" fill="rgba(255,255,255,0.8)" fontSize="11">+290% Direct Calls &amp; Quote Requests</text>
-                                <text x="443" y="116" fill="#ff4212" fontSize="11" fontWeight="700">Clean Citations &amp; 4.9★ Local Reviews</text>
-                            </svg>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 3. FULL-SERVICE NEW JERSEY SEO GROWTH DRIVERS ──────────── */}
-                <section
-                    id="nj-services"
-                    style={{
-                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-                        borderTop: '1px solid var(--border-color)',
-                        borderBottom: '1px solid var(--border-color)',
-                    }}
-                >
-                    <div className="container">
-                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                FULL-STACK GARDEN STATE STRATEGY
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                How Our New Jersey SEO Company Drives Town &amp; County Growth
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                Business owners looking for a dependable <strong>New Jersey SEO company</strong> or a
-                                dedicated <strong>SEO consultant in New Jersey</strong> want real phone calls and
-                                booked jobs—not generic reports. Our work brings together{' '}
-                                <strong>Bergen County SEO services</strong>, <strong>Jersey City local SEO</strong>,{' '}
-                                <strong>Newark SEO services</strong>, and statewide technical optimization so your
-                                business ranks where local customers search.
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {njGrowthDrivers.map((item) => (
-                                <div
-                                    key={item.title}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.65rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.7rem',
-                                    }}
-                                >
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #3: New Jersey Search-to-Lead Funnel */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    NEW JERSEY BUYER SEARCH FUNNEL
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>TOWN SEARCH TO BOOKED CALL</span>
-                            </div>
-                            <svg
-                                viewBox="0 0 820 135"
-                                role="img"
-                                aria-label="New Jersey buyer search funnel from town and county queries to Maps 3-Pack and booked calls"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="10" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.18)" />
-                                <text x="97" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Town &amp; County Queries</text>
-                                <text x="97" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Bergen, Essex, Middlesex</text>
-
-                                <line x1="185" y1="67" x2="220" y2="67" stroke="#ff4212" strokeWidth="2" />
-
-                                <rect x="220" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="#ff4212" />
-                                <text x="307" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">NJ Maps 3-Pack</text>
-                                <text x="307" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">GBP + Local Service Pages</text>
-
-                                <line x1="395" y1="67" x2="430" y2="67" stroke="#ff4212" strokeWidth="2" />
-
-                                <rect x="430" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.18)" />
-                                <text x="517" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">NJ Citations &amp; Reviews</text>
-                                <text x="517" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Local Homeowner Trust</text>
-
-                                <line x1="605" y1="67" x2="640" y2="67" stroke="#10b981" strokeWidth="2" />
-
-                                <rect x="640" y="22" width="170" height="90" rx="6" fill="#1e1e1e" stroke="#10b981" />
-                                <text x="725" y="56" textAnchor="middle" fill="#10b981" fontSize="12" fontWeight="700">Direct NJ Leads</text>
-                                <text x="725" y="76" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="10">Calls &amp; Estimate Forms</text>
-                            </svg>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 4. NORTH, CENTRAL & SOUTH JERSEY COVERAGE + VISUAL #4 ──── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            NORTH, CENTRAL &amp; SOUTH JERSEY
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                            Tailored SEO Across Every New Jersey Region
-                        </h2>
-                        <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                            From waterfront high-rises in Jersey City to suburban neighborhoods in Cherry Hill, we
-                            tailor your{' '}
-                            <Link to="/locations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                USA SEO strategy
-                            </Link>{' '}
-                            to each New Jersey region’s competition and customer expectations:
-                        </p>
-                    </div>
-
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-                            gap: '1.25rem',
-                            marginBottom: '2.5rem',
-                        }}
-                    >
-                        {njRegions.map((item) => (
-                            <div
-                                key={item.region}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.6rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '0.65rem',
-                                }}
-                            >
-                                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--accent-color)', margin: 0 }}>
-                                    {item.region}
-                                </h3>
-                                <p style={{ fontSize: '0.88rem', lineHeight: 1.55, fontWeight: 600, margin: 0 }}>
-                                    {item.towns}
-                                </p>
-                                <p style={{ fontSize: '0.88rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                    {item.focus}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Visual #4: New Jersey County Map Pack Coverage Grid */}
-                    <div
-                        style={{
-                            border: '1px solid var(--border-color)',
-                            backgroundColor: '#141414',
-                            color: '#ffffff',
-                            padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                        }}
-                    >
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212', display: 'block', marginBottom: '1rem' }}>
-                            PRIORITY NEW JERSEY COUNTY MAP PACK COVERAGE
-                        </span>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
-                            {[
-                                { name: 'Bergen County', rank: 'TOP 3 TARGET' },
-                                { name: 'Hudson County', rank: 'TOP 3 TARGET' },
-                                { name: 'Essex County', rank: 'TOP 3 TARGET' },
-                                { name: 'Middlesex County', rank: 'TOP 3 TARGET' },
-                                { name: 'Monmouth County', rank: 'TOP 3 TARGET' },
-                                { name: 'Camden County', rank: 'TOP 3 TARGET' },
-                            ].map((c) => (
-                                <div key={c.name} style={{ border: '1px solid rgba(255,255,255,0.14)', padding: '0.95rem', backgroundColor: '#1a1a1a' }}>
-                                    <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>{c.name}</div>
-                                    <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.3rem' }}>{c.rank}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 5. CORE DELIVERABLES + VISUAL #5 ────────────────────────── */}
-                <section
-                    style={{
-                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-                        borderTop: '1px solid var(--border-color)',
-                        borderBottom: '1px solid var(--border-color)',
-                    }}
-                >
-                    <div className="container">
-                        <div style={{ maxWidth: '800px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                WHAT WE EXECUTE FOR NJ BUSINESSES
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
-                                6 Core Deliverables in Every New Jersey SEO Campaign
-                            </h2>
-                            <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Combining{' '}
-                                <Link to="/local-seo" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Local SEO
-                                </Link>
-                                ,{' '}
-                                <Link to="/google-business-profile-optimization" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Google Business Profile management
-                                </Link>
-                                ,{' '}
-                                <Link to="/local-citations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Local Citations
-                                </Link>
-                                , and{' '}
-                                <Link to="/technical-seo" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Technical SEO
-                                </Link>{' '}
-                                built around how New Jersey customers choose local providers.
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {njDeliverables.map((item) => (
-                                <div
-                                    key={item.num}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.75rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        {item.num}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #5: NJ Trust & Citation Checklist Card */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-                                gap: '1.5rem',
-                                alignItems: 'center',
-                            }}
-                        >
-                            <div>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    GARDEN STATE TRUST SIGNALS
-                                </span>
-                                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0.5rem 0 0.75rem 0' }}>
-                                    New Jersey Citations &amp; Local Ranking Signals
-                                </h3>
-                                <p style={{ fontSize: '0.94rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>
-                                    Clean Name, Address, and Phone records across New Jersey directories, verified
-                                    customer reviews, and accurate GBP categories signal reliability to both Google and
-                                    local shoppers.
-                                </p>
-                            </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                                {[
-                                    { label: 'NJ Directory NAP Sync', status: 'VERIFIED' },
-                                    { label: 'GBP County Coverage', status: 'OPTIMIZED' },
-                                    { label: 'Town Review Velocity', status: '4.9★ AVG' },
-                                    { label: 'Mobile Speed & Schema', status: 'PASSING' },
-                                ].map((box) => (
-                                    <div key={box.label} style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '0.9rem', backgroundColor: '#1a1a1a' }}>
-                                        <div style={{ fontSize: '12px', fontWeight: 700 }}>{box.label}</div>
-                                        <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>{box.status}</div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 6. 90-120 DAY NJ SEO ROADMAP ────────────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ marginBottom: '2.5rem' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            STEP-BY-STEP NJ EXECUTION
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
-                            How Your New Jersey Rankings Grow in 90–120 Days
-                        </h2>
-                    </div>
-
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-                            gap: '1.5rem',
-                        }}
-                    >
-                        {njRoadmap.map((phase) => (
-                            <div
-                                key={phase.period}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.75rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                }}
-                            >
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
-                                    {phase.period}
-                                </span>
-                                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
-                                    {phase.title}
-                                </h3>
-                                <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
-                                    {phase.points.map((pt) => (
-                                        <li key={pt}>{pt}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                {/* ── 6.5 GOOGLE HELPFUL CONTENT & NJ BUYER INTENT ────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 5.5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ maxWidth: '840px' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            BUILT FOR NEW JERSEY BUYER INTENT
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 800, lineHeight: 1.08, margin: '0.6rem 0 1rem 0' }}>
-                            What Separates High-Ranking NJ Websites From Thin Doorway Pages
-                        </h2>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Many agencies pitch New Jersey business owners on mass-produced town pages that swap out
-                            only a zip code or county name. Google’s helpful-content and spam filters routinely demote
-                            those shortcuts, leaving businesses buried on Page 3 when they expected steady calls.
-                        </p>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Sustainable rankings in New Jersey come from matching how local customers actually evaluate
-                            a company. A homeowner in Edison or Morristown wants to see your service scope, real local
-                            reviews, fast mobile quote options, and clear proof that you serve their area. When your
-                            pages answer those questions directly and run smoothly on mobile, Google rewards your site
-                            with durable Page-1 positions.
-                        </p>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                            Every technical improvement, content update, and local citation is tracked transparently in
-                            Google Search Console and GA4—so you see exact town-level call growth and quote requests
-                            every month.
-                        </p>
-                    </div>
-                </section>
-
-                {/* ── 7. NJ SEO FAQ ───────────────────────────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, margin: '0 0 2rem 0' }}>
-                        New Jersey SEO <span style={{ color: 'var(--accent-color)' }}>FAQ</span>
-                    </h2>
-                    <div style={{ borderTop: '1px solid var(--border-color)' }}>
-                        {njFaqs.map((item, idx) => {
-                            const isOpen = openFaq === idx;
-                            return (
-                                <div key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                    <button
-                                        type="button"
-                                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                                        aria-expanded={isOpen}
-                                        style={{
-                                            width: '100%',
-                                            background: 'transparent',
-                                            border: 'none',
-                                            color: 'inherit',
-                                            padding: '1.4rem 0',
-                                            display: 'flex',
-                                            justifyContent: 'space-between',
-                                            alignItems: 'center',
-                                            gap: '1rem',
-                                            cursor: 'pointer',
-                                            textAlign: 'left',
-                                        }}
-                                    >
-                                        <span style={{ fontSize: '1.08rem', fontWeight: 700 }}>{item.q}</span>
-                                        <span style={{ fontSize: '1.25rem', color: 'var(--accent-color)' }}>
-                                            {isOpen ? '−' : '+'}
-                                        </span>
-                                    </button>
-                                    <AnimatePresence initial={false}>
-                                        {isOpen && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: 'auto', opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                style={{ overflow: 'hidden' }}
-                                            >
-                                                <p style={{ margin: '0 0 1.5rem 0', maxWidth: '760px', lineHeight: 1.7, opacity: 0.8, fontWeight: 300 }}>
-                                                    {item.a}
-                                                </p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </section>
-
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
-                <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
-                    <div
-                        style={{
-                            border: '1px solid var(--border-color)',
-                            padding: 'clamp(2rem, 5vw, 4rem)',
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            gap: '2rem',
-                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                        }}
-                    >
-                        <div style={{ maxWidth: '620px' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                READY TO RANK IN NEW JERSEY?
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn New Jersey Searches Into Steady Calls &amp; Leads
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                Request a free New Jersey SEO audit. You will get a clear breakdown of your Google
-                                Business Profile gaps, county competition, and a practical 90-day plan to win more
-                                local customers.
-                            </p>
-                        </div>
-                        <Link
-                            to="/contact"
-                            style={{
-                                backgroundColor: 'var(--accent-color)',
-                                color: '#ffffff',
-                                padding: '1.1rem 2.1rem',
-                                fontSize: '12px',
-                                fontWeight: 800,
-                                letterSpacing: '0.14em',
-                                textTransform: 'uppercase',
-                                textDecoration: 'none',
-                            }}
-                        >
-                            Request Free NJ Audit ↗
-                        </Link>
-                    </div>
-                </section>
-            </main>
-
-            <Footer theme={theme} />
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-6">
+          <Compass className="w-3.5 h-3.5" />
+          Garden State Multi-County Search &amp; Map Pack Strategy
         </div>
-    );
+
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-6">
+              New Jersey SEO Services Engineered for County-Wide Local Dominance
+            </h1>
+            <p className={`text-base sm:text-lg leading-relaxed mb-5 ${isDark ? 'text-stone-300' : 'text-stone-700'}`}>
+              New Jersey is the most densely populated state in America, yet search behavior here splits cleanly across tight county lines and major highway corridors. A homeowner in Bergen County, a clinic patient in Edison, and a facility manager in Cherry Hill rarely click the same generic statewide ad.
+            </p>
+            <p className={`text-base leading-relaxed mb-8 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+              As a dedicated New Jersey SEO consultant, I build white-hat organic search and Google Business Profile systems that capture high-intent local buyers without wasting budget on overlapping paid clicks or thin doorway templates.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-all shadow-lg shadow-emerald-600/20">
+                Request Your Free NJ SEO Audit <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/local-seo" className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold border transition-all ${isDark ? 'border-stone-700 bg-stone-900 text-stone-200 hover:border-emerald-500/50' : 'border-stone-300 bg-white text-stone-800'}`}>
+                Explore Local SEO Process
+              </Link>
+            </div>
+          </div>
+
+          {/* Visual 1: NJ Multi-County Telemetry SVG */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border shadow-2xl ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">
+                New Jersey Multi-County Growth Telemetry
+              </div>
+              <svg viewBox="0 0 420 240" className="w-full h-auto" role="img" aria-label="New Jersey County Search Growth Dashboard">
+                <rect x="0" y="0" width="420" height="240" rx="14" fill="#0d1014" />
+                <rect x="16" y="16" width="120" height="64" rx="10" fill="#151a21" stroke="#1f2937" />
+                <text x="26" y="38" fill="#9ca3af" fontSize="10">NJ Map Pack Calls</text>
+                <text x="26" y="64" fill="#34d399" fontSize="20" fontWeight="800">+285%</text>
+
+                <rect x="150" y="16" width="120" height="64" rx="10" fill="#151a21" stroke="#1f2937" />
+                <text x="160" y="38" fill="#9ca3af" fontSize="10">County Keywords</text>
+                <text x="160" y="64" fill="#f3f4f6" fontSize="20" fontWeight="800">140+ Top 3</text>
+
+                <rect x="284" y="16" width="120" height="64" rx="10" fill="#151a21" stroke="#1f2937" />
+                <text x="294" y="38" fill="#9ca3af" fontSize="10">Citation Accuracy</text>
+                <text x="294" y="64" fill="#60a5fa" fontSize="20" fontWeight="800">99.2%</text>
+
+                <text x="18" y="112" fill="#d1d5db" fontSize="11" fontWeight="700">6-MONTH ORGANIC LEAD TRAJECTORY (BERGEN • ESSEX • MIDDLESEX)</text>
+                <path d="M 24 202 C 95 195, 165 168, 235 142 C 300 118, 350 105, 396 96" fill="none" stroke="#10b981" strokeWidth="3.5" />
+                <circle cx="396" cy="96" r="5" fill="#34d399" />
+                <text x="24" y="224" fill="#6b7280" fontSize="10">Month 1</text>
+                <text x="195" y="224" fill="#6b7280" fontSize="10">Month 3</text>
+                <text x="355" y="224" fill="#6b7280" fontSize="10">Month 6</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #1 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Why Garden State Service Businesses Win With County-First Organic Search
+            </h2>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+              New Jersey consumers rarely search by state name alone. They search by town, county, and nearby highway—“emergency plumber Bergen County,” “personal injury lawyer Newark NJ,” or “SEO company Middlesex County.” Businesses that rely only on paid ads pay steep premiums in overlapping auctions against New York and Philadelphia metro advertisers, watching their cost per lead climb every quarter.
+            </p>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+              When your website is structured around real county and corridor intent, Google rewards you with durable organic rankings and wider Map Pack visibility—turning one-time searchers into repeat Garden State customers at a fraction of paid ad costs.
+            </p>
+            <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+              By pairing high-volume statewide terms with faster-ranking county and municipality modifiers, we help New Jersey contractors, medical practices, and B2B firms capture immediate calls while steadily building domain authority for competitive regional keywords.
+            </p>
+          </div>
+
+          {/* Visual 2: NJ Corridor Hub SVG */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border ${isDark ? 'bg-[#121417] border-stone-800' : 'bg-stone-50 border-stone-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">
+                NJ Hub-and-Spoke Authority Flow
+              </div>
+              <svg viewBox="0 0 400 185" className="w-full h-auto" role="img" aria-label="New Jersey Hub and Spoke SEO Architecture">
+                <rect x="0" y="0" width="400" height="185" rx="12" fill="#0d1014" />
+                <rect x="125" y="18" width="150" height="36" rx="8" fill="#065f46" stroke="#34d399" />
+                <text x="200" y="40" textAnchor="middle" fill="#ecfdf5" fontSize="11" fontWeight="700">New Jersey Core Hub</text>
+
+                <line x1="200" y1="54" x2="70" y2="110" stroke="#34d399" strokeWidth="1.5" />
+                <line x1="200" y1="54" x2="200" y2="110" stroke="#34d399" strokeWidth="1.5" />
+                <line x1="200" y1="54" x2="330" y2="110" stroke="#34d399" strokeWidth="1.5" />
+
+                <rect x="16" y="110" width="108" height="52" rx="8" fill="#151a21" stroke="#374151" />
+                <text x="70" y="133" textAnchor="middle" fill="#f3f4f6" fontSize="10" fontWeight="700">North Jersey</text>
+                <text x="70" y="150" textAnchor="middle" fill="#9ca3af" fontSize="9">Bergen • Essex • Hudson</text>
+
+                <rect x="146" y="110" width="108" height="52" rx="8" fill="#151a21" stroke="#374151" />
+                <text x="200" y="133" textAnchor="middle" fill="#f3f4f6" fontSize="10" fontWeight="700">Central Jersey</text>
+                <text x="200" y="150" textAnchor="middle" fill="#9ca3af" fontSize="9">Middlesex • Somerset</text>
+
+                <rect x="276" y="110" width="108" height="52" rx="8" fill="#151a21" stroke="#374151" />
+                <text x="330" y="133" textAnchor="middle" fill="#f3f4f6" fontSize="10" fontWeight="700">Shore &amp; South</text>
+                <text x="330" y="150" textAnchor="middle" fill="#9ca3af" fontSize="9">Monmouth • Camden</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #2 */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-3xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            Mapping Search Behavior Across North, Central, and South New Jersey
+          </h2>
+          <p className={`text-base ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+            Each New Jersey region carries distinct competition levels, commuter patterns, and keyword modifiers. We tailor your landing pages and local citations to match how residents in each region actually search.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 mb-10">
+          {njRegions.map((r) => (
+            <div key={r.region} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5" /> {r.counties}
+              </div>
+              <h3 className="text-lg font-bold mb-2">{r.region}</h3>
+              <div className="text-xs font-semibold text-stone-400 mb-3">{r.cities}</div>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>{r.notes}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Visual 3: Highway Corridor Geo-Grid Matrix */}
+        <div className={`p-6 rounded-2xl border ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="text-sm font-bold text-emerald-400 flex items-center gap-2">
+              <Route className="w-4 h-4" /> Garden State Corridor Geo-Grid Targets
+            </span>
+            <span className="text-xs text-stone-400">NJ Turnpike • Garden State Pkwy • Route 1 • I-287</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-center">
+            {[
+              'Hackensack / Paramus',
+              'Jersey City / Hoboken',
+              'Newark / Montclair',
+              'Morristown / Parsippany',
+              'Edison / Woodbridge',
+              'Princeton / New Brunswick',
+              'Red Bank / Freehold',
+              'Cherry Hill / Mount Laurel',
+            ].map((hub) => (
+              <div key={hub} className="p-3 rounded-xl bg-[#121417] border border-stone-800 text-stone-200 font-semibold">
+                {hub}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #3 & #4 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-6">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              How We Build Town-Level Authority Without Triggering Doorway Spam
+            </h2>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+              Many New Jersey websites get penalized or filtered out of search results because they clone 40 identical town pages with only the municipality name swapped. Google’s helpful content systems easily spot thin duplication, leaving those URLs stuck in "Crawled – currently not indexed" status.
+            </p>
+            <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+              Instead, we consolidate overlapping towns into strong county-corridor hubs supported by original project notes, neighborhood FAQs, internal links, and verified customer reviews—giving every indexed URL clear, defensible value.
+            </p>
+            <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+              Each county hub addresses local permitting realities, commuter patterns, and specific service expectations across Bergen, Essex, Middlesex, Monmouth, and Camden Counties so searchers immediately recognize genuine local expertise.
+            </p>
+          </div>
+
+          <div className="lg:col-span-6">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Solving the Service-Area Business Challenge for NJ Contractors &amp; Clinics
+            </h2>
+            <div className={`p-6 rounded-2xl border space-y-3 ${isDark ? 'bg-[#121417] border-stone-800' : 'bg-stone-50 border-stone-200'}`}>
+              {sabChecklist.map((item) => (
+                <div key={item} className="flex items-start gap-3 text-sm">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span className={isDark ? 'text-stone-200' : 'text-stone-800'}>{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #5: Sectors */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-3xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            Commercial Sectors Driving High-Margin Organic Leads in New Jersey
+          </h2>
+          <p className={`text-base ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+            From residential trades to multi-county legal and medical practices, New Jersey businesses use local SEO to build predictable phone and form volume year-round.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {njSectors.map((sec) => (
+            <div key={sec.name} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+              <Building2 className="w-6 h-6 text-emerald-400 mb-3" />
+              <h3 className="text-lg font-bold mb-2">{sec.name}</h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>{sec.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* H2 #6: Quarterly Plan + Visual 4 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Quarterly Execution Plan: From Technical Cleanup to Statewide Map Dominance
+            </h2>
+            <p className={`text-base ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+              Clear deliverables every 30 days—with zero guesswork, zero risky link schemes, and full Search Console &amp; call-tracking transparency.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 mb-10">
+            {quarterlyPlan.map((step) => (
+              <div key={step.phase} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#121417] border-stone-800' : 'bg-stone-50 border-stone-200'}`}>
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">{step.phase}</div>
+                <h3 className="text-lg font-bold mb-4">{step.title}</h3>
+                <ul className={`space-y-2.5 text-sm ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+                  {step.bullets.map((b) => (
+                    <li key={b} className="flex items-start gap-2">
+                      <TrendingUp className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Visual 4: NJ Citation & Entity Scoreboard */}
+          <div className={`p-6 rounded-2xl border ${isDark ? 'bg-[#121417] border-stone-800' : 'bg-stone-50 border-stone-200'}`}>
+            <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4">
+              Garden State Authority &amp; Conversion Benchmarks
+            </div>
+            <div className="grid sm:grid-cols-4 gap-4 text-center">
+              {[
+                { k: 'Mobile LCP Target', v: '< 1.8s' },
+                { k: 'Directory NAP Sync', v: '60+ Portals' },
+                { k: 'Schema Validation', v: '100% Clean' },
+                { k: 'Contract Lock-In', v: 'None' },
+              ].map((stat) => (
+                <div key={stat.k} className="p-4 rounded-xl bg-[#181b20] border border-stone-800">
+                  <div className="text-xl font-extrabold text-emerald-400">{stat.v}</div>
+                  <div className="text-xs text-stone-400 mt-1">{stat.k}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #7: AI Search / GEO + Visual 5 */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-6">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-3">
+            <Bot className="w-4 h-4" /> AI Search &amp; Entity Optimization
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            Structuring Your NJ Website for AI Search Answers &amp; Local Entities
+          </h2>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+            Searchers across New Jersey increasingly rely on Google AI Overviews, ChatGPT, and Perplexity to compare local agencies, contractors, and clinics before clicking a single website.
+          </p>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            By pairing clear question-and-answer formatting with verified New Jersey entity citations and LocalBusiness JSON-LD, your brand becomes the authoritative source AI engines quote and recommend.
+          </p>
+        </div>
+
+        {/* Visual 5: Bespoke NJ Entity Graph SVG */}
+        <div className="lg:col-span-6">
+          <div className={`p-5 rounded-2xl border ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+            <svg viewBox="0 0 420 180" className="w-full h-auto" role="img" aria-label="New Jersey Entity and AI Search Graph">
+              <rect x="0" y="0" width="420" height="180" rx="12" fill="#0d1014" />
+              <text x="20" y="28" fill="#6ee7b7" fontSize="11" fontWeight="700">AI OVERVIEW &amp; GEO ENTITY TRUST SIGNALS</text>
+              <rect x="20" y="48" width="175" height="48" rx="8" fill="#151a21" stroke="#10b981" />
+              <text x="107" y="70" textAnchor="middle" fill="#f3f4f6" fontSize="10" fontWeight="700">Verified NJ Business Entity</text>
+              <text x="107" y="86" textAnchor="middle" fill="#9ca3af" fontSize="9">GBP + Apple Maps + BBB</text>
+
+              <rect x="225" y="48" width="175" height="48" rx="8" fill="#151a21" stroke="#3b82f6" />
+              <text x="312" y="70" textAnchor="middle" fill="#f3f4f6" fontSize="10" fontWeight="700">Answer-First Service Pages</text>
+              <text x="312" y="86" textAnchor="middle" fill="#9ca3af" fontSize="9">FAQPage + Service Schema</text>
+
+              <rect x="95" y="118" width="230" height="44" rx="8" fill="#064e3b" stroke="#34d399" />
+              <text x="210" y="144" textAnchor="middle" fill="#ecfdf5" fontSize="11" fontWeight="700">Cited in Google AI &amp; Map Pack Top 3</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #8: NJ Keyword & Competitor Strategy */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className={`p-8 rounded-3xl border ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            High-Volume vs. Low-Competition New Jersey Keywords That Drive Real Pipeline
+          </h2>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+            Competitors ranking at the top of New Jersey search results rarely rely on a single keyword. Instead, they map commercial intent across three distinct layers: broad statewide head terms like "New Jersey SEO company" and "NJ digital marketing," mid-tier county phrases such as "Bergen County HVAC repair" or "Middlesex County family law," and low-competition, high-urgency queries tied to specific towns and services.
+          </p>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            In North and Central Jersey, national lead aggregators like Angi, Thumbtack, and Yelp frequently dominate page one because local service businesses leave their on-page headings vague and their Google Business Profiles incomplete. By structuring clear service-plus-county landing pages, optimizing Core Web Vitals for mobile commuters, and earning genuine Garden State backlinks from chambers and local sponsorships, your owned website steadily displaces middlemen.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Equally important is how modern New Jersey buyers evaluate trust once they click. We integrate clear service guarantees, real project photography, transparent process breakdowns, and structured FAQPage schema—ensuring both human visitors and AI search engines recognize your company as an established New Jersey provider worth calling first.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Whether you serve residential homeowners in Bergen, Morris, and Monmouth Counties or run commercial B2B operations along the Route 1 and I-287 corridors, every monthly sprint focuses on measurable revenue indicators: Google Business Profile phone calls, direction requests, non-branded organic clicks, and Map Pack geo-grid expansion. You receive direct strategist communication, clear Search Console reporting, and 100% white-hat execution built to survive core algorithm updates.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            If your current agency is still copying and pasting identical paragraphs across dozens of New Jersey town pages or relying solely on paid clicks to keep your schedule full, transitioning to county-first local SEO will lower your acquisition cost and build lasting search equity across the Garden State.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            When you request a New Jersey SEO audit, we inspect your live Google Business Profile categories, compare your review velocity and citation accuracy against the top three Map Pack competitors in your target county, check Core Web Vitals on mobile, and identify immediate keyword gaps across North, Central, and South Jersey. You walk away with a clear, actionable 90-day roadmap showing exactly which technical fixes, county hub pages, and regional backlinks will generate the fastest return on investment for your business.
+          </p>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Every deliverable is built for long-term stability under Google’s helpful content and spam guidelines—giving your team a reliable, owned source of exclusive Garden State leads month after month.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Whether your priority is dominating Bergen County home-service searches, capturing corporate B2B contracts in Middlesex and Somerset Counties, or expanding Map Pack calls along the Jersey Shore, our county-first approach turns regional search demand into predictable booked revenue without long-term lock-in contracts.
+          </p>
+          <div className="grid sm:grid-cols-3 gap-4 mt-6 text-xs">
+            <div className="p-4 rounded-xl bg-[#121417] border border-stone-800">
+              <div className="text-emerald-400 font-bold uppercase mb-1">High-Volume Anchors</div>
+              <div className="text-stone-300">New Jersey SEO services, NJ local SEO company, Bergen &amp; Essex County commercial queries</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#121417] border border-stone-800">
+              <div className="text-emerald-400 font-bold uppercase mb-1">Fast-Win Low Competition</div>
+              <div className="text-stone-300">Town-modified emergency trades, specialty clinics, and B2B corridor services along Route 1 &amp; I-287</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#121417] border border-stone-800">
+              <div className="text-emerald-400 font-bold uppercase mb-1">AI &amp; Voice Intent</div>
+              <div className="text-stone-300">Comparison and "best rated near me" queries formatted for Google AI Overviews &amp; ChatGPT</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #9: FAQ */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-10">
+          New Jersey Local SEO Questions From Business Owners
+        </h2>
+        <div className="space-y-4">
+          {faqs.map((f, idx) => {
+            const open = openFaq === idx;
+            return (
+              <div key={f.q} className={`rounded-2xl border overflow-hidden ${isDark ? 'bg-[#181b20] border-stone-800' : 'bg-white border-stone-200'}`}>
+                <button type="button" onClick={() => setOpenFaq(open ? null : idx)} className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold">
+                  <span>{f.q}</span>
+                  {open ? <ChevronUp className="w-5 h-5 text-emerald-400 shrink-0" /> : <ChevronDown className="w-5 h-5 text-stone-400 shrink-0" />}
+                </button>
+                {open && <div className={`px-6 pb-5 text-sm leading-relaxed ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>{f.a}</div>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* H2 #9: CTA */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-center shadow-2xl">
+          <PhoneCall className="w-10 h-10 mx-auto mb-4 text-emerald-200" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
+            Build Lasting Organic Authority Across New Jersey
+          </h2>
+          <p className="text-base sm:text-lg text-emerald-100 max-w-2xl mx-auto mb-8">
+            Get a free county-by-county visibility audit showing where your New Jersey competitors outrank you—and the exact steps to win those calls.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link to="/contact" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white text-stone-950 font-bold hover:bg-stone-100 transition-all">
+              Claim Your Free NJ SEO Audit <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/seo-services-in-usa" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-stone-950/30 hover:bg-stone-950/50 text-white font-semibold border border-white/25 transition-all">
+              All USA Locations
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default NewJerseySEO;

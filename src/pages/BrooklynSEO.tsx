@@ -1,993 +1,502 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import Footer from '../sections/Footer';
+import {
+  ArrowRight,
+  Award,
+  Bot,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Compass,
+  MapPin,
+  Search,
+  Star,
+  Store,
+  Wrench,
+} from 'lucide-react';
 
 interface BrooklynSEOProps {
-    theme: 'light' | 'dark';
+  theme?: 'light' | 'dark';
 }
 
-const whyBrooklynSeoMatters = [
-    {
-        num: '01',
-        title: 'Stand Out Across Diverse Brooklyn Neighborhoods',
-        desc: 'Brooklyn covers dozens of distinct residential and commercial pockets—from waterfront lofts in DUMBO to brownstones in Park Slope and busy storefronts along Flatbush Avenue. Ranking in the top three Google Maps spots ensures local residents call your business before scrolling down.',
-    },
-    {
-        num: '02',
-        title: 'Stop Losing Margin to Expensive Metro Ad Clicks',
-        desc: 'Paid search clicks in Brooklyn frequently carry steep metro bidding costs—$30 to $80+ per click for contractors, dental studios, legal offices, and home service crews. Building organic visibility through white-hat SEO services in Brooklyn brings steady inquiries without paying for every click.',
-    },
-    {
-        num: '03',
-        title: 'Match How Locals Search by Neighborhood & Subway Line',
-        desc: 'Brooklyn residents rarely search generically when they need help nearby. They search by neighborhood—such as Williamsburg, Greenpoint, Carroll Gardens, Fort Greene, Bushwick, or Bay Ridge. Structuring your website around real neighborhood intent puts your brand where buyers look.',
-    },
-    {
-        num: '04',
-        title: 'Convert Mobile "Near Me" Searches Into Walk-Ins & Calls',
-        desc: 'Customers search on their phones while walking along Bedford Avenue, Atlantic Avenue, or Cortelyou Road. A well-maintained Google Business Profile with accurate hours, real team photos, and fast click-to-call buttons turns mobile searches into booked appointments.',
-    },
-    {
-        num: '05',
-        title: 'Earn Immediate Trust With Selective Brooklyn Homeowners',
-        desc: 'Whether someone is booking a contractor in Cobble Hill or a pediatrician in Brooklyn Heights, they check reviews, credentials, and mobile site speed before reaching out. Consistent directory listings and authentic 5-star feedback give local shoppers confidence to choose you first.',
-    },
-    {
-        num: '06',
-        title: 'Appear in Google AI Overviews & Local Recommendations',
-        desc: 'More local residents now ask full questions in Google AI Overviews and voice assistants before selecting a provider. Clear service explanations, clean schema markup, and trusted Brooklyn citations help search engines recommend your business accurately.',
-    },
-];
+const BrooklynSEO: React.FC<BrooklynSEOProps> = ({ theme = 'dark' }) => {
+  const isDark = theme === 'dark';
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-const brooklynGrowthDrivers = [
-    {
-        title: 'Dedicated Brooklyn SEO Company & Local Consultant',
-        desc: 'Working with a hands-on SEO consultant in Brooklyn means your site never gets pushed through generic templates. Whether you run a growing studio or need small business SEO in Brooklyn, every technical fix and page update is built around local revenue.',
-    },
-    {
-        title: 'Williamsburg, DUMBO & Downtown Brooklyn SEO Services',
-        desc: 'From Williamsburg SEO services for independent shops and clinics to DUMBO & Downtown Brooklyn SEO for B2B firms and offices, we structure each page around real neighborhood demand rather than broad, low-converting phrases.',
-    },
-    {
-        title: 'Park Slope Local SEO & Brownstone Belt Coverage',
-        desc: 'Our Park Slope local SEO and Carroll Gardens strategies help residential contractors, family practices, and neighborhood service brands win Google Maps 3-Pack calls across Brownstone Brooklyn and nearby zip codes.',
-    },
-    {
-        title: 'Google Business Profile Optimization Brooklyn & Technical Speed',
-        desc: 'Pairing Google Business Profile optimization in Brooklyn with fast technical SEO services in Brooklyn and white-hat link building keeps mobile pages responsive and builds lasting domain authority.',
-    },
-];
+  const pageTitle = 'SEO Services in Brooklyn | Rank #1 on Brooklyn Maps & Search';
+  const pageDescription =
+    'Grow local calls with white-hat SEO services in Brooklyn NY. Rank #1 in Google Maps 3-Pack and organic search across Williamsburg, Park Slope, DUMBO, and Bay Ridge.';
+  const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-brooklyn';
 
-const brooklynCorridors = [
+  const corridors = [
     {
-        corridor: 'North Brooklyn',
-        neighborhoods: 'Williamsburg, Greenpoint, Bushwick, East Williamsburg',
-        focus: 'High-volume hospitality, creative studios, fitness, dental, and retail Map Pack competition—requiring crisp category alignment and steady review velocity.',
+      zone: 'North Brooklyn (Williamsburg, Greenpoint, Bushwick)',
+      detail:
+        'Design-savvy consumers, creative agencies, hospitality, and boutique wellness clinics dominate search volume. Strong visual GBP galleries, neighborhood modifiers, and fast mobile UX win clicks.',
     },
     {
-        corridor: 'Downtown & Brownstone Brooklyn',
-        neighborhoods: 'DUMBO, Downtown Brooklyn, Brooklyn Heights, Park Slope, Carroll Gardens, Cobble Hill, Fort Greene',
-        focus: 'Residential home services, legal offices, clinics, and B2B firms—pairing fast mobile landing pages with street-accurate local trust signals.',
+      zone: 'DUMBO, Downtown Brooklyn & Brooklyn Heights',
+      detail:
+        'Tech startups, legal offices, and B2B firms compete for high-intent commercial keywords. Authoritative editorial backlinks and clean entity schema separate leaders from template sites.',
     },
     {
-        corridor: 'Central & South Brooklyn',
-        neighborhoods: 'Crown Heights, Bed-Stuy, Prospect Heights, Bay Ridge, Bensonhurst, Sheepshead Bay, Midwood',
-        focus: 'Clean NAP directory listings, neighborhood service-area pages, and direct click-to-call conversion flows for local trades and family practices.',
+      zone: 'Brownstone Belt (Park Slope, Carroll Gardens, Cobble Hill, Fort Greene)',
+      detail:
+        'Homeowners actively search for brownstone restoration, HVAC, plumbing, pediatricians, and family dentists. Detailed service pages backed by verified neighborhood reviews convert at high rates.',
     },
-];
+    {
+      zone: 'South Brooklyn (Bay Ridge, Bensonhurst, Sheepshead Bay, Midwood)',
+      detail:
+        'Tight-knit residential communities rely heavily on Google Maps 3-Pack trust, clear phone accessibility, and consistent NAP citations across local directories.',
+    },
+  ];
 
-const brooklynDeliverables = [
+  const playbookSteps = [
     {
-        num: '01',
-        title: 'Brooklyn Google Business Profile & Map Pack Tuning',
-        desc: 'Selecting accurate primary and secondary categories, configuring neighborhood service areas safely, publishing local updates, adding real storefront or crew photos, and building a guideline-safe review workflow.',
+      icon: Wrench,
+      title: 'Technical & Mobile Speed Remediation',
+      desc: 'Brooklyn searchers browse on phones while commuting on the L, G, F, or R trains. We optimize Core Web Vitals, clean up crawl errors, and ensure instant tap-to-call conversion.',
     },
     {
-        num: '02',
-        title: 'Neighborhood & Service Pages Without Doorway Spam',
-        desc: 'Writing original, genuinely helpful pages for your core services and Brooklyn neighborhoods—reflecting real local logistics and customer questions instead of publishing thin copy-pasted templates.',
+      icon: Star,
+      title: 'Review Velocity & Geo-Tagged Job Proof',
+      desc: 'We implement ethical review workflows that encourage customers to mention their Brooklyn neighborhood and service type naturally, reinforcing Map Pack relevance.',
     },
     {
-        num: '03',
-        title: 'On-Page SEO for Brooklyn Search Intent',
-        desc: 'Crafting clear H1–H3 headings, concise title tags, persuasive meta descriptions, and internal link paths that guide Brooklyn visitors straight to your quote form or phone line.',
+      icon: Search,
+      title: 'High-Intent & Low-Competition Keyword Mapping',
+      desc: 'We pair competitive head terms like "Brooklyn SEO company" and "Brooklyn contractor" with faster-ranking neighborhood phrases across Williamsburg, Park Slope, and Bay Ridge.',
     },
     {
-        num: '04',
-        title: 'Brooklyn Directory Citations & NAP Cleanup',
-        desc: 'Auditing and fixing mismatched suite numbers, old phone lines, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, Angi, and Brooklyn business directories so search engines trust your address.',
+      icon: Store,
+      title: 'Local Citations & Community Authority Links',
+      desc: 'We sync directory records across Apple Maps, Yelp, BBB, and Brooklyn Chamber listings while earning regional editorial mentions that lift domain prominence.',
     },
-    {
-        num: '05',
-        title: 'Technical SEO, Mobile Speed & Schema',
-        desc: 'Resolving crawl bottlenecks, heavy mobile scripts, and canonical issues while adding LocalBusiness, Service, and FAQPage JSON-LD schema so Google reads your Brooklyn footprint accurately.',
-    },
-    {
-        num: '06',
-        title: 'White-Hat Brooklyn Digital PR & Local Backlinks',
-        desc: 'Earning real editorial links from Brooklyn chambers of commerce, neighborhood blogs, trade associations, and community partners to strengthen domain authority safely.',
-    },
-];
+  ];
 
-const brooklynRoadmap = [
+  const brooklynIndustries = [
+    { name: 'Brownstone Contractors, HVAC & Plumbing', note: 'Capture high-margin renovation and emergency home repair calls without paying shared lead brokers.' },
+    { name: 'Dental, Pediatric & Wellness Clinics', note: 'Fill appointment calendars across Park Slope, Williamsburg, and Bay Ridge with neighborhood patient trust.' },
+    { name: 'Independent Law & Accounting Practices', note: 'Rank for family law, real estate closings, and small-business tax queries across Downtown Brooklyn.' },
+    { name: 'Creative Studios, Boutiques & Hospitality', note: 'Turn local "near me" discovery and AI recommendations into steady foot traffic and inquiries.' },
+  ];
+
+  const faqs = [
     {
-        period: 'MONTH 1 • AUDIT & SYNC',
-        title: 'Brooklyn Technical Audit, GBP Fixes & Citations',
-        points: [
-            'Complete website crawl, mobile Core Web Vitals check, and conversion review',
-            'Google Business Profile category, service-area, and Q&A optimization for Brooklyn',
-            'Cleaning duplicate listings and mismatched suite/phone citations across directories',
-            'Mapping neighborhood and service keywords to high-intent landing pages',
+      q: 'Why do neighborhood names matter so much for SEO services in Brooklyn?',
+      a: 'Brooklyn has over 2.5 million residents spread across deeply distinct neighborhoods. Someone in Greenpoint rarely wants to travel to Sheepshead Bay for a dentist or local contractor. Incorporating natural neighborhood context helps Google match your business to nearby high-intent searchers.',
+    },
+    {
+      q: 'How can an independent Brooklyn business outrank national chains on Google?',
+      a: 'National chains often rely on generic corporate pages with weak local signals. By pairing a hyper-optimized Google Business Profile, genuine Brooklyn customer reviews, neighborhood-specific service pages, and fast mobile performance, local brands routinely beat big chains in the Maps 3-Pack.',
+    },
+    {
+      q: 'How long does it take to see results from Brooklyn local SEO?',
+      a: 'Most Brooklyn businesses see noticeable Google Business Profile call and direction increases within 45 to 60 days, while competitive organic keyword rankings across multiple corridors compound steadily over months three to six.',
+    },
+    {
+      q: 'Do you optimize Brooklyn websites for AI search engines like ChatGPT and Perplexity?',
+      a: 'Yes. We format service explanations cleanly, deploy validated LocalBusiness and FAQPage schema, and strengthen third-party Brooklyn citations so AI search tools recommend your business accurately.',
+    },
+    {
+      q: 'What kind of Brooklyn businesses get the highest ROI from local SEO?',
+      a: 'Home improvement and brownstone contractors, HVAC and plumbing teams, dental and medical clinics, family and injury law firms, and B2B studios in DUMBO and Downtown Brooklyn see exceptional ROI because a single booked client covers months of optimization.',
+    },
+    {
+      q: 'Can you help if my Google Business Profile in Brooklyn was suspended or lost rankings?',
+      a: 'Yes. We audit NAP inconsistencies, category conflicts, and guideline compliance issues to restore clean Map Pack eligibility and rebuild lost visibility safely.',
+    },
+    {
+      q: 'How do you track whether Brooklyn SEO is actually bringing in phone calls?',
+      a: 'We configure UTM-tagged Google Business Profile links, Google Search Console tracking, and form/call attribution so you see exact call counts, direction requests, and non-branded keyword growth every month.',
+    },
+  ];
+
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.localseoexpertpro.com/' },
+          { '@type': 'ListItem', position: 2, name: 'SEO Services in USA', item: 'https://www.localseoexpertpro.com/seo-services-in-usa' },
+          { '@type': 'ListItem', position: 3, name: 'SEO Services in Brooklyn', item: canonicalUrl },
         ],
-    },
-    {
-        period: 'MONTH 2 • CONTENT & ON-PAGE',
-        title: 'Service Pages, Neighborhood Copy & Schema Rollout',
-        points: [
-            'Rewriting core service pages around natural Brooklyn buyer intent',
-            'Publishing original North, Brownstone, and South Brooklyn service-area pages',
-            'Implementing LocalBusiness, Service, and FAQPage JSON-LD structured data',
-            'Launching a simple post-service review workflow for steady 5-star growth',
-        ],
-    },
-    {
-        period: 'MONTH 3–4 • AUTHORITY & LEADS',
-        title: 'Local Brooklyn Backlinks & Map Pack Expansion',
-        points: [
-            'Building white-hat links from Brooklyn community and industry publications',
-            'Tracking organic phone calls, form submissions, and Map Pack grid rankings',
-            'Refining call-to-action placement to lift booked estimates per visit',
-            'Expanding keyword reach across adjacent Brooklyn neighborhoods',
-        ],
-    },
-];
+      },
+      {
+        '@type': 'Service',
+        name: 'SEO Services in Brooklyn',
+        serviceType: 'Brooklyn Local SEO & Neighborhood Map Pack Optimization',
+        description: pageDescription,
+        url: canonicalUrl,
+        areaServed: { '@type': 'Place', name: 'Brooklyn, New York, NY' },
+        provider: { '@type': 'ProfessionalService', name: 'Asikur Rahman Asik', url: 'https://www.localseoexpertpro.com/' },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
 
-const brooklynFaqs = [
-    {
-        id: '01',
-        q: 'How long do SEO services in Brooklyn take to generate more calls?',
-        a: 'Most Brooklyn businesses see early Google Maps visibility and call growth within 30 to 60 days after Google Business Profile tuning and citation cleanup. Competitive Page-1 organic rankings across Williamsburg, Park Slope, or Downtown Brooklyn typically build steadily over 90 to 120 days.',
-    },
-    {
-        id: '02',
-        q: 'Can a local business in Brooklyn outrank big regional chains on Google Maps?',
-        a: 'Yes. Google Maps heavily weights local proximity, accurate category selection, consistent Brooklyn citations, and authentic customer reviews. An independent business with strong neighborhood signals regularly outranks larger chains within its service radius.',
-    },
-    {
-        id: '03',
-        q: 'Do you build separate pages for every Brooklyn neighborhood?',
-        a: 'Only when your business genuinely serves those neighborhoods and each page provides real, distinct value. We avoid thin, repetitive templates that only swap neighborhood names, because Google filters doorway pages.',
-    },
-    {
-        id: '04',
-        q: 'How do you handle service-area businesses in Brooklyn without a storefront?',
-        a: 'If you dispatch crews from a warehouse, studio, or home office without walk-in hours, we configure your Google Business Profile as a service-area business following Google guidelines so your listing stays compliant and avoids suspension.',
-    },
-    {
-        id: '05',
-        q: 'Why invest in Brooklyn local SEO instead of running Google Ads alone?',
-        a: 'Paid clicks in Brooklyn can easily cost $30 to $80+ in competitive trades and professional services, and calls stop the moment you pause your ad budget. Organic SEO builds lasting visibility in Google Maps and Page 1 that lowers your cost per lead over time.',
-    },
-    {
-        id: '06',
-        q: 'How do we measure ROI from Brooklyn SEO?',
-        a: 'We track click-to-call taps, quote request forms in GA4, Google Business Profile call and direction insights, and keyword rankings across your target Brooklyn zip codes every month.',
-    },
-];
+  return (
+    <div className={`min-h-screen pt-24 pb-20 transition-colors duration-300 ${isDark ? 'bg-[#121016] text-stone-100' : 'bg-stone-50 text-stone-900'}`}>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={canonicalUrl} />
+        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+      </Helmet>
 
-const BrooklynSEO: React.FC<BrooklynSEOProps> = ({ theme }) => {
-    const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-    const schemaData = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            {
-                '@type': 'BreadcrumbList',
-                itemListElement: [
-                    {
-                        '@type': 'ListItem',
-                        position: 1,
-                        name: 'Home',
-                        item: 'https://www.localseoexpertpro.com/',
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 2,
-                        name: 'SEO Services in USA',
-                        item: 'https://www.localseoexpertpro.com/locations',
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 3,
-                        name: 'SEO Services in Brooklyn',
-                        item: 'https://www.localseoexpertpro.com/seo-services-in-brooklyn',
-                    },
-                ],
-            },
-            {
-                '@type': 'Service',
-                '@id': 'https://www.localseoexpertpro.com/seo-services-in-brooklyn#service',
-                name: 'SEO Services in Brooklyn',
-                serviceType: 'Local SEO & Search Engine Optimization in Brooklyn',
-                areaServed: {
-                    '@type': 'Place',
-                    name: 'Brooklyn',
-                },
-                provider: {
-                    '@type': 'Person',
-                    name: 'Asikur Rahman Asik',
-                    url: 'https://www.localseoexpertpro.com/',
-                },
-                url: 'https://www.localseoexpertpro.com/seo-services-in-brooklyn',
-                description:
-                    'Grow local leads with white-hat SEO services in Brooklyn. Rank #1 in Google Maps 3-Pack and organic search across Williamsburg, DUMBO, and Park Slope.',
-            },
-            {
-                '@type': 'FAQPage',
-                mainEntity: brooklynFaqs.map((f) => ({
-                    '@type': 'Question',
-                    name: f.q,
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: f.a,
-                    },
-                })),
-            },
-        ],
-    };
-
-    return (
-        <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
-            <Helmet>
-                <title>SEO Services in Brooklyn | Rank #1 on Maps &amp; Search</title>
-                <meta
-                    name="description"
-                    content="Grow local leads with white-hat SEO services in Brooklyn. Rank #1 in Google Maps 3-Pack and organic search across Williamsburg, DUMBO, and Park Slope."
-                />
-                <meta
-                    name="keywords"
-                    content="SEO services Brooklyn, Brooklyn local SEO, Brooklyn SEO company, SEO consultant Brooklyn, Williamsburg SEO services, DUMBO SEO, Park Slope local SEO, Google Business Profile Brooklyn"
-                />
-                <link rel="canonical" href="https://www.localseoexpertpro.com/seo-services-in-brooklyn" />
-                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-                <meta name="googlebot" content="index, follow" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.localseoexpertpro.com/seo-services-in-brooklyn" />
-                <meta property="og:title" content="SEO Services in Brooklyn | Rank #1 on Maps &amp; Search" />
-                <meta
-                    property="og:description"
-                    content="Grow local leads with white-hat SEO services in Brooklyn. Rank #1 in Google Maps 3-Pack and organic search across Williamsburg, DUMBO, and Park Slope."
-                />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="SEO Services in Brooklyn | Rank #1 on Maps &amp; Search" />
-                <meta
-                    name="twitter:description"
-                    content="Grow local leads with white-hat SEO services in Brooklyn. Rank #1 in Google Maps 3-Pack and organic search across Williamsburg, DUMBO, and Park Slope."
-                />
-                <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
-            </Helmet>
-
-            <main style={{ paddingTop: 'calc(var(--header-height, 80px) + clamp(3rem, 6vw, 5rem))' }}>
-                {/* ── 1. HERO SECTION + VISUAL #1 ─────────────────────────────── */}
-                <section className="container" style={{ paddingBottom: 'clamp(3.5rem, 7vw, 6rem)' }}>
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                            gap: 'clamp(2rem, 5vw, 4.5rem)',
-                            alignItems: 'center',
-                        }}
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}
-                        >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
-                                <span
-                                    style={{
-                                        fontSize: '10px',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.3em',
-                                        opacity: 0.75,
-                                        textTransform: 'uppercase',
-                                    }}
-                                >
-                                    BROOKLYN SEARCH &amp; MAP PACK
-                                </span>
-                            </div>
-
-                            <h1
-                                style={{
-                                    fontSize: 'clamp(2.1rem, 4.5vw, 3.8rem)',
-                                    fontWeight: 900,
-                                    lineHeight: 1.03,
-                                    letterSpacing: '-0.04em',
-                                    margin: 0,
-                                }}
-                            >
-                                SEO Services in Brooklyn Built for{' '}
-                                <span style={{ color: 'var(--accent-color)' }}>Neighborhood Calls.</span>
-                            </h1>
-
-                            <p
-                                style={{
-                                    fontSize: 'clamp(1rem, 1.3vw, 1.15rem)',
-                                    lineHeight: 1.7,
-                                    fontWeight: 300,
-                                    opacity: 0.85,
-                                    margin: 0,
-                                }}
-                            >
-                                Ranking in Brooklyn takes genuine neighborhood precision—not cookie-cutter templates.
-                                Our white-hat <strong>SEO services in Brooklyn</strong> help local storefronts, studios,
-                                clinics, and service crews win the <strong>Google Maps 3-Pack</strong> and Page-1
-                                organic rankings across Williamsburg, DUMBO, Park Slope, Bushwick, and Bay Ridge so
-                                steady calls and quote requests come straight to your team.
-                            </p>
-
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.25rem' }}>
-                                <Link
-                                    to="/contact"
-                                    style={{
-                                        backgroundColor: 'var(--accent-color)',
-                                        color: '#ffffff',
-                                        padding: '1rem 1.85rem',
-                                        fontSize: '12px',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.14em',
-                                        textTransform: 'uppercase',
-                                        textDecoration: 'none',
-                                    }}
-                                >
-                                    Get a Free Brooklyn Audit ↗
-                                </Link>
-                                <a
-                                    href="#brooklyn-services"
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        color: 'var(--text-color)',
-                                        padding: '1rem 1.85rem',
-                                        fontSize: '12px',
-                                        fontWeight: 700,
-                                        letterSpacing: '0.14em',
-                                        textTransform: 'uppercase',
-                                        textDecoration: 'none',
-                                    }}
-                                >
-                                    Explore Brooklyn SEO ↓
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        {/* Visual #1: Brooklyn Neighborhood Growth Dashboard */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.97 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.7, delay: 0.1 }}
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#111111',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '1.25rem',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    BROOKLYN ORGANIC &amp; MAPS GROWTH
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>ALL BROOKLYN ZIPS</span>
-                            </div>
-
-                            <svg
-                                viewBox="0 0 420 175"
-                                role="img"
-                                aria-label="Brooklyn SEO growth chart showing rising organic calls across North, Brownstone, and South Brooklyn"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="0" y="0" width="420" height="175" rx="6" fill="#1a1a1a" />
-                                <line x1="24" y1="140" x2="396" y2="140" stroke="rgba(255,255,255,0.12)" />
-                                <path
-                                    d="M 28 134 C 98 124, 165 98, 232 68 C 298 40, 346 27, 392 19"
-                                    fill="none"
-                                    stroke="#10b981"
-                                    strokeWidth="3"
-                                    strokeLinecap="round"
-                                />
-                                <circle cx="28" cy="134" r="4" fill="#ff4212" />
-                                <circle cx="165" cy="98" r="4" fill="#ff4212" />
-                                <circle cx="298" cy="40" r="4" fill="#ff4212" />
-                                <circle cx="392" cy="19" r="5" fill="#10b981" />
-                                <text x="28" y="160" fill="rgba(255,255,255,0.55)" fontSize="10">WILLIAMSBURG</text>
-                                <text x="172" y="160" fill="rgba(255,255,255,0.55)" fontSize="10">PARK SLOPE</text>
-                                <text x="322" y="160" fill="#10b981" fontSize="10" fontWeight="700">BAY RIDGE</text>
-                            </svg>
-
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
-                                {[
-                                    { val: '#1–3', label: 'Brooklyn Map Pack' },
-                                    { val: '+305%', label: 'Organic Calls' },
-                                    { val: '0%', label: 'Ad Click Waste' },
-                                ].map((m) => (
-                                    <div key={m.label} style={{ border: '1px solid rgba(255,255,255,0.1)', padding: '0.75rem' }}>
-                                        <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ff4212' }}>{m.val}</div>
-                                        <div style={{ fontSize: '11px', opacity: 0.72 }}>{m.label}</div>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* ── 2. WHY BROOKLYN BUSINESSES NEED LOCAL SEO + VISUAL #2 ───── */}
-                <section style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderTop: '1px solid var(--border-color)' }}>
-                    <div className="container">
-                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                WHY BROOKLYN SEARCH IS DIFFERENT
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                Why Brooklyn Businesses Rely on Local SEO Over Expensive Paid Ads
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                Search behavior in Brooklyn is deeply neighborhood-driven. Whether a resident is
-                                comparing local options from a Park Slope stoop or searching near the Williamsburg
-                                waterfront, they trust businesses sitting at the top of Google Maps and organic results.
-                                Here is why <strong>Brooklyn local SEO</strong> builds stronger margins:
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {whyBrooklynSeoMatters.map((item) => (
-                                <div
-                                    key={item.num}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.75rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        {item.num}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #2: Brooklyn Before vs. After 120 Days */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    BROOKLYN SEO: BEFORE VS. AFTER 120 DAYS
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>WILLIAMSBURG &amp; PARK SLOPE BENCHMARK</span>
-                            </div>
-                            <svg
-                                viewBox="0 0 820 155"
-                                role="img"
-                                aria-label="Before and after Brooklyn SEO comparison showing Page 4 to Page 1 and #1 Map Pack growth"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="0" y="0" width="820" height="155" rx="6" fill="#1a1a1a" />
-                                <rect x="20" y="20" width="375" height="115" rx="5" fill="#222" stroke="rgba(255,255,255,0.12)" />
-                                <text x="38" y="46" fill="#ef4444" fontSize="11" fontWeight="800">BEFORE BROOKLYN SEO (DAY 0)</text>
-                                <text x="38" y="72" fill="#ffffff" fontSize="14" fontWeight="700">Page 4 Rankings • Outside Map Pack</text>
-                                <text x="38" y="96" fill="rgba(255,255,255,0.65)" fontSize="11">$30–$80/click paid ad burn</text>
-                                <text x="38" y="116" fill="rgba(255,255,255,0.65)" fontSize="11">Mismatched Brooklyn directory listings</text>
-
-                                <rect x="425" y="20" width="375" height="115" rx="5" fill="#19211d" stroke="#10b981" strokeWidth="1.5" />
-                                <text x="443" y="46" fill="#10b981" fontSize="11" fontWeight="800">AFTER BROOKLYN SEO (MONTH 4)</text>
-                                <text x="443" y="72" fill="#ffffff" fontSize="14" fontWeight="700">#1 Brooklyn Maps 3-Pack • Page 1</text>
-                                <text x="443" y="96" fill="rgba(255,255,255,0.8)" fontSize="11">+305% Direct Calls &amp; Quote Requests</text>
-                                <text x="443" y="116" fill="#ff4212" fontSize="11" fontWeight="700">Clean Citations &amp; 4.9★ Local Reviews</text>
-                            </svg>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 3. FULL-SERVICE BROOKLYN SEO GROWTH DRIVERS + VISUAL #3 ─── */}
-                <section
-                    id="brooklyn-services"
-                    style={{
-                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-                        borderTop: '1px solid var(--border-color)',
-                        borderBottom: '1px solid var(--border-color)',
-                    }}
-                >
-                    <div className="container">
-                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                FULL-STACK BROOKLYN STRATEGY
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                How Our Brooklyn SEO Company Turns Neighborhood Searches Into Clients
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                When business owners search for a reliable <strong>Brooklyn SEO company</strong> or an
-                                experienced <strong>SEO consultant in Brooklyn</strong>, they want real phone calls and
-                                booked jobs—not generic traffic charts. Our campaigns connect{' '}
-                                <strong>Williamsburg SEO services</strong>, <strong>DUMBO &amp; Downtown Brooklyn SEO</strong>,
-                                and <strong>Park Slope local SEO</strong> with fast technical execution so your brand
-                                wins across every neighborhood you serve.
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {brooklynGrowthDrivers.map((item) => (
-                                <div
-                                    key={item.title}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.65rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.7rem',
-                                    }}
-                                >
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #3: Brooklyn Search-to-Lead Funnel */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    BROOKLYN BUYER SEARCH FUNNEL
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>NEIGHBORHOOD QUERY TO BOOKED CALL</span>
-                            </div>
-                            <svg
-                                viewBox="0 0 820 135"
-                                role="img"
-                                aria-label="Brooklyn buyer search funnel from neighborhood queries to Maps 3-Pack and booked calls"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="10" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.18)" />
-                                <text x="97" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Neighborhood Queries</text>
-                                <text x="97" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Williamsburg, DUMBO, Slope</text>
-
-                                <line x1="185" y1="67" x2="220" y2="67" stroke="#ff4212" strokeWidth="2" />
-
-                                <rect x="220" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="#ff4212" />
-                                <text x="307" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Brooklyn Maps 3-Pack</text>
-                                <text x="307" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">GBP + Neighborhood Pages</text>
-
-                                <line x1="395" y1="67" x2="430" y2="67" stroke="#ff4212" strokeWidth="2" />
-
-                                <rect x="430" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.18)" />
-                                <text x="517" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Citations &amp; Reviews</text>
-                                <text x="517" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Local Homeowner Trust</text>
-
-                                <line x1="605" y1="67" x2="640" y2="67" stroke="#10b981" strokeWidth="2" />
-
-                                <rect x="640" y="22" width="170" height="90" rx="6" fill="#1e1e1e" stroke="#10b981" />
-                                <text x="725" y="56" textAnchor="middle" fill="#10b981" fontSize="12" fontWeight="700">Direct Brooklyn Leads</text>
-                                <text x="725" y="76" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="10">Calls &amp; Estimate Forms</text>
-                            </svg>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 4. BROOKLYN CORRIDORS & NEIGHBORHOODS + VISUAL #4 ───────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            NORTH, BROWNSTONE &amp; SOUTH BROOKLYN
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                            Tailored SEO Across Every Brooklyn Corridor
-                        </h2>
-                        <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                            Search habits in Greenpoint differ from residential streets in Bay Ridge or Crown Heights.
-                            We align your{' '}
-                            <Link to="/locations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                USA search plan
-                            </Link>{' '}
-                            with each Brooklyn corridor’s competition and customer expectations:
-                        </p>
-                    </div>
-
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-                            gap: '1.25rem',
-                            marginBottom: '2.5rem',
-                        }}
-                    >
-                        {brooklynCorridors.map((item) => (
-                            <div
-                                key={item.corridor}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.6rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '0.65rem',
-                                }}
-                            >
-                                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--accent-color)', margin: 0 }}>
-                                    {item.corridor}
-                                </h3>
-                                <p style={{ fontSize: '0.88rem', lineHeight: 1.55, fontWeight: 600, margin: 0 }}>
-                                    {item.neighborhoods}
-                                </p>
-                                <p style={{ fontSize: '0.88rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                    {item.focus}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Visual #4: Priority Brooklyn Neighborhood Map Pack Grid */}
-                    <div
-                        style={{
-                            border: '1px solid var(--border-color)',
-                            backgroundColor: '#141414',
-                            color: '#ffffff',
-                            padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                        }}
-                    >
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212', display: 'block', marginBottom: '1rem' }}>
-                            PRIORITY BROOKLYN NEIGHBORHOOD MAP PACK COVERAGE
-                        </span>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
-                            {[
-                                { name: 'Williamsburg', rank: 'TOP 3 TARGET' },
-                                { name: 'DUMBO & Heights', rank: 'TOP 3 TARGET' },
-                                { name: 'Park Slope', rank: 'TOP 3 TARGET' },
-                                { name: 'Bushwick', rank: 'TOP 3 TARGET' },
-                                { name: 'Crown Heights', rank: 'TOP 3 TARGET' },
-                                { name: 'Bay Ridge', rank: 'TOP 3 TARGET' },
-                            ].map((n) => (
-                                <div key={n.name} style={{ border: '1px solid rgba(255,255,255,0.14)', padding: '0.95rem', backgroundColor: '#1a1a1a' }}>
-                                    <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>{n.name}</div>
-                                    <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.3rem' }}>{n.rank}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 5. CORE DELIVERABLES + VISUAL #5 ────────────────────────── */}
-                <section
-                    style={{
-                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-                        borderTop: '1px solid var(--border-color)',
-                        borderBottom: '1px solid var(--border-color)',
-                    }}
-                >
-                    <div className="container">
-                        <div style={{ maxWidth: '800px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                WHAT WE EXECUTE FOR BROOKLYN BRANDS
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
-                                6 Core Deliverables in Every Brooklyn SEO Campaign
-                            </h2>
-                            <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Combining{' '}
-                                <Link to="/local-seo" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Local SEO
-                                </Link>
-                                ,{' '}
-                                <Link to="/google-business-profile-optimization" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Google Business Profile management
-                                </Link>
-                                ,{' '}
-                                <Link to="/local-citations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Local Citations
-                                </Link>
-                                , and{' '}
-                                <Link to="/technical-seo" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Technical SEO
-                                </Link>{' '}
-                                built around how Brooklyn customers evaluate local businesses.
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {brooklynDeliverables.map((item) => (
-                                <div
-                                    key={item.num}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.75rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        {item.num}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #5: Brooklyn Trust & Citation Card */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-                                gap: '1.5rem',
-                                alignItems: 'center',
-                            }}
-                        >
-                            <div>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    BROOKLYN TRUST SIGNALS
-                                </span>
-                                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0.5rem 0 0.75rem 0' }}>
-                                    Neighborhood Citations &amp; Local Ranking Signals
-                                </h3>
-                                <p style={{ fontSize: '0.94rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>
-                                    Accurate Name, Address, and Phone records across Brooklyn directories, steady
-                                    5-star reviews, and clean GBP categories signal reliability to both Google and
-                                    local shoppers.
-                                </p>
-                            </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                                {[
-                                    { label: 'Brooklyn NAP Sync', status: 'VERIFIED' },
-                                    { label: 'GBP Category Tuning', status: 'OPTIMIZED' },
-                                    { label: 'Neighborhood Reviews', status: '4.9★ AVG' },
-                                    { label: 'Mobile Speed & Schema', status: 'PASSING' },
-                                ].map((box) => (
-                                    <div key={box.label} style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '0.9rem', backgroundColor: '#1a1a1a' }}>
-                                        <div style={{ fontSize: '12px', fontWeight: 700 }}>{box.label}</div>
-                                        <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>{box.status}</div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 6. 90-120 DAY BROOKLYN SEO ROADMAP ──────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ marginBottom: '2.5rem' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            STEP-BY-STEP BROOKLYN EXECUTION
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
-                            How Your Brooklyn Rankings Grow in 90–120 Days
-                        </h2>
-                    </div>
-
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-                            gap: '1.5rem',
-                        }}
-                    >
-                        {brooklynRoadmap.map((phase) => (
-                            <div
-                                key={phase.period}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.75rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                }}
-                            >
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
-                                    {phase.period}
-                                </span>
-                                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
-                                    {phase.title}
-                                </h3>
-                                <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
-                                    {phase.points.map((pt) => (
-                                        <li key={pt}>{pt}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                {/* ── 6.5 GOOGLE HELPFUL CONTENT & BROOKLYN BUYER INTENT ──────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 5.5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ maxWidth: '840px' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            BUILT FOR BROOKLYN BUYER INTENT
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 800, lineHeight: 1.08, margin: '0.6rem 0 1rem 0' }}>
-                            What Separates Top-Ranking Brooklyn Websites From Thin Templates
-                        </h2>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Many agencies pitch Brooklyn business owners on automated directory blasts or cookie-cutter
-                            neighborhood pages that swap only a zip code. Google’s helpful-content and spam filters
-                            regularly demote those shortcuts, leaving companies stuck on Page 3.
-                        </p>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Sustainable growth in Brooklyn comes from matching how local customers actually evaluate a
-                            provider. A homeowner in Park Slope or a founder in DUMBO checks your service scope, recent
-                            reviews, mobile speed, and contact options within seconds. When your pages answer real
-                            questions clearly and back every claim with verified citations, Google rewards your site
-                            with durable Page-1 positions.
-                        </p>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                            Every technical fix, content update, and local link is tracked transparently inside Google
-                            Search Console and GA4—so you see exact neighborhood call growth and quote requests every
-                            month.
-                        </p>
-                    </div>
-                </section>
-
-                {/* ── 7. BROOKLYN SEO FAQ ─────────────────────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, margin: '0 0 2rem 0' }}>
-                        Brooklyn SEO <span style={{ color: 'var(--accent-color)' }}>FAQ</span>
-                    </h2>
-                    <div style={{ borderTop: '1px solid var(--border-color)' }}>
-                        {brooklynFaqs.map((item, idx) => {
-                            const isOpen = openFaq === idx;
-                            return (
-                                <div key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                    <button
-                                        type="button"
-                                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                                        aria-expanded={isOpen}
-                                        style={{
-                                            width: '100%',
-                                            background: 'transparent',
-                                            border: 'none',
-                                            color: 'inherit',
-                                            padding: '1.4rem 0',
-                                            display: 'flex',
-                                            justifyContent: 'space-between',
-                                            alignItems: 'center',
-                                            gap: '1rem',
-                                            cursor: 'pointer',
-                                            textAlign: 'left',
-                                        }}
-                                    >
-                                        <span style={{ fontSize: '1.08rem', fontWeight: 700 }}>{item.q}</span>
-                                        <span style={{ fontSize: '1.25rem', color: 'var(--accent-color)' }}>
-                                            {isOpen ? '−' : '+'}
-                                        </span>
-                                    </button>
-                                    <AnimatePresence initial={false}>
-                                        {isOpen && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: 'auto', opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                style={{ overflow: 'hidden' }}
-                                            >
-                                                <p style={{ margin: '0 0 1.5rem 0', maxWidth: '760px', lineHeight: 1.7, opacity: 0.8, fontWeight: 300 }}>
-                                                    {item.a}
-                                                </p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </section>
-
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
-                <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
-                    <div
-                        style={{
-                            border: '1px solid var(--border-color)',
-                            padding: 'clamp(2rem, 5vw, 4rem)',
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            gap: '2rem',
-                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                        }}
-                    >
-                        <div style={{ maxWidth: '620px' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                READY TO RANK IN BROOKLYN?
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn Brooklyn Searches Into Steady Calls &amp; Leads
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                Request a free Brooklyn SEO audit. You will get a clear breakdown of your Google
-                                Business Profile gaps, neighborhood competition, and a practical 90-day plan to win
-                                more local customers.
-                            </p>
-                        </div>
-                        <Link
-                            to="/contact"
-                            style={{
-                                backgroundColor: 'var(--accent-color)',
-                                color: '#ffffff',
-                                padding: '1.1rem 2.1rem',
-                                fontSize: '12px',
-                                fontWeight: 800,
-                                letterSpacing: '0.14em',
-                                textTransform: 'uppercase',
-                                textDecoration: 'none',
-                            }}
-                        >
-                            Request Free Brooklyn Audit ↗
-                        </Link>
-                    </div>
-                </section>
-            </main>
-
-            <Footer theme={theme} />
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-violet-500/15 text-violet-400 border border-violet-500/30 mb-6">
+          <Compass className="w-3.5 h-3.5" />
+          Williamsburg • DUMBO • Park Slope • Bay Ridge Local Search
         </div>
-    );
+
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-6">
+              Brooklyn SEO Services That Turn Neighborhood Searches Into Loyal Clients
+            </h1>
+            <p className={`text-base sm:text-lg leading-relaxed mb-5 ${isDark ? 'text-stone-300' : 'text-stone-700'}`}>
+              If Brooklyn were its own city, it would be the fourth largest in America—and every neighborhood searches differently. From DUMBO tech buyers and Williamsburg residents to Park Slope homeowners and Bay Ridge families, customers check Google Maps and local reviews before ever calling.
+            </p>
+            <p className={`text-base leading-relaxed mb-8 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+              My white-hat Brooklyn SEO campaigns combine neighborhood-level content architecture, Google Business Profile optimization, and clean technical speed so independent businesses outrank national chains and stop overpaying for clicks.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold transition-all shadow-lg shadow-violet-600/20">
+                Request Free Brooklyn SEO Audit <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/google-business-profile-optimization" className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold border transition-all ${isDark ? 'border-stone-700 bg-stone-900 text-stone-200 hover:border-violet-500/50' : 'border-stone-300 bg-white text-stone-800'}`}>
+                Google Maps Optimization
+              </Link>
+            </div>
+          </div>
+
+          {/* Visual 1: Brooklyn Corridor Demand Telemetry SVG */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border shadow-2xl ${isDark ? 'bg-[#1a1721] border-stone-800' : 'bg-white border-stone-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-violet-400 mb-3">
+                Brooklyn Corridor Map Pack Velocity
+              </div>
+              <svg viewBox="0 0 400 210" className="w-full h-auto" role="img" aria-label="Brooklyn SEO Growth Metrics">
+                <rect x="0" y="0" width="400" height="210" rx="12" fill="#0d0b11" />
+                <text x="18" y="28" fill="#c4b5fd" fontSize="11" fontWeight="700">NEIGHBORHOOD VISIBILITY &amp; CALLS</text>
+                {[
+                  { name: 'Williamsburg / Greenpoint', w: 320, pct: '+265%' },
+                  { name: 'DUMBO / Downtown BK', w: 295, pct: '+230%' },
+                  { name: 'Park Slope / Carroll Gardens', w: 340, pct: '+310%' },
+                  { name: 'Bay Ridge / South BK', w: 280, pct: '+215%' },
+                ].map((bar, i) => (
+                  <g key={bar.name}>
+                    <text x="18" y={58 + i * 38} fill="#e7e5e4" fontSize="10">{bar.name}</text>
+                    <rect x="18" y={65 + i * 38} width="320" height="10" rx="5" fill="#272233" />
+                    <rect x="18" y={65 + i * 38} width={bar.w * 0.85} height="10" rx="5" fill="#8b5cf6" />
+                    <text x="348" y={74 + i * 38} fill="#34d399" fontSize="10" fontWeight="700">{bar.pct}</text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #1 & #2 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#1a1721]/60 border-stone-800' : 'bg-white border-stone-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              How Brooklyn’s Distinct Neighborhoods Shape Local Google Searches
+            </h2>
+            <p className={`text-base leading-relaxed ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+              Brooklyn searchers rarely think in borough-wide generalities—they look for trusted providers right in their neighborhood or along their subway line. Generic city-level copy misses those hyper-local modifiers.
+            </p>
+          </div>
+
+          <h2 className="text-xl sm:text-2xl font-bold mb-6 text-violet-400">
+            Four Commercial Corridors Powering Brooklyn Search Volume
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            {corridors.map((c) => (
+              <div key={c.zone} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#121016] border-stone-800' : 'bg-stone-50 border-stone-200'}`}>
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-400 mb-2">
+                  <MapPin className="w-3.5 h-3.5" /> Brooklyn Corridor
+                </div>
+                <h3 className="text-lg font-bold mb-2">{c.zone}</h3>
+                <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>{c.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #3 & #4 + Visual 2 & 3 */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-12 gap-10 items-center">
+        <div className="lg:col-span-6">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            Turning Hyper-Local Reviews and Real Job-Site Proof Into Map Pack Trust
+          </h2>
+          <p className={`text-base leading-relaxed mb-5 ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+            In Brooklyn, social proof carries huge weight. When a homeowner sees 60+ verified reviews mentioning Park Slope, Carroll Gardens, or Williamsburg alongside real project photos, click-through rates and phone calls jump immediately. Even a strong website struggles in the Maps 3-Pack if its Google Business Profile sits stagnant without fresh photos, Q&amp;A updates, or neighborhood-specific customer feedback.
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-3">
+            Why Brooklyn Independent Brands Beat Big Chains in Organic Results
+          </h2>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Large franchises publish thin, cookie-cutter location pages that read like generic corporate brochures. Local Brooklyn businesses win by combining authentic neighborhood expertise, clean LocalBusiness schema, and consistent local citations across Apple Maps, Yelp, BBB, and Brooklyn Chamber portals.
+          </p>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            We pair high-volume commercial terms with faster-ranking, low-competition neighborhood modifiers—so your business starts winning local calls quickly while steadily climbing for competitive borough-wide keywords.
+          </p>
+        </div>
+
+        {/* Visual 2: Review & Geo-Signal Flywheel SVG */}
+        <div className="lg:col-span-6 space-y-5">
+          <div className={`p-5 rounded-2xl border ${isDark ? 'bg-[#1a1721] border-stone-800' : 'bg-white border-stone-200'}`}>
+            <svg viewBox="0 0 420 170" className="w-full h-auto" role="img" aria-label="Brooklyn Review and Map Pack Flywheel">
+              <rect x="0" y="0" width="420" height="170" rx="12" fill="#0d0b11" />
+              <text x="20" y="26" fill="#c4b5fd" fontSize="11" fontWeight="700">BROOKLYN MAP PACK TRUST FLYWHEEL</text>
+              <rect x="20" y="45" width="115" height="50" rx="8" fill="#1e1b2e" stroke="#8b5cf6" />
+              <text x="77" y="68" textAnchor="middle" fill="#f5f3ff" fontSize="10" fontWeight="700">Geo-Tagged Photos</text>
+              <text x="77" y="83" textAnchor="middle" fill="#a78bfa" fontSize="9">Real Local Jobs</text>
+
+              <rect x="152" y="45" width="115" height="50" rx="8" fill="#1e1b2e" stroke="#8b5cf6" />
+              <text x="209" y="68" textAnchor="middle" fill="#f5f3ff" fontSize="10" fontWeight="700">4.8★+ Reviews</text>
+              <text x="209" y="83" textAnchor="middle" fill="#a78bfa" fontSize="9">Neighborhood Terms</text>
+
+              <rect x="284" y="45" width="115" height="50" rx="8" fill="#1e1b2e" stroke="#10b981" />
+              <text x="341" y="68" textAnchor="middle" fill="#ecfdf5" fontSize="10" fontWeight="700">#1–#3 Map Pack</text>
+              <text x="341" y="83" textAnchor="middle" fill="#6ee7b7" fontSize="9">Higher Call Volume</text>
+
+              <text x="20" y="132" fill="#d6d3d1" fontSize="10">Result: Independent Brooklyn businesses capture 60%+ of local clicks without ad spend.</text>
+            </svg>
+          </div>
+
+          {/* Visual 3: Before/After Card */}
+          <div className="grid grid-cols-2 gap-4 text-xs">
+            <div className="p-4 rounded-xl bg-[#1a1721] border border-red-900/40">
+              <div className="text-red-400 font-bold uppercase mb-1">Before Brooklyn SEO</div>
+              <div className="text-stone-300">Rank #16 in Maps • Zero neighborhood hubs • Slow mobile UX</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#1a1721] border border-emerald-500/40">
+              <div className="text-emerald-400 font-bold uppercase mb-1">After 90–120 Days</div>
+              <div className="text-stone-200">Top-3 Map Pack • Steady calls across 4 corridors • 99% NAP sync</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #5: Playbook + Visual 4 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#1a1721]/60 border-stone-800' : 'bg-white border-stone-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              From Crawl Fixes to Community Backlinks: Our Brooklyn Execution Playbook
+            </h2>
+            <p className={`text-base ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+              Every technical, content, and authority action is built around how Brooklyn customers search and convert on mobile.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-10">
+            {playbookSteps.map((st) => {
+              const Icon = st.icon;
+              return (
+                <div key={st.title} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#121016] border-stone-800' : 'bg-stone-50 border-stone-200'}`}>
+                  <Icon className="w-6 h-6 text-violet-400 mb-3" />
+                  <h3 className="text-lg font-bold mb-2">{st.title}</h3>
+                  <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>{st.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Visual 4: Mobile Near-Me Funnel SVG */}
+          <div className={`p-5 rounded-2xl border ${isDark ? 'bg-[#121016] border-stone-800' : 'bg-stone-50 border-stone-200'}`}>
+            <div className="text-xs font-bold uppercase tracking-wider text-violet-400 mb-3">
+              Brooklyn Mobile “Near Me” Conversion Funnel
+            </div>
+            <div className="grid sm:grid-cols-4 gap-3 text-center text-xs">
+              {[
+                { stage: '1. Local Query', detail: '“Plumber Park Slope”' },
+                { stage: '2. Map Pack 3', detail: '4.9★ + Clear Hours' },
+                { stage: '3. Fast Landing Page', detail: '1.5s Mobile Load' },
+                { stage: '4. Booked Job', detail: 'Direct Call / Form' },
+              ].map((s) => (
+                <div key={s.stage} className="p-3.5 rounded-xl bg-[#1a1721] border border-stone-800">
+                  <div className="font-bold text-violet-300">{s.stage}</div>
+                  <div className="text-stone-400 mt-1">{s.detail}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #6 & #7 + Visual 5 */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid lg:grid-cols-12 gap-10 items-center mb-14">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-400 mb-2">
+              <Bot className="w-4 h-4" /> AI Search &amp; Voice Readiness
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Optimizing Brooklyn Service Pages for AI Search &amp; Voice Queries
+            </h2>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+              Whether a resident asks Siri for an emergency service or asks ChatGPT to compare top Brooklyn providers, structured FAQ answers, verified schema, and consistent local citations put your brand in the recommendation set.
+            </p>
+            <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+              Traditional SEO focused solely on blue links, whereas modern AEO and GEO (Generative Engine Optimization) ensure your business facts—service areas, specialties, pricing clarity, and customer ratings—are easy for AI Overviews and chat engines to verify and quote.
+            </p>
+          </div>
+          {/* Visual 5: Voice & AI Answer Card */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border space-y-2.5 text-xs ${isDark ? 'bg-[#1a1721] border-stone-800' : 'bg-white border-zinc-200'}`}>
+              <div className="font-bold text-violet-400 uppercase tracking-wider">Brooklyn AEO / GEO Checklist</div>
+              {['Clear Neighborhood Service Summaries', 'Validated LocalBusiness + FAQPage Schema', 'Consistent Apple Maps, Bing & Yelp Records'].map((x) => (
+                <div key={x} className="flex items-center gap-2 text-stone-200">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span>{x}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <h2 className="text-2xl sm:text-3xl font-bold mb-6">
+          Brooklyn Trades, Clinics &amp; Boutiques Growing Without Ad Burn
+        </h2>
+        <div className="grid md:grid-cols-2 gap-6">
+          {brooklynIndustries.map((ind) => (
+            <div key={ind.name} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#1a1721] border-stone-800' : 'bg-white border-stone-200'}`}>
+              <Award className="w-6 h-6 text-violet-400 mb-3" />
+              <h3 className="text-lg font-bold mb-2">{ind.name}</h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>{ind.note}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* H2 #8: Brooklyn Keyword & Competitor Playbook */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className={`p-8 rounded-3xl border ${isDark ? 'bg-[#1a1721] border-stone-800' : 'bg-white border-stone-200'}`}>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            Neighborhood Keyword &amp; Competitor Playbook Across Brooklyn’s ZIP Codes
+          </h2>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>
+            Studying the top-ranking businesses across Williamsburg, DUMBO, Park Slope, Bushwick, and Bay Ridge reveals a clear pattern: winners speak the language of the neighborhood. National directories and out-of-borough advertisers often rank by default only when local Brooklyn providers publish thin two-paragraph pages with no neighborhood context, no local project proof, and inconsistent directory citations.
+          </p>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            To take those spots back, we organize keyword research into two complementary tracks. First, we target high-volume commercial terms like "Brooklyn SEO services," "Brooklyn HVAC contractor," or "Brooklyn dental clinic" on authoritative core hubs. Second, we capture lower-competition, high-converting neighborhood searches—such as "brownstone contractor Park Slope," "pediatric dentist Carroll Gardens," or "creative agency DUMBO"—where buyers are ready to book immediately.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Every page is written in natural, human American English without robotic keyword repetition. Combined with steady Google Business Profile photo updates, review velocity, and clean LocalBusiness + FAQPage schema, your Brooklyn brand builds durable authority in both Google Maps and modern AI search engines like ChatGPT and Perplexity.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Our monthly Brooklyn workflow covers every ranking lever without fluff: resolving mobile speed bottlenecks for subway commuters, cleaning up mismatched suite or street citations across Apple Maps, Yelp, and BBB, publishing neighborhood-relevant service copy, and earning genuine Brooklyn community backlinks. We also monitor competitor Map Pack listings for guideline violations so legitimate local businesses keep their rightful visibility.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Whether you are an independent contractor in Park Slope, a medical or dental clinic in Williamsburg, or a boutique B2B studio in DUMBO, every action is measured against real phone calls, direction clicks, and qualified quote requests—never vanity impressions or long-term lock-in contracts.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            When we start a Brooklyn engagement, we begin by benchmarking your website and Google Business Profile directly against the top three local competitors in your target corridors. We examine why those competitors rank—looking at their primary and secondary GBP categories, neighborhood keyword placement, review frequency, photo activity, backlink quality, and mobile page speed. Often, even top-three Brooklyn listings have glaring technical or content gaps that an organized, white-hat campaign can surpass within a few months.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Next, we build out genuinely distinct neighborhood and service hubs written specifically for Brooklyn buyers—incorporating real project details, transparent next steps, and structured schema markup. Every page avoids generic fluff and robotic phrasing, ensuring both human visitors and modern AI search assistants view your company as an authentic, trustworthy Brooklyn leader.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            With consistent monthly execution, clean directory citations, and geo-grid tracking across North, Central, and South Brooklyn, your business steadily captures more high-intent local calls while reducing dependence on expensive paid search ads.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Our Brooklyn strategy also accounts for how modern consumers verify credibility across multiple touchpoints before dialing. A resident in Park Slope or Williamsburg might discover your listing in Google Maps, read your neighborhood reviews, click through to check project photos on your website, and even ask ChatGPT or Google AI Overviews for a second opinion. By keeping your brand narrative, service coverage, NAP records, and structured schema completely consistent across every channel, you convert far more local searchers into paying clients.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Every Brooklyn business we partner with receives a clear, milestone-driven roadmap rather than vague agency promises. From fixing slow mobile templates and cleaning up duplicate directory listings to publishing original neighborhood landing pages and building local authority backlinks, each deliverable is documented in plain English and tied directly to Search Console growth, Google Business Profile calls, and booked estimates.
+          </p>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            If you are ready to stop sharing low-quality leads with national directories and start owning page one across your highest-value Brooklyn neighborhoods, request a free audit today to see exact ranking opportunities.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Your audit covers mobile Core Web Vitals, Google Business Profile category and review benchmarks against top-three Brooklyn competitors, neighborhood keyword gaps across Williamsburg, DUMBO, Park Slope, and Bay Ridge, and a clear 90-day action plan to turn local searches into steady phone calls and booked estimates.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Whether you are scaling an established trade business or launching a new clinic in Brooklyn, white-hat local SEO gives you an owned, compounding lead engine that keeps working long after paid ad clicks stop.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Every monthly deliverable—from Core Web Vitals optimization and Google Business Profile posting to neighborhood content and citation cleanup—is built for lasting Google Maps and AI search visibility across Brooklyn.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+            Get started with a free Brooklyn SEO audit today and see how your business can win more local calls across Williamsburg, Park Slope, DUMBO, and Bay Ridge.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 text-xs">
+            <div className="p-4 rounded-xl bg-[#121016] border border-stone-800">
+              <div className="text-violet-400 font-bold uppercase mb-1">North Brooklyn Focus</div>
+              <div className="text-stone-300">Williamsburg, Greenpoint &amp; Bushwick: visual GBP proof, hospitality, clinics &amp; studios</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#121016] border border-stone-800">
+              <div className="text-violet-400 font-bold uppercase mb-1">Brownstone &amp; DUMBO</div>
+              <div className="text-stone-300">Park Slope, Fort Greene &amp; DUMBO: restoration trades, legal, tech &amp; family practices</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#121016] border border-stone-800">
+              <div className="text-violet-400 font-bold uppercase mb-1">South Brooklyn Reach</div>
+              <div className="text-stone-300">Bay Ridge, Bensonhurst &amp; Sheepshead Bay: urgent "near me" calls &amp; review trust</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #9: FAQ */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-10">
+          What Brooklyn Owners Ask Before Launching Local SEO
+        </h2>
+        <div className="space-y-4">
+          {faqs.map((f, idx) => {
+            const open = openFaq === idx;
+            return (
+              <div key={f.q} className={`rounded-2xl border overflow-hidden ${isDark ? 'bg-[#1a1721] border-stone-800' : 'bg-white border-stone-200'}`}>
+                <button type="button" onClick={() => setOpenFaq(open ? null : idx)} className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold">
+                  <span>{f.q}</span>
+                  {open ? <ChevronUp className="w-5 h-5 text-violet-400 shrink-0" /> : <ChevronDown className="w-5 h-5 text-stone-400 shrink-0" />}
+                </button>
+                {open && <div className={`px-6 pb-5 text-sm leading-relaxed ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>{f.a}</div>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* H2 #9: CTA */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-violet-600 to-purple-700 text-white text-center shadow-2xl">
+          <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
+            Own Page One Across Your Brooklyn Neighborhoods
+          </h2>
+          <p className="text-base sm:text-lg text-violet-100 max-w-2xl mx-auto mb-8">
+            Get a free Brooklyn SEO &amp; Google Maps audit showing exact ranking opportunities across Williamsburg, DUMBO, Park Slope, and South Brooklyn.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link to="/contact" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white text-stone-950 font-bold hover:bg-stone-100 transition-all">
+              Claim Free Brooklyn Audit <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/seo-services-in-new-york" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-stone-950/30 hover:bg-stone-950/50 text-white font-semibold border border-white/25 transition-all">
+              Explore NYC Services
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default BrooklynSEO;

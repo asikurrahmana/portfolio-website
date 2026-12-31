@@ -1,893 +1,582 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import Footer from '../sections/Footer';
+import {
+  ArrowRight,
+  Award,
+  BarChart3,
+  Bot,
+  Building2,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Globe2,
+  Layers,
+  MapPin,
+  Search,
+  ShieldCheck,
+  TrendingUp,
+} from 'lucide-react';
 
 interface NewYorkSEOProps {
-    theme: 'light' | 'dark';
+  theme?: 'light' | 'dark';
 }
 
-const whyNycSeoMatters = [
-    {
-        num: '01',
-        title: 'Stand Out on Crowded Five-Borough Search Results',
-        desc: 'In New York City, dozens of businesses often compete within a single zip code. Whether a prospect is standing in Midtown Manhattan or browsing from a brownstone in Park Slope, ranking in the top three Google Maps spots determines who gets the phone call first.',
-    },
-    {
-        num: '02',
-        title: 'Stop Overpaying for Sky-High NYC Paid Clicks',
-        desc: 'Google Ads auctions in New York are among the steepest anywhere. Service businesses, clinics, and law practices regularly pay $35 to $95+ for a single click. Building organic rankings through white-hat SEO services in New York brings steady inbound inquiries without paying for every tap.',
-    },
-    {
-        num: '03',
-        title: 'Match How New Yorkers Actually Search by Neighborhood',
-        desc: 'Locals rarely type broad citywide queries when they need help fast. They search by neighborhood and transit corridor—terms like Williamsburg, Astoria, SoHo, Upper East Side, or Financial District. Structuring pages around real neighborhood intent puts your brand where buyers look.',
-    },
-    {
-        num: '04',
-        title: 'Turn Mobile "Near Me" Searches Into Walk-Ins & Calls',
-        desc: 'Commuters and residents rely on their phones while riding the subway or walking between meetings. A tuned Google Business Profile with accurate hours, real storefront or team photos, and fast click-to-call buttons turns quick mobile searches into booked appointments.',
-    },
-    {
-        num: '05',
-        title: 'Earn Credibility With Selective New York Buyers',
-        desc: 'New Yorkers check reviews, credentials, and website speed before trusting a new provider. A clean, fast-loading site paired with consistent directory listings and authentic 5-star feedback builds immediate confidence over generic national directories.',
-    },
-    {
-        num: '06',
-        title: 'Capture Voice & AI Search Recommendations',
-        desc: 'More local customers ask conversational questions on Google AI Overviews and mobile assistants before choosing a vendor. Clear service descriptions, structured schema markup, and verified NYC citations help search engines recommend your business accurately.',
-    },
-];
+const NewYorkSEO: React.FC<NewYorkSEOProps> = ({ theme = 'dark' }) => {
+  const isDark = theme === 'dark';
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-const nycGrowthDrivers = [
-    {
-        title: 'Partnering With a Dedicated New York SEO Company & Consultant',
-        desc: 'Working directly with an experienced SEO consultant in New York means your site never gets handed off to generic templates. Whether you run a multi-location brand or need small business SEO in New York, every technical fix and page update is built around local revenue.',
-    },
-    {
-        title: 'Borough-Focused Brooklyn, Queens & Manhattan SEO Services',
-        desc: 'From Manhattan SEO services in Midtown office corridors to Brooklyn local SEO in Williamsburg and Queens SEO services in Astoria or Flushing, we tailor each page to real neighborhood demand rather than broad, low-converting phrases.',
-    },
-    {
-        title: 'Google Business Profile Optimization NYC & Affordable Plans',
-        desc: 'Our Google Business Profile optimization in NYC pairs clean category tuning with affordable SEO services in NYC—helping local storefronts and service crews win Map Pack calls without wasting budget on bloated retainers.',
-    },
-    {
-        title: 'Technical SEO New York & White-Hat Link Building NYC',
-        desc: 'Behind the scenes, technical SEO in New York keeps mobile pages fast on the go, while white-hat link building in NYC earns trusted local mentions from chambers, neighborhood blogs, and industry directories.',
-    },
-];
+  const pageTitle = 'SEO Services in New York | NYC Local SEO & Map Pack Expert';
+  const pageDescription =
+    'Outrank NYC competitors with white-hat SEO services in New York. Capture Google Maps 3-Pack leads, organic search traffic, and AI citations across all 5 boroughs.';
+  const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-new-york';
 
-const nycBoroughs = [
+  const boroughSignals = [
     {
-        borough: 'Manhattan',
-        neighborhoods: 'Midtown, Financial District, SoHo, Tribeca, Chelsea, Upper East Side, Upper West Side, Harlem',
-        angle: 'Tight block-by-block Map Pack radius competition, B2B and professional services authority, and high-converting mobile landing pages.',
+      borough: 'Manhattan',
+      profile: 'Enterprise, Legal, Medical & Financial Core',
+      detail:
+        'Searchers in Midtown, FiDi, SoHo, and the Upper East Side compare credentials, reviews, and authoritative content before booking. Tight 10-block proximity rules require immaculate Google Business Profile categories, suite-accurate citations, and high-authority editorial backlinks.',
     },
     {
-        borough: 'Brooklyn',
-        neighborhoods: 'Williamsburg, DUMBO, Downtown Brooklyn, Park Slope, Bushwick, Bay Ridge, Greenpoint',
-        angle: 'Neighborhood-focused local SEO, Google Business Profile review velocity, and service-area pages for home contractors, clinics, and studios.',
+      borough: 'Brooklyn',
+      profile: 'Neighborhood Trades, Studios & Independent Clinics',
+      detail:
+        'From Williamsburg and DUMBO to Park Slope and Bay Ridge, Brooklyn buyers search with neighborhood modifiers and strong review sensitivity. Winning here combines corridor-level landing pages with steady job-site photo updates and local community mentions.',
     },
     {
-        borough: 'Queens',
-        neighborhoods: 'Astoria, Long Island City, Flushing, Forest Hills, Jamaica, Bayside',
-        angle: 'Hyper-local citation accuracy, multilingual and community-driven search intent, and Map Pack visibility along major commercial corridors.',
+      borough: 'Queens',
+      profile: 'Multicultural Hubs & High-Growth Commercial Zones',
+      detail:
+        'Astoria, Long Island City, Flushing, and Forest Hills behave like distinct mini-cities. Structuring hub-and-spoke service pages and cleaning up fragmented transit-corridor NAP records unlocks high-intent calls across every ZIP code.',
     },
     {
-        borough: 'The Bronx',
-        neighborhoods: 'Riverdale, Fordham, Pelham Bay, Mott Haven, Throgs Neck',
-        angle: 'Clean NAP directory listings, mobile speed optimization, and direct click-to-call conversion flows for local trades and healthcare.',
+      borough: 'The Bronx & Staten Island',
+      profile: 'Mobile-First Service Calls & Homeowner Demand',
+      detail:
+        'Urgent home repair, healthcare, auto, and family legal queries dominate mobile searches. Fast Core Web Vitals, click-to-call clarity, and verified service-area signals convert local traffic without paying inflated NYC ad auctions.',
     },
-    {
-        borough: 'Staten Island',
-        neighborhoods: 'St. George, New Dorp, Tottenville, Great Kills',
-        angle: 'Residential service-area dominance, local homeowner trust signals, and cross-bridge visibility into nearby New Jersey and Brooklyn.',
-    },
-];
+  ];
 
-const nycDeliverables = [
+  const executionPillars = [
     {
-        num: '01',
-        title: 'NYC Google Business Profile & Map Pack Tuning',
-        desc: 'Choosing accurate primary and secondary categories, configuring borough and neighborhood service areas safely, adding real team and storefront photos, and building a steady review workflow without risking profile suspensions.',
+      icon: ShieldCheck,
+      title: 'E-E-A-T & NYC Topical Authority',
+      copy: 'Google holds New York commercial queries to a higher trust bar than almost any other metro. We build deep, verifiable service hubs, author and practitioner credibility signals, and structured case proof so algorithms recognize your brand as a genuine NYC authority.',
     },
     {
-        num: '02',
-        title: 'Borough & Neighborhood Landing Pages',
-        desc: 'Writing distinct, genuinely useful pages for Manhattan, Brooklyn, Queens, The Bronx, and Staten Island—mentioning real local logistics, transit access, and customer expectations instead of publishing thin copy-pasted templates.',
+      icon: MapPin,
+      title: 'Five-Borough Google Business Profile Engineering',
+      copy: 'We audit primary and secondary GBP categories, eliminate keyword-stuffed spam competitors, align UTM call tracking, and publish localized updates and service catalogs tailored to New York City proximity dynamics.',
     },
     {
-        num: '03',
-        title: 'On-Page SEO for High-Intent NYC Queries',
-        desc: 'Crafting clear H1–H3 headings, concise title tags, persuasive meta descriptions, and internal link paths that guide New York visitors straight to your quote form or phone line.',
+      icon: Layers,
+      title: 'Core Web Vitals & Crawl Architecture',
+      copy: 'Slow, JavaScript-heavy templates lose impatient NYC mobile users before the hero even paints. We streamline rendering, resolve canonical and redirect chains, and enforce clean internal linking from hub pages down to neighborhood silos.',
     },
     {
-        num: '04',
-        title: 'New York Directory Citations & NAP Cleanup',
-        desc: 'Fixing mismatched suite numbers, old phone lines, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, NYC business directories, and primary data aggregators.',
+      icon: Globe2,
+      title: 'Digital PR & Regional New York Backlinks',
+      copy: 'Generic directory blasts do not move the needle in New York. We earn relevant placements from NYC chambers, trade associations, local business journals, and vetted industry publications using natural anchor distribution.',
     },
-    {
-        num: '05',
-        title: 'Technical SEO, Mobile Speed & Schema',
-        desc: 'Resolving crawl errors, slow mobile scripts, and duplicate canonicals while adding LocalBusiness, Service, and FAQPage JSON-LD schema so Google reads your NYC business profile cleanly.',
-    },
-    {
-        num: '06',
-        title: 'White-Hat NYC Digital PR & Local Backlinks',
-        desc: 'Earning real editorial links from New York chambers of commerce, neighborhood blogs, trade associations, and local partners to build lasting authority.',
-    },
-];
+  ];
 
-const nycRoadmap = [
+  const nycIndustries = [
     {
-        period: 'MONTH 1 • AUDIT & CLEANUP',
-        title: 'NYC Technical Audit, GBP Fixes & Citation Sync',
-        points: [
-            'Complete website crawl, mobile Core Web Vitals review, and indexability check',
-            'Google Business Profile category, service-area, and Q&A optimization for NYC',
-            'Cleaning duplicate listings and mismatched suite/phone citations across directories',
-            'Mapping borough and neighborhood keywords to revenue-focused pages',
+      sector: 'Law Firms & Legal Practices',
+      angle: 'Capture high-value personal injury, employment, real estate, and corporate litigation queries without paying $120+ per Google Ads click.',
+    },
+    {
+      sector: 'Medical, Dental & Specialty Clinics',
+      angle: 'Win neighborhood patient bookings across Manhattan and the outer boroughs with practitioner schema, verified reviews, and procedure-level pages.',
+    },
+    {
+      sector: 'Home Services, HVAC & Contractors',
+      angle: 'Rank for urgent emergency repair, renovation, and brownstone restoration searches across Brooklyn, Queens, The Bronx, and Staten Island.',
+    },
+    {
+      sector: 'Moving, Storage & Commercial Logistics',
+      angle: 'Convert residential apartment moves and commercial office relocations across the five boroughs with clear pricing signals and fleet trust proof.',
+    },
+    {
+      sector: 'B2B SaaS, Finance & Consulting',
+      angle: 'Build national and tri-state organic pipeline for competitive commercial keywords where decision-makers vet multiple vendors.',
+    },
+    {
+      sector: 'Multi-Location Retail & Hospitality',
+      angle: 'Coordinate store-level Map Pack visibility, menu/service schema, and neighborhood discovery for multi-branch NYC operators.',
+    },
+  ];
+
+  const milestones = [
+    {
+      window: 'Month 1: Technical & Map Pack Triage',
+      items: [
+        'Full crawl audit, indexation cleanup, and Core Web Vitals optimization for NYC mobile traffic.',
+        'Google Business Profile category realignment, service-area tuning, and competitor spam reporting.',
+        'High-volume and low-competition New York keyword mapping across boroughs and core services.',
+      ],
+    },
+    {
+      window: 'Month 2: Authority Content & Citation Sync',
+      items: [
+        'Launch conversion-focused NYC service pages and distinct borough hubs with zero template duplication.',
+        'Synchronize Name, Address, Phone, and suite numbers across 70+ high-trust directories and Apple/Bing Maps.',
+        'Deploy LocalBusiness, Service, Organization, and FAQPage JSON-LD structured data.',
+      ],
+    },
+    {
+      window: 'Month 3–4: Editorial Links, Geo-Grids & AI Citations',
+      items: [
+        'Acquire white-hat New York regional backlinks and industry citations to lift competitive head terms.',
+        'Monitor 7x7 geo-grid Map Pack rankings across targeted neighborhoods and reinforce weak zones.',
+        'Refine answer-first content blocks so ChatGPT, Perplexity, and Google AI Overviews cite your brand.',
+      ],
+    },
+  ];
+
+  const faqs = [
+    {
+      q: 'Why is ranking for SEO services in New York harder than in smaller US cities?',
+      a: 'New York City packs thousands of competing businesses, national agencies, and aggregator directories into dense geographic zones. Google applies strict E-E-A-T evaluation, tight Map Pack proximity radii, and high backlink thresholds. Winning requires clean technical speed, unmistakable local entity proof, and genuinely helpful borough-level content rather than generic city-swapped pages.',
+    },
+    {
+      q: 'How long before my NYC business sees calls from local SEO?',
+      a: 'Technical fixes and Google Business Profile optimization typically lift Map Pack impressions and long-tail neighborhood traffic within 30 to 60 days. Competitive five-borough terms and high-volume commercial head keywords usually compound between months three and six as regional backlinks and review velocity take hold.',
+    },
+    {
+      q: 'Should we target all of New York City on one page or build separate borough pages?',
+      a: 'Building dedicated, genuinely distinct pages for Manhattan, Brooklyn, Queens, The Bronx, and Staten Island works best when you serve multiple boroughs. Each borough has different search modifiers, landmarks, and buyer expectations—so unique content per borough avoids cannibalization and captures hyper-local intent.',
+    },
+    {
+      q: 'How do you help New York businesses appear in AI search tools like ChatGPT and Google AI Overviews?',
+      a: 'AI search engines pull from clear, factual, entity-rich pages backed by consistent third-party citations and structured schema. We format key service answers cleanly, reinforce your brand entity across trusted NYC directories, and publish verifiable expertise so answer engines recommend your business.',
+    },
+    {
+      q: 'What is the difference between low-competition and high-volume NYC keywords?',
+      a: 'High-volume terms like "New York SEO company" or "NYC dentist" carry intense competition and take longer to win. Low-competition, high-intent phrases—such as neighborhood-modified or niche service queries—generate qualified calls much faster while building the topical authority needed to win the broader head terms.',
+    },
+    {
+      q: 'What deliverables do I receive each month in a New York SEO engagement?',
+      a: 'Every month includes technical crawl monitoring, Google Business Profile optimization and posting, targeted on-page content creation, local citation and backlink acquisition, competitor Map spam monitoring, and a clear Looker Studio and Search Console report tied directly to phone calls and form leads.',
+    },
+    {
+      q: 'Do you lock New York clients into long-term annual contracts?',
+      a: 'No. We operate on transparent month-to-month or flexible quarterly sprints. You stay because your Search Console impressions, Google Maps rankings, and inbound NYC leads grow—never because of restrictive contract fine print.',
+    },
+  ];
+
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.localseoexpertpro.com/' },
+          { '@type': 'ListItem', position: 2, name: 'SEO Services in USA', item: 'https://www.localseoexpertpro.com/seo-services-in-usa' },
+          { '@type': 'ListItem', position: 3, name: 'SEO Services in New York', item: canonicalUrl },
         ],
-    },
-    {
-        period: 'MONTH 2 • CONTENT & ON-PAGE',
-        title: 'Borough Pages, Service Copy & Schema Rollout',
-        points: [
-            'Rewriting core service pages for natural New York buyer intent',
-            'Publishing unique neighborhood and borough pages without doorway spam',
-            'Adding LocalBusiness, Service, and FAQPage structured data',
-            'Launching a compliant post-service review request process',
-        ],
-    },
-    {
-        period: 'MONTH 3–4 • AUTHORITY & SCALE',
-        title: 'Local NYC Backlinks & Map Pack Expansion',
-        points: [
-            'Building white-hat links from New York community and industry publications',
-            'Tracking organic phone calls, form submissions, and Map Pack grid movement',
-            'Refining call-to-action placement to lift leads per organic visitor',
-            'Expanding keyword coverage into adjacent Long Island and tri-state suburbs',
-        ],
-    },
-];
+      },
+      {
+        '@type': 'Service',
+        name: 'SEO Services in New York',
+        serviceType: 'NYC Local SEO & Enterprise Search Optimization',
+        description: pageDescription,
+        url: canonicalUrl,
+        areaServed: { '@type': 'City', name: 'New York', containedInPlace: { '@type': 'State', name: 'New York' } },
+        provider: { '@type': 'ProfessionalService', name: 'Asikur Rahman Asik', url: 'https://www.localseoexpertpro.com/' },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
 
-const nycFaqs = [
-    {
-        id: '01',
-        q: 'How long does it take to rank a business in New York City with SEO?',
-        a: 'Because New York is a dense market, Google Business Profile improvements and citation cleanup often start lifting Maps visibility and calls within 30 to 60 days. Competitive Page-1 organic rankings for Manhattan, Brooklyn, or citywide NYC keywords typically build steadily over 90 to 150 days.',
-    },
-    {
-        id: '02',
-        q: 'Can a small business in Brooklyn or Queens outrank big Manhattan companies?',
-        a: 'Yes. Google Maps heavily weights local proximity, category relevance, review quality, and clean neighborhood signals. A well-optimized local business in Brooklyn or Queens regularly outranks much larger firms for local searches within its borough.',
-    },
-    {
-        id: '03',
-        q: 'Do you build separate pages for each NYC borough?',
-        a: 'Only when your business genuinely serves those boroughs and each page offers unique, helpful local details. We never publish cookie-cutter pages with just the borough name swapped, because Google filters thin doorway pages.',
-    },
-    {
-        id: '04',
-        q: 'How do you handle service-area businesses in New York without a public storefront?',
-        a: 'If you dispatch crews or work out of a commercial office without walk-in customers, we configure your Google Business Profile as a service-area business following Google guidelines so your listing stays compliant and avoids suspension.',
-    },
-    {
-        id: '05',
-        q: 'Why choose organic SEO over Google Ads in New York?',
-        a: 'NYC ad clicks can cost $40 to $90+ in competitive trades and professional services, and calls stop the moment you pause your budget. Organic SEO builds permanent visibility in Google Maps and Page 1 that lowers your cost per lead over time.',
-    },
-    {
-        id: '06',
-        q: 'How do we track leads from New York SEO?',
-        a: 'We track click-to-call taps, quote request forms in GA4, Google Business Profile call and direction insights, and keyword rankings across your target NYC neighborhoods every month.',
-    },
-];
+  return (
+    <div className={`min-h-screen pt-24 pb-20 transition-colors duration-300 ${isDark ? 'bg-[#0f1115] text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={canonicalUrl} />
+        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+      </Helmet>
 
-const NewYorkSEO: React.FC<NewYorkSEOProps> = ({ theme }) => {
-    const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-    const schemaData = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            {
-                '@type': 'BreadcrumbList',
-                itemListElement: [
-                    {
-                        '@type': 'ListItem',
-                        position: 1,
-                        name: 'Home',
-                        item: 'https://www.localseoexpertpro.com/',
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 2,
-                        name: 'SEO Services in USA',
-                        item: 'https://www.localseoexpertpro.com/locations',
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 3,
-                        name: 'SEO Services in New York',
-                        item: 'https://www.localseoexpertpro.com/seo-services-in-new-york',
-                    },
-                ],
-            },
-            {
-                '@type': 'Service',
-                '@id': 'https://www.localseoexpertpro.com/seo-services-in-new-york#service',
-                name: 'SEO Services in New York',
-                serviceType: 'Local SEO & Search Engine Optimization in New York City',
-                areaServed: {
-                    '@type': 'City',
-                    name: 'New York',
-                },
-                provider: {
-                    '@type': 'Person',
-                    name: 'Asikur Rahman Asik',
-                    url: 'https://www.localseoexpertpro.com/',
-                },
-                url: 'https://www.localseoexpertpro.com/seo-services-in-new-york',
-                description:
-                    'Grow local leads with white-hat SEO services in New York. Rank #1 in NYC Google Maps 3-Pack and organic search across Manhattan, Brooklyn, and Queens.',
-            },
-            {
-                '@type': 'FAQPage',
-                mainEntity: nycFaqs.map((f) => ({
-                    '@type': 'Question',
-                    name: f.q,
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: f.a,
-                    },
-                })),
-            },
-        ],
-    };
-
-    return (
-        <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
-            <Helmet>
-                <title>SEO Services in New York | Rank #1 in NYC Maps &amp; Search</title>
-                <meta
-                    name="description"
-                    content="Grow local leads with white-hat SEO services in New York. Rank #1 in NYC Google Maps 3-Pack and organic search across Manhattan, Brooklyn, and Queens."
-                />
-                <meta
-                    name="keywords"
-                    content="SEO services New York, NYC local SEO, New York SEO company, SEO consultant New York, Manhattan SEO services, Brooklyn local SEO, Queens SEO, Google Business Profile NYC"
-                />
-                <link rel="canonical" href="https://www.localseoexpertpro.com/seo-services-in-new-york" />
-                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-                <meta name="googlebot" content="index, follow" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.localseoexpertpro.com/seo-services-in-new-york" />
-                <meta property="og:title" content="SEO Services in New York | Rank #1 in NYC Maps &amp; Search" />
-                <meta
-                    property="og:description"
-                    content="Grow local leads with white-hat SEO services in New York. Rank #1 in NYC Google Maps 3-Pack and organic search across Manhattan, Brooklyn, and Queens."
-                />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="SEO Services in New York | Rank #1 in NYC Maps &amp; Search" />
-                <meta
-                    name="twitter:description"
-                    content="Grow local leads with white-hat SEO services in New York. Rank #1 in NYC Google Maps 3-Pack and organic search across Manhattan, Brooklyn, and Queens."
-                />
-                <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
-            </Helmet>
-
-            <main style={{ paddingTop: 'calc(var(--header-height, 80px) + clamp(3rem, 6vw, 5rem))' }}>
-                {/* ── 1. HERO SECTION ─────────────────────────────────────────── */}
-                <section className="container" style={{ paddingBottom: 'clamp(3.5rem, 7vw, 6rem)' }}>
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                            gap: 'clamp(2rem, 5vw, 4.5rem)',
-                            alignItems: 'center',
-                        }}
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}
-                        >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
-                                <span
-                                    style={{
-                                        fontSize: '10px',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.3em',
-                                        opacity: 0.75,
-                                        textTransform: 'uppercase',
-                                    }}
-                                >
-                                    FIVE-BOROUGH SEARCH GROWTH
-                                </span>
-                            </div>
-
-                            <h1
-                                style={{
-                                    fontSize: 'clamp(2.1rem, 4.5vw, 3.8rem)',
-                                    fontWeight: 900,
-                                    lineHeight: 1.03,
-                                    letterSpacing: '-0.04em',
-                                    margin: 0,
-                                }}
-                            >
-                                SEO Services in New York Built for{' '}
-                                <span style={{ color: 'var(--accent-color)' }}>Real NYC Leads.</span>
-                            </h1>
-
-                            <p
-                                style={{
-                                    fontSize: 'clamp(1rem, 1.3vw, 1.15rem)',
-                                    lineHeight: 1.7,
-                                    fontWeight: 300,
-                                    opacity: 0.85,
-                                    margin: 0,
-                                }}
-                            >
-                                Ranking in New York City takes sharp local execution—not cookie-cutter templates. Our
-                                white-hat <strong>SEO services in New York</strong> help local businesses win the{' '}
-                                <strong>Google Maps 3-Pack</strong> and Page-1 organic rankings across Manhattan,
-                                Brooklyn, Queens, The Bronx, and Staten Island so steady phone calls and quote requests
-                                come straight to your team.
-                            </p>
-
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.25rem' }}>
-                                <Link
-                                    to="/contact"
-                                    style={{
-                                        backgroundColor: 'var(--accent-color)',
-                                        color: '#ffffff',
-                                        padding: '1rem 1.85rem',
-                                        fontSize: '12px',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.14em',
-                                        textTransform: 'uppercase',
-                                        textDecoration: 'none',
-                                    }}
-                                >
-                                    Get a Free NYC SEO Audit ↗
-                                </Link>
-                                <a
-                                    href="#nyc-services"
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        color: 'var(--text-color)',
-                                        padding: '1rem 1.85rem',
-                                        fontSize: '12px',
-                                        fontWeight: 700,
-                                        letterSpacing: '0.14em',
-                                        textTransform: 'uppercase',
-                                        textDecoration: 'none',
-                                    }}
-                                >
-                                    Explore NYC SEO Services ↓
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.97 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.7, delay: 0.1 }}
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#111111',
-                                overflow: 'hidden',
-                            }}
-                        >
-                            <img
-                                src="/ny-seo-skyline-dashboard.jpg"
-                                alt="New York SEO and borough Map Pack performance dashboard showing +310% NYC organic calls"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            />
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* ── 2. WHY NYC BUSINESSES NEED FOCUSED LOCAL SEO ────────────── */}
-                <section style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderTop: '1px solid var(--border-color)' }}>
-                    <div className="container">
-                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                WHY NEW YORK SEARCH IS DIFFERENT
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                Why New York Businesses Rely on Local SEO Over Expensive Paid Ads
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                Competition in New York moves fast. Customers compare ratings on their phones while
-                                walking down the avenue, check neighborhood proximity on Google Maps, and skip past
-                                generic ads when a trusted local business sits right at the top. Here is why investing in{' '}
-                                <strong>NYC local SEO</strong> pays off block after block:
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {whyNycSeoMatters.map((item) => (
-                                <div
-                                    key={item.num}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.75rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        {item.num}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #2: NYC Before vs After Benchmark Card */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    NEW YORK SEO: BEFORE VS. AFTER 120 DAYS
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>MANHATTAN &amp; BROOKLYN BENCHMARK</span>
-                            </div>
-                            <svg
-                                viewBox="0 0 820 155"
-                                role="img"
-                                aria-label="Before and after New York SEO comparison showing Page 4 to Page 1 and #1 Map Pack growth"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="0" y="0" width="820" height="155" rx="6" fill="#1a1a1a" />
-                                <rect x="20" y="20" width="375" height="115" rx="5" fill="#222" stroke="rgba(255,255,255,0.12)" />
-                                <text x="38" y="46" fill="#ef4444" fontSize="11" fontWeight="800">BEFORE NYC SEO (DAY 0)</text>
-                                <text x="38" y="72" fill="#ffffff" fontSize="14" fontWeight="700">Page 4 Rankings • Outside Map Pack</text>
-                                <text x="38" y="96" fill="rgba(255,255,255,0.65)" fontSize="11">$45–$85/click Google Ads burn</text>
-                                <text x="38" y="116" fill="rgba(255,255,255,0.65)" fontSize="11">Inconsistent NY suite &amp; phone citations</text>
-
-                                <rect x="425" y="20" width="375" height="115" rx="5" fill="#19211d" stroke="#10b981" strokeWidth="1.5" />
-                                <text x="443" y="46" fill="#10b981" fontSize="11" fontWeight="800">AFTER NYC SEO (MONTH 4)</text>
-                                <text x="443" y="72" fill="#ffffff" fontSize="14" fontWeight="700">#1 NYC Maps 3-Pack • Page 1 Organic</text>
-                                <text x="443" y="96" fill="rgba(255,255,255,0.8)" fontSize="11">+310% Organic Calls Across 5 Boroughs</text>
-                                <text x="443" y="116" fill="#ff4212" fontSize="11" fontWeight="700">Clean Citations &amp; 4.9★ Review Velocity</text>
-                            </svg>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 3. COMPLETE NYC SEO SERVICES & GROWTH DRIVERS ──────────── */}
-                <section
-                    id="nyc-services"
-                    style={{
-                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-                        borderTop: '1px solid var(--border-color)',
-                        borderBottom: '1px solid var(--border-color)',
-                    }}
-                >
-                    <div className="container">
-                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                FULL-STACK NEW YORK SEARCH STRATEGY
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                How Our New York SEO Company Turns Local Searches Into Booked Clients
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                When business owners look for a reliable <strong>New York SEO company</strong> or an
-                                experienced <strong>SEO consultant in New York</strong>, they want measurable phone
-                                calls—not vanity traffic reports. Our approach combines{' '}
-                                <strong>Manhattan SEO services</strong>, <strong>Brooklyn local SEO</strong>, and{' '}
-                                <strong>Queens SEO services</strong> with technical precision so your brand wins across
-                                every borough you serve.
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {nycGrowthDrivers.map((item) => (
-                                <div
-                                    key={item.title}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.65rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.7rem',
-                                    }}
-                                >
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#141414', overflow: 'hidden' }}>
-                            <img
-                                src="/ny-seo-growth-blueprint.jpg"
-                                alt="New York neighborhood and borough SEO website architecture connecting NYC Service Hub to Manhattan, Brooklyn, Queens, Bronx, and Staten Island"
-                                loading="lazy"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            />
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 4. FIVE-BOROUGH COVERAGE ────────────────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            FIVE BOROUGHS &amp; NEIGHBORHOODS
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                            Tailored SEO Across Every New York City Borough
-                        </h2>
-                        <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                            Search behavior in Midtown Manhattan is completely different from residential neighborhoods
-                            in Brooklyn or Queens. We tailor your{' '}
-                            <Link to="/locations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                USA SEO strategy
-                            </Link>{' '}
-                            to each borough’s density, competition, and local customer habits:
-                        </p>
-                    </div>
-
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                            gap: '1.25rem',
-                            marginBottom: '2.5rem',
-                        }}
-                    >
-                        {nycBoroughs.map((item) => (
-                            <div
-                                key={item.borough}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.5rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '0.65rem',
-                                }}
-                            >
-                                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--accent-color)', margin: 0 }}>
-                                    {item.borough}
-                                </h3>
-                                <p style={{ fontSize: '0.88rem', lineHeight: 1.55, fontWeight: 600, margin: 0 }}>
-                                    {item.neighborhoods}
-                                </p>
-                                <p style={{ fontSize: '0.88rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                    {item.angle}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Visual #4: 5-Borough Map Pack Grid */}
-                    <div
-                        style={{
-                            border: '1px solid var(--border-color)',
-                            backgroundColor: '#141414',
-                            color: '#ffffff',
-                            padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                        }}
-                    >
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212', display: 'block', marginBottom: '1rem' }}>
-                            NYC 5-BOROUGH GOOGLE MAPS 3-PACK COVERAGE
-                        </span>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem' }}>
-                            {[
-                                { name: 'Manhattan', rank: 'TOP 3 MAP PACK' },
-                                { name: 'Brooklyn', rank: 'TOP 3 MAP PACK' },
-                                { name: 'Queens', rank: 'TOP 3 MAP PACK' },
-                                { name: 'The Bronx', rank: 'TOP 3 MAP PACK' },
-                                { name: 'Staten Island', rank: 'TOP 3 MAP PACK' },
-                            ].map((b) => (
-                                <div key={b.name} style={{ border: '1px solid rgba(255,255,255,0.14)', padding: '0.95rem', backgroundColor: '#1a1a1a' }}>
-                                    <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>{b.name}</div>
-                                    <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.3rem' }}>{b.rank}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 5. CORE DELIVERABLES + NYC CITATIONS VISUAL ─────────────── */}
-                <section
-                    style={{
-                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-                        borderTop: '1px solid var(--border-color)',
-                        borderBottom: '1px solid var(--border-color)',
-                    }}
-                >
-                    <div className="container">
-                        <div style={{ maxWidth: '800px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                WHAT WE EXECUTE FOR NYC BRANDS
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
-                                6 Core Deliverables in Every New York SEO Campaign
-                            </h2>
-                            <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Combining{' '}
-                                <Link to="/local-seo" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Local SEO
-                                </Link>
-                                ,{' '}
-                                <Link to="/google-business-profile-optimization" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Google Business Profile tuning
-                                </Link>
-                                ,{' '}
-                                <Link to="/local-citations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Local Citations
-                                </Link>
-                                , and{' '}
-                                <Link to="/technical-seo" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Technical SEO
-                                </Link>{' '}
-                                built specifically for New York City’s competitive search landscape.
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {nycDeliverables.map((item) => (
-                                <div
-                                    key={item.num}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.75rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        {item.num}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        <div style={{ border: '1px solid var(--border-color)', backgroundColor: '#141414', overflow: 'hidden' }}>
-                            <img
-                                src="/ny-local-citation-trust.jpg"
-                                alt="New York local citations and neighborhood trust signals checklist showing verified NYC directories and exact street NAP"
-                                loading="lazy"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            />
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 6. 90-120 DAY NYC SEO ROADMAP ───────────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ marginBottom: '2.5rem' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            STEP-BY-STEP NYC EXECUTION
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
-                            How Your New York Rankings Grow in 90–120 Days
-                        </h2>
-                    </div>
-
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-                            gap: '1.5rem',
-                        }}
-                    >
-                        {nycRoadmap.map((phase) => (
-                            <div
-                                key={phase.period}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.75rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                }}
-                            >
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
-                                    {phase.period}
-                                </span>
-                                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
-                                    {phase.title}
-                                </h3>
-                                <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
-                                    {phase.points.map((pt) => (
-                                        <li key={pt}>{pt}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                {/* ── 6.5 NYC GOOGLE HELPFUL CONTENT & USER INTENT ────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 5.5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ maxWidth: '840px' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            BUILT FOR NEW YORK BUYER INTENT
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 800, lineHeight: 1.08, margin: '0.6rem 0 1rem 0' }}>
-                            What Separates Top-Ranking NYC Websites From Forgotten Listings
-                        </h2>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Many agencies pitch New York business owners on automated directory blasts or mass-produced
-                            neighborhood pages that swap out only a zip code. Google’s spam and helpful-content
-                            systems quickly filter out those shortcuts, leaving businesses stuck on Page 3 or
-                            wondering why their traffic dropped after an update.
-                        </p>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Real growth in New York comes from matching how locals evaluate a business before picking
-                            up the phone. A shopper in Midtown or Williamsburg checks your response time, service
-                            coverage, transparent pricing expectations, and recent customer reviews within seconds.
-                            When your service pages load fast on mobile, answer real customer questions clearly, and
-                            back up every claim with verified NYC citations, both searchers and Google reward you
-                            with lasting Page-1 visibility.
-                        </p>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                            Every technical fix, content update, and local link we build is tracked directly inside
-                            Google Search Console and GA4—so you see exact neighborhood call growth, quote requests,
-                            and organic keyword gains month after month.
-                        </p>
-                    </div>
-                </section>
-
-                {/* ── 7. NYC SEO FAQ ──────────────────────────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, margin: '0 0 2rem 0' }}>
-                        New York SEO <span style={{ color: 'var(--accent-color)' }}>FAQ</span>
-                    </h2>
-                    <div style={{ borderTop: '1px solid var(--border-color)' }}>
-                        {nycFaqs.map((item, idx) => {
-                            const isOpen = openFaq === idx;
-                            return (
-                                <div key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                    <button
-                                        type="button"
-                                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                                        aria-expanded={isOpen}
-                                        style={{
-                                            width: '100%',
-                                            background: 'transparent',
-                                            border: 'none',
-                                            color: 'inherit',
-                                            padding: '1.4rem 0',
-                                            display: 'flex',
-                                            justifyContent: 'space-between',
-                                            alignItems: 'center',
-                                            gap: '1rem',
-                                            cursor: 'pointer',
-                                            textAlign: 'left',
-                                        }}
-                                    >
-                                        <span style={{ fontSize: '1.08rem', fontWeight: 700 }}>{item.q}</span>
-                                        <span style={{ fontSize: '1.25rem', color: 'var(--accent-color)' }}>
-                                            {isOpen ? '−' : '+'}
-                                        </span>
-                                    </button>
-                                    <AnimatePresence initial={false}>
-                                        {isOpen && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: 'auto', opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                style={{ overflow: 'hidden' }}
-                                            >
-                                                <p style={{ margin: '0 0 1.5rem 0', maxWidth: '760px', lineHeight: 1.7, opacity: 0.8, fontWeight: 300 }}>
-                                                    {item.a}
-                                                </p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </section>
-
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
-                <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
-                    <div
-                        style={{
-                            border: '1px solid var(--border-color)',
-                            padding: 'clamp(2rem, 5vw, 4rem)',
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            gap: '2rem',
-                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                        }}
-                    >
-                        <div style={{ maxWidth: '620px' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                READY TO RANK IN NEW YORK CITY?
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn NYC Searches Into Steady Calls &amp; Bookings
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                Request a free New York SEO audit. You will get a clear breakdown of your Google
-                                Business Profile gaps, borough competition, and a practical 90-day plan to win more
-                                local customers.
-                            </p>
-                        </div>
-                        <Link
-                            to="/contact"
-                            style={{
-                                backgroundColor: 'var(--accent-color)',
-                                color: '#ffffff',
-                                padding: '1.1rem 2.1rem',
-                                fontSize: '12px',
-                                fontWeight: 800,
-                                letterSpacing: '0.14em',
-                                textTransform: 'uppercase',
-                                textDecoration: 'none',
-                            }}
-                        >
-                            Request Free NYC Audit ↗
-                        </Link>
-                    </div>
-                </section>
-            </main>
-
-            <Footer theme={theme} />
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-blue-500/15 text-blue-400 border border-blue-500/30 mb-6">
+          <MapPin className="w-3.5 h-3.5" />
+          Five-Borough New York City Search &amp; Map Pack Strategy
         </div>
-    );
+
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-6">
+              SEO Services in New York Built for High-Stakes Five-Borough Competition
+            </h1>
+            <p className={`text-base sm:text-lg leading-relaxed mb-5 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+              Ranking a business in New York City means competing against venture-backed brands, multi-location chains, and aggregator directories fighting for every pixel of Google’s first page. Paid search clicks in NYC routinely cost \$40 to \$130+ per click—and vanish the second your daily budget caps out.
+            </p>
+            <p className={`text-base leading-relaxed mb-8 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              My white-hat New York SEO services turn organic search and Google Maps into a durable acquisition channel. By uniting technical Core Web Vitals, five-borough entity architecture, regional digital PR, and AI search optimization, your company captures qualified local calls across Manhattan, Brooklyn, Queens, The Bronx, and Staten Island.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-all shadow-lg shadow-blue-600/25"
+              >
+                Book Your Free NYC SEO Audit
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/seo-results"
+                className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold border transition-all ${
+                  isDark ? 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-blue-500/50' : 'border-slate-300 bg-white text-slate-800 hover:border-blue-500'
+                }`}
+              >
+                View Before &amp; After Proof
+              </Link>
+            </div>
+          </div>
+
+          {/* Visual 1: NY Skyline Dashboard */}
+          <div className="lg:col-span-5">
+            <div className={`rounded-2xl overflow-hidden border shadow-2xl ${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <img
+                src="/ny-seo-skyline-dashboard.jpg"
+                alt="New York City local SEO analytics dashboard showing Google Maps 3-Pack and organic call growth"
+                className="w-full h-auto object-cover"
+              />
+              <div className="p-4 text-xs text-slate-400 flex items-center justify-between border-t border-slate-800/70">
+                <span className="text-blue-400 font-semibold flex items-center gap-1.5">
+                  <BarChart3 className="w-4 h-4" /> NYC Organic &amp; Map Pack Telemetry
+                </span>
+                <span>5 Boroughs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #1 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Competing in the World’s Most Crowded Search Market Without Burning Ad Spend
+            </h2>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+              Most New York companies start with Google Ads because they need immediate pipeline, only to discover that rising cost-per-click rates and click fraud quickly erode margins. In legal, medical, home services, and B2B consulting, NYC auctions routinely punish small and mid-sized advertisers who cannot outbid national aggregators every single day. Meanwhile, top-ranking organic listings and the Google Maps 3-Pack capture the majority of high-trust clicks from New Yorkers who deliberately skip sponsored results.
+            </p>
+            <p className={`text-base leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              Effective New York local SEO balances quick-win, low-competition neighborhood terms with long-term authority building for high-volume NYC commercial keywords. Instead of renting visibility month to month, every optimized service page, regional citation, and editorial backlink compounds your domain’s equity. Over six to twelve months, your cost per qualified lead drops steadily while inbound call volume continues even if you pause paid campaigns.
+            </p>
+          </div>
+
+          {/* Visual 2: Bespoke NYC CPC vs Organic ROI SVG */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">
+                NYC Acquisition Cost: Paid Ads vs. Organic SEO
+              </div>
+              <svg viewBox="0 0 420 200" className="w-full h-auto" role="img" aria-label="NYC Paid Ads vs Organic SEO Cost Curve">
+                <rect x="0" y="0" width="420" height="200" rx="12" fill="#090d16" />
+                <text x="18" y="28" fill="#93c5fd" fontSize="11" fontWeight="700">12-MONTH COST PER QUALIFIED NYC LEAD</text>
+                <line x1="25" y1="160" x2="395" y2="160" stroke="#1e293b" strokeWidth="1.5" />
+                <path d="M 30 95 Q 150 75, 270 55 T 390 42" fill="none" stroke="#ef4444" strokeWidth="3" />
+                <path d="M 30 50 Q 140 85, 260 120 T 390 142" fill="none" stroke="#10b981" strokeWidth="3" />
+                <text x="275" y="38" fill="#fca5a5" fontSize="10">Paid Ads CPC (Rising)</text>
+                <text x="255" y="155" fill="#6ee7b7" fontSize="10">Organic + Map Pack (Compounding)</text>
+                <text x="25" y="182" fill="#64748b" fontSize="10">Month 1</text>
+                <text x="190" y="182" fill="#64748b" fontSize="10">Month 6</text>
+                <text x="350" y="182" fill="#64748b" fontSize="10">Month 12</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #2: Borough Signals */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-3xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            Five-Borough Search Signals: How NYC Intent Splits Across Micro-Markets
+          </h2>
+          <p className={`text-base leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            A searcher in Tribeca types and evaluates results differently from a homeowner in Bayside or a warehouse manager in Hunts Point. Treating New York City as a single uniform keyword bucket leaves massive local intent untapped.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {boroughSignals.map((item) => (
+            <div key={item.borough} className={`p-6 rounded-2xl border ${isDark ? 'bg-slate-900/70 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-blue-400 mb-1.5">{item.profile}</div>
+              <h3 className="text-xl font-bold mb-2">{item.borough}</h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* H2 #3: Technical, E-E-A-T & Digital PR + Visual 3 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Inside Our NYC Technical, E-E-A-T &amp; Digital PR Execution
+            </h2>
+            <p className={`text-base leading-relaxed mb-8 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+              Top-ranking New York agencies and service brands win because their technical foundation, local Google Business Profile signals, and regional backlinks reinforce one another cleanly.
+            </p>
+            <div className="space-y-4">
+              {executionPillars.map((p) => {
+                const Icon = p.icon;
+                return (
+                  <div key={p.title} className={`p-5 rounded-2xl border ${isDark ? 'bg-slate-950/80 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                    <div className="flex items-start gap-4">
+                      <div className="p-2.5 rounded-xl bg-blue-500/15 text-blue-400 shrink-0">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-base sm:text-lg mb-1">{p.title}</h3>
+                        <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{p.copy}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 space-y-6">
+            {/* Visual 3: NY Growth Blueprint JPG */}
+            <div className={`rounded-2xl overflow-hidden border ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <img
+                src="/ny-seo-growth-blueprint.jpg"
+                alt="New York SEO architecture blueprint connecting technical SEO, borough hubs, and digital PR"
+                className="w-full h-auto object-cover"
+              />
+              <div className="p-4 text-xs text-slate-400 border-t border-slate-800/70">
+                Hub-and-spoke NYC SEO blueprint uniting technical speed, borough pages, and PR authority.
+              </div>
+            </div>
+
+            {/* Visual 4: NY Local Citation Trust JPG */}
+            <div className={`rounded-2xl overflow-hidden border ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <img
+                src="/ny-local-citation-trust.jpg"
+                alt="New York local citation consistency and verified NAP trust metrics across directories"
+                className="w-full h-auto object-cover"
+              />
+              <div className="p-4 text-xs text-slate-400 border-t border-slate-800/70">
+                Suite-accurate NAP synchronization across NYC business directories and map aggregators.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #4: Before vs After + Visual 5 */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-3">
+            Before vs. After: Fixing NYC Visibility Bottlenecks
+          </h2>
+          <p className={`text-base ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            How resolving technical crawl traps, thin location copy, and citation mismatches transforms New York organic lead flow.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div className={`p-6 rounded-2xl border ${isDark ? 'bg-slate-900/70 border-red-900/40' : 'bg-red-50/40 border-red-200'}`}>
+            <div className="text-xs font-bold uppercase tracking-wider text-red-400 mb-2">Common NYC Starting Point</div>
+            <h3 className="text-xl font-bold mb-3">Stuck on Page 3 Beneath Aggregators</h3>
+            <ul className={`space-y-2 text-sm ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+              <li>• One generic “NYC Services” page competing against itself across boroughs</li>
+              <li>• Unverified or conflicting suite numbers across Yelp, BBB, and Apple Maps</li>
+              <li>• Heavy page scripts hurting mobile Core Web Vitals on subway commutes</li>
+              <li>• Zero structured schema or answer-ready sections for AI search engines</li>
+            </ul>
+          </div>
+          <div className={`p-6 rounded-2xl border ${isDark ? 'bg-slate-900/70 border-emerald-500/40' : 'bg-emerald-50/40 border-emerald-200'}`}>
+            <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">Post-Optimization State</div>
+            <h3 className="text-xl font-bold mb-3">Top-3 Map Pack &amp; High-Intent Organic Calls</h3>
+            <ul className={`space-y-2 text-sm ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+              <li>• Distinct, authoritative landing pages mapped to high-intent NYC buyer queries</li>
+              <li>• 98%+ NAP accuracy and steady review velocity reinforcing Map Pack trust</li>
+              <li>• Sub-2-second mobile load times with validated Service and FAQPage schema</li>
+              <li>• Direct brand mentions in Google AI Overviews and generative answer engines</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #5: Month-by-Month Momentum */}
+      <section className={`py-14 border-y ${isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Month-by-Month Momentum Across New York City SERPs
+            </h2>
+            <p className={`text-base ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+              Every campaign follows a transparent, milestone-driven sequence engineered for steady, penalty-free gains in New York’s toughest search verticals.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {milestones.map((m) => (
+              <div key={m.window} className={`p-6 rounded-2xl border ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                <h3 className="text-lg font-bold text-blue-400 mb-4">{m.window}</h3>
+                <ul className={`space-y-3 text-sm ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+                  {m.items.map((it) => (
+                    <li key={it} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                      <span>{it}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #6: Industries */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-3xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            New York Industries Turning Organic Visibility Into Exclusive Inbound Calls
+          </h2>
+          <p className={`text-base ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            Whether you sell high-ticket B2B engagements in Midtown or emergency residential services in Queens, organic search delivers prospects who are ready to hire now.
+          </p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {nycIndustries.map((ind) => (
+            <div key={ind.sector} className={`p-6 rounded-2xl border ${isDark ? 'bg-slate-900/70 border-slate-800' : 'bg-white border-slate-200'}`}>
+              <Building2 className="w-6 h-6 text-blue-400 mb-3" />
+              <h3 className="text-lg font-bold mb-2">{ind.sector}</h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{ind.angle}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* H2 #7: AI Search / GEO + Visual 6 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-400 mb-3">
+              <Bot className="w-4 h-4" /> AEO &amp; Generative Engine Optimization (GEO)
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Getting Cited in Google AI Overviews, ChatGPT &amp; Perplexity for NYC Queries
+            </h2>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+              New York buyers increasingly ask AI assistants for shortlist recommendations—such as “who is the best local SEO consultant in New York” or “top rated dental clinic near Midtown.” Traditional keyword stuffing fails here; answer engines synthesize structured facts, third-party consensus, and clear entity relationships before surfacing a business name.
+            </p>
+            <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              We structure your service pages with concise answer blocks, verified schema graphs, and authoritative NYC citations so both Google’s traditional index and modern AI search systems surface your business with confidence.
+            </p>
+            <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+              When your brand entity is reinforced across the New York Chamber, Better Business Bureau, industry directories, and clean on-site Service schema, AI Overviews and chat-based search tools treat your company as a primary local authority rather than an unverified listing.
+            </p>
+          </div>
+
+          {/* Visual 6: Bespoke AI Search Readiness Matrix */}
+          <div className="lg:col-span-6">
+            <div className={`p-6 rounded-2xl border ${isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-400">NYC AI &amp; Organic Readiness Signals</span>
+                <Search className="w-4 h-4 text-blue-400" />
+              </div>
+              <div className="space-y-3 text-xs sm:text-sm">
+                {[
+                  { label: 'Entity & Schema Precision (JSON-LD)', score: '98%' },
+                  { label: 'Borough-Specific Intent Coverage', score: '95%' },
+                  { label: 'NYC Citation & Third-Party Consensus', score: '94%' },
+                  { label: 'Answer-First GEO Content Clarity', score: '97%' },
+                ].map((row) => (
+                  <div key={row.label} className="p-3 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                    <span className="text-slate-200 font-medium">{row.label}</span>
+                    <span className="text-emerald-400 font-bold">{row.score}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #8: Keyword Balance */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+        <div className={`p-8 rounded-3xl border ${isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'}`}>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            How We Balance High-Volume NYC Head Terms With Fast-Win Borough Keywords
+          </h2>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            Going after "New York SEO company" or "NYC personal injury lawyer" on day one without supporting topical depth is a common reason campaigns stall. Top-ranking NYC domains pair high-volume metro terms with dozens of lower-competition, high-intent neighborhood and specialty phrases—such as "Midtown corporate tax advisor," "Park Slope pediatric dentist," or "Long Island City commercial mover."
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            As those targeted borough and niche pages earn clicks, dwell time, and local backlinks, they pass authority upward to your primary New York service hubs. That two-tier strategy generates qualified calls in the first 60 to 90 days while building the domain strength required to win the most competitive five-borough search terms.
+          </p>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
+            Every piece of New York content is written from scratch for human decision-makers—never spun from templates—and verified against Google Search Console impression data, local competitor benchmarks, and AI search citation clarity so your visibility compounds safely year-round.
+          </p>
+        </div>
+      </section>
+
+      {/* H2 #9: FAQ */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-10">
+          Answers to Common Questions About Hiring a New York SEO Specialist
+        </h2>
+        <div className="space-y-4">
+          {faqs.map((f, idx) => {
+            const open = openFaq === idx;
+            return (
+              <div key={f.q} className={`rounded-2xl border overflow-hidden ${isDark ? 'bg-slate-900/70 border-slate-800' : 'bg-white border-slate-200'}`}>
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(open ? null : idx)}
+                  className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold"
+                >
+                  <span>{f.q}</span>
+                  {open ? <ChevronUp className="w-5 h-5 text-blue-400 shrink-0" /> : <ChevronDown className="w-5 h-5 text-slate-400 shrink-0" />}
+                </button>
+                {open && <div className={`px-6 pb-5 text-sm leading-relaxed ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>{f.a}</div>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* H2 #9: CTA */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-blue-600 to-indigo-700 text-white text-center shadow-2xl">
+          <Award className="w-10 h-10 mx-auto mb-4 text-blue-200" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
+            Claim Top-3 NYC Search &amp; Map Pack Visibility
+          </h2>
+          <p className="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto mb-8">
+            Request a tailored New York City audit covering your technical health, Google Business Profile gaps, and a clear roadmap to outrank your top borough competitors.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link to="/contact" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white text-slate-950 font-bold hover:bg-slate-100 transition-all">
+              Get Your Free NYC SEO Audit <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/seo-services-in-usa" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-slate-950/30 hover:bg-slate-950/50 text-white font-semibold border border-white/25 transition-all">
+              Explore All USA Locations
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default NewYorkSEO;

@@ -760,7 +760,62 @@ const Locations: React.FC<LocationsProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
+                {/* ── 8. AEO / GEO & NATIONWIDE COMPETITOR STRATEGY + VISUAL #4 ─ */}
+                <section className="container" style={{ paddingBottom: 'clamp(3rem, 6vw, 5rem)' }}>
+                    <div
+                        style={{
+                            border: '1px solid var(--border-color)',
+                            padding: 'clamp(1.75rem, 4vw, 3rem)',
+                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                            gap: '2rem',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <div>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: 'var(--accent-color)' }}>
+                                AI SEARCH &amp; COMPETITIVE AUTHORITY
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                Winning Google AI Overviews, ChatGPT &amp; Perplexity Recommendations Nationwide
+                            </h2>
+                            <p style={{ fontSize: '0.96rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, marginBottom: '1rem' }}>
+                                Modern US buyers no longer rely exclusively on ten blue links. Decision-makers ask Google AI Overviews, ChatGPT, and Perplexity to compare local agencies, contractors, clinics, and B2B vendors before ever opening a website.
+                            </p>
+                            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.82, margin: 0 }}>
+                                We structure every United States city and service page with concise answer-first summaries, validated LocalBusiness and Service JSON-LD schema, and consistent third-party directory citations—ensuring both traditional search algorithms and AI answer engines recommend your brand with confidence.
+                            </p>
+                        </div>
+
+                        {/* Visual #4 & #5: Nationwide AI & Keyword Tier Matrix */}
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                            <svg viewBox="0 0 400 140" role="img" aria-label="USA AI Search and Organic Readiness" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px' }}>
+                                <rect x="0" y="0" width="400" height="140" rx="6" fill="#0f172a" />
+                                <text x="18" y="26" fill="#38bdf8" fontSize="10" fontWeight="800">USA AEO / GEO &amp; KEYWORD TIER ARCHITECTURE</text>
+                                <rect x="18" y="42" width="364" height="22" rx="4" fill="#1e293b" />
+                                <rect x="18" y="42" width="330" height="22" rx="4" fill="#0284c7" />
+                                <text x="26" y="57" fill="#ffffff" fontSize="10" fontWeight="700">National &amp; Metro Head Terms + Entity Schema</text>
+                                <rect x="18" y="74" width="364" height="22" rx="4" fill="#1e293b" />
+                                <rect x="18" y="74" width="348" height="22" rx="4" fill="#10b981" />
+                                <text x="26" y="89" fill="#ffffff" fontSize="10" fontWeight="700">Low-Competition City &amp; Suburb Conversion Hubs</text>
+                                <text x="18" y="122" fill="#94a3b8" fontSize="10">Result: Fast local pipeline + compounding national authority</text>
+                            </svg>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', fontSize: '0.82rem' }}>
+                                <div style={{ padding: '0.85rem', border: '1px solid var(--border-color)' }}>
+                                    <strong style={{ color: 'var(--accent-color)', display: 'block', marginBottom: '0.25rem' }}>High-Volume US Terms</strong>
+                                    SEO services in USA, national local SEO company, multi-location SEO
+                                </div>
+                                <div style={{ padding: '0.85rem', border: '1px solid var(--border-color)' }}>
+                                    <strong style={{ color: 'var(--accent-color)', display: 'block', marginBottom: '0.25rem' }}>Fast-Win Metro Queries</strong>
+                                    City + service modifiers across NY, NJ, TX, FL, CA, PA &amp; AZ
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 9. CTA BANNER ───────────────────────────────────────────── */}
                 <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
                     <div
                         style={{
@@ -779,7 +834,7 @@ const Locations: React.FC<LocationsProps> = ({ theme }) => {
                                 READY TO RANK IN THE UNITED STATES?
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn US Google Searches Into Consistent Leads
+                                Scale Your Organic Pipeline Across the United States
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
                                 Request a free SEO audit for your United States website and Google Business Profile. You

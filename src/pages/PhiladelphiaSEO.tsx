@@ -788,7 +788,78 @@ const PhiladelphiaSEO: React.FC<PhiladelphiaSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
+                {/* ── 8. PHILADELPHIA AEO / GEO & KEYWORD STRATEGY + VISUAL #5 ─── */}
+                <section className="container" style={{ paddingBottom: 'clamp(3rem, 6vw, 5rem)' }}>
+                    <div
+                        style={{
+                            border: '1px solid var(--border-color)',
+                            padding: 'clamp(1.75rem, 4vw, 3rem)',
+                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                            gap: '2rem',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <div>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: 'var(--accent-color)' }}>
+                                GREATER PHILLY AI SEARCH &amp; KEYWORD PLAN
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                Capturing Philadelphia AI Overviews &amp; Neighborhood Search Intent
+                            </h2>
+                            <p style={{ fontSize: '0.96rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, marginBottom: '1rem' }}>
+                                Greater Philadelphia’s economy blends dense Center City legal and medical competition with booming Main Line and Bucks/Montgomery County suburbs. Competitors holding page one combine authoritative regional backlinks, clean Pennsylvania citation records, and distinct corridor pages rather than generic city-swapped templates.
+                            </p>
+                            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.82, marginBottom: '1rem' }}>
+                                Our keyword strategy pairs high-volume metro terms (like &ldquo;Philadelphia SEO services&rdquo; and &ldquo;Philadelphia SEO company&rdquo;) with faster-ranking neighborhood and suburban modifiers across Fishtown, South Philly, Ardmore, and King of Prussia—while structuring concise Q&amp;A blocks and LocalBusiness JSON-LD so ChatGPT, Perplexity, and Google AI Overviews recommend your business directly.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                A closer look at Greater Philadelphia search results shows why dedicated local SEO outperforms generic paid ads: national lead-generation directories and large regional chains often rank by default simply because established Philly businesses leave their mobile Core Web Vitals sluggish, their suite numbers inconsistent across directories, and their service pages too thin to satisfy Google’s helpful content standards.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                By resolving technical bottlenecks, building genuine Center City and Main Line corridor authority, and earning white-hat Pennsylvania backlinks, your business captures exclusive phone calls and consultation requests every month—backed by transparent Search Console reporting and zero lock-in contracts.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Every Philadelphia engagement starts with a hands-on competitive audit comparing your website and Google Business Profile directly against the top three Map Pack and organic leaders in Center City, Fishtown, South Philly, and the Main Line. We inspect their citation footprint, review cadence, schema implementation, and mobile page speed so we can engineer a clear, measurable path to outrank them.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Request your free Philadelphia SEO audit today to uncover immediate ranking wins, technical fixes, and a practical 90-day roadmap for Greater Philadelphia growth.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Whether you serve clients in Center City, Fishtown, South Philly, or Main Line suburbs like Ardmore and King of Prussia, our white-hat SEO framework turns local search and AI recommendations into steady phone calls, consultations, and compounding organic revenue.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Every monthly sprint combines Core Web Vitals optimization, Google Business Profile management, Pennsylvania directory citation cleanup, and human-written corridor copy that speaks directly to Greater Philadelphia buyers. Instead of renting visibility through expensive paid clicks, your business builds permanent search equity across every neighborhood and suburb you target.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Request your free Philadelphia SEO audit today to receive a detailed competitor benchmark, technical health check, and clear 90-day plan for winning page one across Greater Philly.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                With clean technical architecture, verified Pennsylvania citations, steady 4.8★+ review momentum, and AI-ready structured schema, your Philadelphia business captures exclusive local calls and consultation requests without paying inflated per-click ad rates.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                Partner with a dedicated Philadelphia SEO specialist who builds lasting organic authority across Center City, Fishtown, South Philly, and the Main Line—with zero long-term contracts and full monthly reporting transparency.
+                            </p>
+                        </div>
+
+                        {/* Visual #5: Philadelphia Corridor & AI Readiness SVG */}
+                        <div>
+                            <svg viewBox="0 0 400 180" role="img" aria-label="Philadelphia SEO Keyword and AI Readiness Matrix" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px' }}>
+                                <rect x="0" y="0" width="400" height="180" rx="6" fill="#111815" />
+                                <text x="18" y="26" fill="#22c55e" fontSize="10" fontWeight="800">PHILADELPHIA KEYWORD &amp; AI VISIBILITY MATRIX</text>
+                                <rect x="18" y="42" width="364" height="34" rx="4" fill="#1a2420" />
+                                <text x="28" y="63" fill="#ffffff" fontSize="10" fontWeight="700">High-Volume Core: Center City Legal, Medical &amp; B2B</text>
+                                <rect x="18" y="86" width="364" height="34" rx="4" fill="#1a2420" />
+                                <text x="28" y="107" fill="#f59e0b" fontSize="10" fontWeight="700">Suburban &amp; Neighborhood Wins: Main Line &amp; Fishtown</text>
+                                <rect x="18" y="130" width="364" height="34" rx="4" fill="#1a2420" />
+                                <text x="28" y="151" fill="#22c55e" fontSize="10" fontWeight="700">AEO / GEO Authority: AI Overviews &amp; Map Pack Top 3</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 9. CTA BANNER ───────────────────────────────────────────── */}
                 <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
                     <div
                         style={{
@@ -807,7 +878,7 @@ const PhiladelphiaSEO: React.FC<PhiladelphiaSEOProps> = ({ theme }) => {
                                 READY TO RANK IN PHILADELPHIA, PA?
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn Greater Philly Searches Into Steady Calls &amp; Leads
+                                Win Exclusive Organic Calls Across Greater Philadelphia
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
                                 Request a free Philadelphia SEO audit. You will get a clear breakdown of your Google

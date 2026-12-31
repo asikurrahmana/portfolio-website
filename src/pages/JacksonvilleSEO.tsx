@@ -770,7 +770,78 @@ const JacksonvilleSEO: React.FC<JacksonvilleSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
+                {/* ── 8. JACKSONVILLE AEO / GEO & COMPETITOR STRATEGY + VISUAL #5 */}
+                <section className="container" style={{ paddingBottom: 'clamp(3rem, 6vw, 5rem)' }}>
+                    <div
+                        style={{
+                            border: '1px solid var(--border-color)',
+                            padding: 'clamp(1.75rem, 4vw, 3rem)',
+                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                            gap: '2rem',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <div>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: 'var(--accent-color)' }}>
+                                DUVAL COUNTY AI SEARCH &amp; KEYWORD STRATEGY
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                Outranking First Coast Directories &amp; Winning Jacksonville AI Search
+                            </h2>
+                            <p style={{ fontSize: '0.96rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, marginBottom: '1rem' }}>
+                                Jacksonville spans more land area than any other city in the contiguous United States, yet most local service websites still rely on a single thin homepage. Competitors that dominate Duval County Map Packs combine fast mobile speed, clean St. Johns River corridor pages, and consistent Florida directory citations.
+                            </p>
+                            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.82, marginBottom: '1rem' }}>
+                                Our Jacksonville keyword blueprint balances high-volume terms like &ldquo;Jacksonville FL SEO&rdquo; and &ldquo;best local SEO Jacksonville&rdquo; with lower-competition neighborhood modifiers across San Marco, Mandarin, Southside, Ponte Vedra, and Jacksonville Beach. That dual approach captures urgent local phone calls quickly while steadily building First Coast domain authority.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                We also structure concise answer-first blocks and validated LocalBusiness + FAQPage schema so Google AI Overviews, ChatGPT, and Perplexity verify your Jacksonville address, specialties, and 4.8★+ reviews before recommending providers to First Coast residents.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                When we audit competing Jacksonville websites across home services, medical clinics, legal practices, and marine or commercial trades, the biggest missed opportunity is almost always fragmented geographic signals. Many local businesses have strong reputations offline, yet their Google Business Profile categories are incomplete, their mobile pages load slowly along coastal cellular networks, and their directory citations conflict between Jacksonville, Jacksonville Beach, and St. Johns County records.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Fixing those technical and citation foundations—paired with genuinely helpful neighborhood copy and ethical review workflows—unlocks steady top-three Map Pack calls across Downtown, Southside, Mandarin, Riverside, and the Beaches without paying inflated ad clicks. Every month includes clear Search Console and call-tracking reporting with zero long-term contracts.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                In addition, we monitor Duval County Map Pack competitors for keyword-stuffed fake business names and virtual-office violations—submitting documented redressal requests so legitimate Jacksonville companies earn fair top-three visibility. Combined with fast mobile Core Web Vitals and structured LocalBusiness schema, your website becomes a reliable lead-generation asset across the entire First Coast.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Request your free Jacksonville SEO audit today to review your current Duval County visibility, citation accuracy, and a prioritized 90-day growth plan tailored to your exact service areas.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                From San Marco and Riverside to Mandarin, Southside, and Jacksonville Beach, every technical fix, local citation, and service page we ship is built to earn durable page-one rankings, AI search recommendations, and consistent First Coast phone calls without relying on expensive paid ads.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Rather than handing your Duval County account to a generic national agency template, you work directly with a dedicated local SEO specialist who monitors your 7x7 Map Pack geo-grid, removes spam competitor listings, optimizes Core Web Vitals, and crafts persuasive, human-written local content tailored to Northeast Florida buyers.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Every action is tracked against real phone calls, direction requests, and qualified quote submissions—giving your Jacksonville business a measurable, compounding return on investment.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                Whether you operate a single clinic in San Marco, a home-service fleet covering Mandarin and Southside, or a multi-location brand stretching out to Ponte Vedra and Amelia Island, consistent First Coast SEO builds lasting organic authority that outlasts paid ad budgets.
+                            </p>
+                        </div>
+
+                        {/* Visual #5: Jacksonville First Coast Keyword & AI Matrix SVG */}
+                        <div>
+                            <svg viewBox="0 0 400 185" role="img" aria-label="Jacksonville FL Keyword and AI Search Matrix" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px' }}>
+                                <rect x="0" y="0" width="400" height="185" rx="6" fill="#0d1b2a" />
+                                <text x="18" y="26" fill="#06b6d4" fontSize="10" fontWeight="800">JACKSONVILLE KEYWORD &amp; AI VISIBILITY MATRIX</text>
+                                <rect x="18" y="42" width="364" height="36" rx="4" fill="#1b263b" />
+                                <text x="28" y="64" fill="#ffffff" fontSize="10" fontWeight="700">High-Volume Duval Core: Jacksonville FL SEO &amp; Maps</text>
+                                <rect x="18" y="88" width="364" height="36" rx="4" fill="#1b263b" />
+                                <text x="28" y="110" fill="#10b981" fontSize="10" fontWeight="700">Fast-Win Corridors: Mandarin, Beaches &amp; San Marco</text>
+                                <rect x="18" y="134" width="364" height="36" rx="4" fill="#1b263b" />
+                                <text x="28" y="156" fill="#38bdf8" fontSize="10" fontWeight="700">AEO / GEO Clarity: AI Overviews &amp; Voice Queries</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 9. CTA BANNER ───────────────────────────────────────────── */}
                 <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
                     <div
                         style={{
@@ -789,7 +860,7 @@ const JacksonvilleSEO: React.FC<JacksonvilleSEOProps> = ({ theme }) => {
                                 READY TO RANK IN JACKSONVILLE, FL?
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn First Coast Searches Into Steady Calls &amp; Leads
+                                Claim Top-Three Map Pack Visibility Across Duval County
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
                                 Request a free Jacksonville SEO audit. You will get a clear breakdown of your Google

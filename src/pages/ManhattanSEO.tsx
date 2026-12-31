@@ -1,993 +1,510 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import Footer from '../sections/Footer';
+import {
+  ArrowRight,
+  Bot,
+  Building,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Layers,
+  MapPin,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+} from 'lucide-react';
 
 interface ManhattanSEOProps {
-    theme: 'light' | 'dark';
+  theme?: 'light' | 'dark';
 }
 
-const whyManhattanSeoMatters = [
-    {
-        num: '01',
-        title: 'Compete Block by Block in High-Density Zip Codes',
-        desc: 'In Manhattan, dozens of competing clinics, law offices, boutiques, and service companies often share a single ten-block radius. Winning a top-three Google Maps spot ensures professionals and residents call your office before ever scrolling past the fold.',
-    },
-    {
-        num: '02',
-        title: 'Escape $50–$110+ Midtown & FiDi Google Ads Clicks',
-        desc: 'Paid search auctions in Manhattan are among the costliest anywhere. Law firms, dental practices, cosmetic clinics, and B2B vendors regularly pay steep per-click fees just to stay visible. Building organic rankings through white-hat SEO services in Manhattan creates steady inbound demand without paying for every click.',
-    },
-    {
-        num: '03',
-        title: 'Capture Neighborhood-First Mobile Searches',
-        desc: 'Manhattanites rarely search broadly when they need a service nearby. They search by avenue, cross-street, or neighborhood—such as Midtown East, SoHo, Tribeca, Chelsea, Flatiron, or the Upper East Side. Structuring your site around real neighborhood intent puts your brand right where buyers look.',
-    },
-    {
-        num: '04',
-        title: 'Convert Commuters & Walk-In Shoppers Between Meetings',
-        desc: 'Millions of residents, commuters, and visitors search on their phones while walking between subway stations and office towers. A tuned Google Business Profile with accurate suite details, real interior photos, and fast click-to-call buttons turns quick mobile searches into booked appointments.',
-    },
-    {
-        num: '05',
-        title: 'Build Instant Credibility With Selective Manhattan Clients',
-        desc: 'Decision-makers in Manhattan check reviews, credentials, and page speed in seconds before reaching out. A crisp, fast-loading website paired with consistent directory records and authentic 5-star feedback builds immediate trust over generic aggregator listings.',
-    },
-    {
-        num: '06',
-        title: 'Stay Visible in Google AI Overviews & Voice Queries',
-        desc: 'More local professionals now ask conversational questions in Google AI Overviews and mobile assistants before choosing a vendor. Clear service copy, structured JSON-LD schema, and verified Manhattan citations help search engines recommend your business accurately.',
-    },
-];
+const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme = 'dark' }) => {
+  const isDark = theme === 'dark';
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-const manhattanGrowthDrivers = [
-    {
-        title: 'Dedicated Manhattan SEO Company & Local Consultant',
-        desc: 'Working with a focused SEO consultant in Manhattan ensures your website is tailored to block-by-block competition rather than generic templates. From small business SEO in Manhattan to multi-office practices, every fix targets qualified client inquiries.',
-    },
-    {
-        title: 'Midtown Manhattan SEO Services & Financial District Reach',
-        desc: 'Our Midtown Manhattan SEO services and Financial District SEO services help B2B firms, dental studios, and legal offices stand out in crowded commercial towers with suite-accurate citations and authoritative service pages.',
-    },
-    {
-        title: 'SoHo, Tribeca & Upper East Side Local SEO',
-        desc: 'Whether you run a boutique in SoHo & Tribeca or a medical clinic needing Upper East Side local SEO, we optimize neighborhood relevance so nearby shoppers and residents find your business first.',
-    },
-    {
-        title: 'Google Business Profile Optimization Manhattan & Technical Speed',
-        desc: 'Pairing Google Business Profile optimization in Manhattan with fast technical SEO services in Manhattan and white-hat link building keeps your mobile pages responsive and builds lasting domain authority.',
-    },
-];
+  const pageTitle = 'SEO Services in Manhattan | Rank #1 on NYC Maps & Search';
+  const pageDescription =
+    'Capture high-value leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps and organic search across Midtown, FiDi, SoHo, and Upper East Side.';
+  const canonicalUrl = 'https://www.localseoexpertpro.com/seo-services-in-manhattan';
 
-const manhattanDistricts = [
+  const districts = [
     {
-        district: 'Midtown & Flatiron',
-        areas: 'Midtown East, Midtown West, Hudson Yards, Flatiron, NoMad, Murray Hill, Gramercy',
-        focus: 'Intense B2B, agency, dental, and commercial suite Map Pack competition—requiring crisp category alignment, suite-accurate NAP, and steady review velocity.',
+      name: 'Midtown & Plaza District',
+      intent: 'Corporate Law, Consulting, B2B SaaS & Executive Healthcare',
+      copy: 'Thousands of commercial offices share overlapping ZIP codes. Ranking here requires authoritative backlinks, clear practitioner or partner bios, and fast mobile UX for executives searching between meetings.',
     },
     {
-        district: 'Downtown & Financial District',
-        areas: 'Financial District, SoHo, Tribeca, West Village, Greenwich Village, Lower East Side, Chinatown',
-        focus: 'Legal, financial, boutique retail, and hospitality search visibility—pairing fast mobile pages with neighborhood-level local trust signals.',
+      name: 'Financial District (FiDi) & Tribeca',
+      intent: 'Wealth Management, Accounting, Commercial Real Estate & Legal',
+      copy: 'High-trust financial and legal queries demand airtight E-E-A-T signals, validated Organization schema, and clean suite-level NAP consistency across multi-tenant skyscrapers.',
     },
     {
-        district: 'Uptown & Harlem',
-        areas: 'Upper East Side, Upper West Side, Morningside Heights, Central Harlem, Washington Heights',
-        focus: 'Medical practices, residential home services, fitness studios, and family clinics—capturing high-intent "near me" searches along major avenues.',
+      name: 'SoHo, Chelsea & Flatiron',
+      intent: 'Design Studios, Luxury Retail, MedSpas & Tech Startups',
+      copy: 'Visual and experience-driven buyers compare Google Business Profile photos, 4.8★+ reviews, and crisp landing pages before booking consultations or showroom visits.',
     },
-];
+    {
+      name: 'Upper East Side, Upper West Side & Harlem',
+      intent: 'Private Clinics, Dental Practices, Education & Home Services',
+      copy: 'Neighborhood loyalty drives repeat searches. Localized service pages paired with steady patient and client reviews lock in top-three Map Pack visibility block by block.',
+    },
+  ];
 
-const manhattanDeliverables = [
-    {
-        num: '01',
-        title: 'Manhattan Google Business Profile & Suite-Level Tuning',
-        desc: 'Configuring primary and secondary categories, verifying commercial suite numbers without duplicate conflicts, publishing local updates, adding real office or storefront photos, and building a guideline-safe review workflow.',
-    },
-    {
-        num: '02',
-        title: 'Neighborhood & Service Pages Without Doorway Spam',
-        desc: 'Writing distinct, genuinely helpful pages for your core services and Manhattan neighborhoods—reflecting real street-level logistics, transit proximity, and client expectations instead of thin copy-pasted templates.',
-    },
-    {
-        num: '03',
-        title: 'On-Page SEO for High-Intent Manhattan Queries',
-        desc: 'Structuring clear H1–H3 headings, concise title tags, persuasive meta descriptions, and internal link paths that guide busy Manhattan visitors directly to your consultation form or phone line.',
-    },
-    {
-        num: '04',
-        title: 'Manhattan Citations & Suite NAP Cleanup',
-        desc: 'Auditing and fixing mismatched suite numbers, old office lines, and duplicate listings across Apple Maps, Bing Places, Yelp, BBB, and Manhattan business directories so search engines trust your address.',
-    },
-    {
-        num: '05',
-        title: 'Technical SEO, Mobile Speed & Schema',
-        desc: 'Resolving crawl bottlenecks, heavy mobile scripts, and canonical issues while adding LocalBusiness, Service, and FAQPage JSON-LD schema so Google reads your Manhattan business profile accurately.',
-    },
-    {
-        num: '06',
-        title: 'White-Hat Manhattan Digital PR & Local Backlinks',
-        desc: 'Earning real editorial links from Manhattan business associations, local trade publications, neighborhood blogs, and community partners to strengthen domain authority safely.',
-    },
-];
+  const suiteFixes = [
+    'Standardize exact Suite / Floor formatting (e.g., Ste 1402 vs. #1402) across every directory',
+    'Verify primary GBP categories separately from competing co-working or virtual-office tenants',
+    'Prevent Google Maps filtering when multiple businesses in the same industry share one tower',
+    'Use dedicated local phone numbers and clean Organization + LocalBusiness JSON-LD markup',
+  ];
 
-const manhattanRoadmap = [
+  const verticals = [
+    { title: 'Corporate & Injury Law Firms', detail: 'Reduce reliance on $100+ Manhattan PPC clicks by ranking organically for practice-area and neighborhood modifiers.' },
+    { title: 'Cosmetic, Dental & Medical Specialists', detail: 'Win high-lifetime-value patient appointments with procedure hubs, doctor schema, and verified reviews.' },
+    { title: 'Financial Advisory & CPA Firms', detail: 'Build credibility with decision-makers vetting fiduciary advisors and tax specialists across Midtown and FiDi.' },
+    { title: 'Luxury Real Estate & Architecture', detail: 'Showcase neighborhood expertise and portfolio authority for high-ticket Manhattan residential and commercial projects.' },
+  ];
+
+  const timeline = [
+    { step: 'Weeks 1–4', title: 'Tower & Suite Audit + Core Speed', desc: 'Resolve suite-level NAP conflicts, audit Google Business Profile filtering risks, and tune Core Web Vitals.' },
+    { step: 'Weeks 5–8', title: 'District Hubs & E-E-A-T Copy', desc: 'Publish deep, conversion-focused service pages tailored to Midtown, Downtown, and Uptown search intent.' },
+    { step: 'Weeks 9–12', title: 'Digital PR & Geo-Grid Expansion', desc: 'Earn authoritative NYC editorial links and expand 7x7 Map Pack rankings block by block across Manhattan.' },
+  ];
+
+  const faqs = [
     {
-        period: 'MONTH 1 • AUDIT & SYNC',
-        title: 'Manhattan Technical Audit, GBP Fixes & Suite Citations',
-        points: [
-            'Complete website crawl, mobile Core Web Vitals check, and conversion review',
-            'Google Business Profile category, suite, and Q&A optimization for Manhattan',
-            'Cleaning duplicate listings and mismatched suite/phone citations across directories',
-            'Mapping neighborhood and service keywords to high-intent landing pages',
+      q: 'Why does my Manhattan business disappear from Google Maps just 10 blocks away?',
+      a: 'Manhattan has the densest concentration of competing listings in the country. Google Maps tightens its proximity radius dramatically in Midtown and Downtown. Expanding beyond a few blocks requires stronger domain authority, category-aligned reviews, and consistent Manhattan entity citations.',
+    },
+    {
+      q: 'Can a business in a shared Manhattan office building or co-working space rank on Google Maps?',
+      a: 'Yes, provided your business maintains a dedicated suite or private office, clear signage where required, unique phone and URL records, and avoids sharing primary GBP categories with another tenant in the same building.',
+    },
+    {
+      q: 'What keywords convert best for SEO services in Manhattan?',
+      a: 'High-intent commercial terms combine your specialty with Manhattan or district modifiers—such as "Manhattan SEO consultant," "Midtown corporate law firm," "Upper East Side cosmetic dentist," or "FiDi CPA firm."',
+    },
+    {
+      q: 'How do you measure ROI for Manhattan SEO campaigns?',
+      a: 'We track qualified phone calls via UTM-tagged GBP links, form submissions, Search Console non-branded clicks, and block-level geo-grid Map Pack movement—tying every deliverable directly to pipeline.',
+    },
+    {
+      q: 'How long does it take to rank in Manhattan’s competitive Map Pack?',
+      a: 'Technical cleanup, suite-level citation fixes, and GBP tuning typically produce early call and impression lifts within 45 to 60 days. Winning top-three Map Pack placements across wider Midtown or Downtown blocks usually compounds over three to six months as NYC backlinks and reviews accumulate.',
+    },
+    {
+      q: 'Is local SEO still worth it if we already run Google Ads in Manhattan?',
+      a: 'Yes. Manhattan PPC clicks in legal, medical, and B2B finance routinely exceed $80 to $140 per click. Organic rankings and Map Pack visibility capture high-trust searchers who skip ads, steadily lowering your blended customer acquisition cost.',
+    },
+    {
+      q: 'Can you target both Manhattan and outer-borough or tri-state clients?',
+      a: 'Yes. While your Manhattan page anchors district-level authority in Midtown, FiDi, SoHo, and Uptown, we can build distinct, non-overlapping hubs for Brooklyn, Queens, New Jersey, or national B2B audiences.',
+    },
+  ];
+
+  const schemaGraph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.localseoexpertpro.com/' },
+          { '@type': 'ListItem', position: 2, name: 'SEO Services in USA', item: 'https://www.localseoexpertpro.com/seo-services-in-usa' },
+          { '@type': 'ListItem', position: 3, name: 'SEO Services in Manhattan', item: canonicalUrl },
         ],
-    },
-    {
-        period: 'MONTH 2 • CONTENT & ON-PAGE',
-        title: 'Service Pages, Neighborhood Copy & Schema Rollout',
-        points: [
-            'Rewriting core service pages around natural Manhattan buyer intent',
-            'Publishing original Midtown, Downtown, and Uptown service-area pages',
-            'Implementing LocalBusiness, Service, and FAQPage JSON-LD structured data',
-            'Launching a simple post-appointment review workflow for steady 5-star growth',
-        ],
-    },
-    {
-        period: 'MONTH 3–4 • AUTHORITY & LEADS',
-        title: 'Local Manhattan Backlinks & Map Pack Expansion',
-        points: [
-            'Building white-hat links from Manhattan community and industry publications',
-            'Tracking organic phone calls, form submissions, and Map Pack grid rankings',
-            'Refining call-to-action placement to lift booked consultations per visit',
-            'Expanding keyword reach across adjacent neighborhoods and boroughs',
-        ],
-    },
-];
+      },
+      {
+        '@type': 'Service',
+        name: 'SEO Services in Manhattan',
+        serviceType: 'Manhattan Local SEO & High-Density Map Pack Optimization',
+        description: pageDescription,
+        url: canonicalUrl,
+        areaServed: { '@type': 'Place', name: 'Manhattan, New York, NY' },
+        provider: { '@type': 'ProfessionalService', name: 'Asikur Rahman Asik', url: 'https://www.localseoexpertpro.com/' },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
 
-const manhattanFaqs = [
-    {
-        id: '01',
-        q: 'How long does it take to rank in Manhattan with local SEO?',
-        a: 'Because Manhattan is one of the densest search markets in the country, Google Business Profile tuning and citation cleanup typically lift Maps visibility and calls within 30 to 60 days. Competitive Page-1 organic rankings for Midtown, SoHo, or island-wide Manhattan keywords build steadily over 90 to 150 days.',
-    },
-    {
-        id: '02',
-        q: 'Can a small business in Manhattan outrank big national brands on Google Maps?',
-        a: 'Yes. Google Maps heavily weights local proximity, accurate category selection, consistent suite citations, and authentic customer reviews. A focused Manhattan business with strong local signals regularly outranks larger national brands within its immediate neighborhood radius.',
-    },
-    {
-        id: '03',
-        q: 'How do you handle shared office buildings and suite numbers in Manhattan?',
-        a: 'Shared commercial towers in Midtown and the Financial District often cause Google Business Profile conflicts if multiple firms list identical addresses poorly. We follow strict Google guidelines for suite formatting, distinct phone numbers, and verification to keep your listing compliant.',
-    },
-    {
-        id: '04',
-        q: 'Should we create separate pages for every Manhattan neighborhood?',
-        a: 'Only when your business genuinely serves those neighborhoods and each page provides real, distinct value. We avoid thin, repetitive templates that only swap neighborhood names, because Google filters doorway pages.',
-    },
-    {
-        id: '05',
-        q: 'Why invest in Manhattan SEO instead of running Google Ads alone?',
-        a: 'Manhattan paid clicks can easily exceed $50 to $110+ in legal, medical, and home-service categories, and calls stop the day you pause your budget. Organic SEO builds lasting visibility in Google Maps and Page 1 that lowers your cost per lead over time.',
-    },
-    {
-        id: '06',
-        q: 'How do we measure ROI from Manhattan SEO services?',
-        a: 'We track click-to-call taps, quote and consultation forms in GA4, Google Business Profile call and direction insights, and keyword rankings across your target Manhattan zip codes every month.',
-    },
-];
+  return (
+    <div className={`min-h-screen pt-24 pb-20 transition-colors duration-300 ${isDark ? 'bg-[#0b0d12] text-zinc-100' : 'bg-zinc-50 text-zinc-900'}`}>
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href={canonicalUrl} />
+        <script type="application/ld+json">{JSON.stringify(schemaGraph)}</script>
+      </Helmet>
 
-const ManhattanSEO: React.FC<ManhattanSEOProps> = ({ theme }) => {
-    const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-    const schemaData = {
-        '@context': 'https://schema.org',
-        '@graph': [
-            {
-                '@type': 'BreadcrumbList',
-                itemListElement: [
-                    {
-                        '@type': 'ListItem',
-                        position: 1,
-                        name: 'Home',
-                        item: 'https://www.localseoexpertpro.com/',
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 2,
-                        name: 'SEO Services in USA',
-                        item: 'https://www.localseoexpertpro.com/locations',
-                    },
-                    {
-                        '@type': 'ListItem',
-                        position: 3,
-                        name: 'SEO Services in Manhattan',
-                        item: 'https://www.localseoexpertpro.com/seo-services-in-manhattan',
-                    },
-                ],
-            },
-            {
-                '@type': 'Service',
-                '@id': 'https://www.localseoexpertpro.com/seo-services-in-manhattan#service',
-                name: 'SEO Services in Manhattan',
-                serviceType: 'Local SEO & Search Engine Optimization in Manhattan',
-                areaServed: {
-                    '@type': 'Place',
-                    name: 'Manhattan',
-                },
-                provider: {
-                    '@type': 'Person',
-                    name: 'Asikur Rahman Asik',
-                    url: 'https://www.localseoexpertpro.com/',
-                },
-                url: 'https://www.localseoexpertpro.com/seo-services-in-manhattan',
-                description:
-                    'Grow local leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps 3-Pack and organic search across Midtown, SoHo, Chelsea, and FiDi today.',
-            },
-            {
-                '@type': 'FAQPage',
-                mainEntity: manhattanFaqs.map((f) => ({
-                    '@type': 'Question',
-                    name: f.q,
-                    acceptedAnswer: {
-                        '@type': 'Answer',
-                        text: f.a,
-                    },
-                })),
-            },
-        ],
-    };
-
-    return (
-        <div style={{ width: '100%', backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}>
-            <Helmet>
-                <title>SEO Services in Manhattan | Rank #1 on Maps &amp; Search</title>
-                <meta
-                    name="description"
-                    content="Grow local leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps 3-Pack and organic search across Midtown, SoHo, Chelsea, and FiDi today."
-                />
-                <meta
-                    name="keywords"
-                    content="SEO services Manhattan, Manhattan local SEO, Manhattan SEO company, SEO consultant Manhattan, Midtown SEO services, SoHo local SEO, Financial District SEO, Upper East Side SEO"
-                />
-                <link rel="canonical" href="https://www.localseoexpertpro.com/seo-services-in-manhattan" />
-                <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-                <meta name="googlebot" content="index, follow" />
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.localseoexpertpro.com/seo-services-in-manhattan" />
-                <meta property="og:title" content="SEO Services in Manhattan | Rank #1 on Maps &amp; Search" />
-                <meta
-                    property="og:description"
-                    content="Grow local leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps 3-Pack and organic search across Midtown, SoHo, Chelsea, and FiDi today."
-                />
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content="SEO Services in Manhattan | Rank #1 on Maps &amp; Search" />
-                <meta
-                    name="twitter:description"
-                    content="Grow local leads with white-hat SEO services in Manhattan. Rank #1 in Google Maps 3-Pack and organic search across Midtown, SoHo, Chelsea, and FiDi today."
-                />
-                <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
-            </Helmet>
-
-            <main style={{ paddingTop: 'calc(var(--header-height, 80px) + clamp(3rem, 6vw, 5rem))' }}>
-                {/* ── 1. HERO SECTION + VISUAL #1 ─────────────────────────────── */}
-                <section className="container" style={{ paddingBottom: 'clamp(3.5rem, 7vw, 6rem)' }}>
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-                            gap: 'clamp(2rem, 5vw, 4.5rem)',
-                            alignItems: 'center',
-                        }}
-                    >
-                        <motion.div
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}
-                        >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                                <div style={{ width: '28px', height: '1px', backgroundColor: 'var(--accent-color)' }} />
-                                <span
-                                    style={{
-                                        fontSize: '10px',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.3em',
-                                        opacity: 0.75,
-                                        textTransform: 'uppercase',
-                                    }}
-                                >
-                                    MANHATTAN SEARCH &amp; MAP PACK
-                                </span>
-                            </div>
-
-                            <h1
-                                style={{
-                                    fontSize: 'clamp(2.1rem, 4.5vw, 3.8rem)',
-                                    fontWeight: 900,
-                                    lineHeight: 1.03,
-                                    letterSpacing: '-0.04em',
-                                    margin: 0,
-                                }}
-                            >
-                                SEO Services in Manhattan Built for{' '}
-                                <span style={{ color: 'var(--accent-color)' }}>Block-Level Dominance.</span>
-                            </h1>
-
-                            <p
-                                style={{
-                                    fontSize: 'clamp(1rem, 1.3vw, 1.15rem)',
-                                    lineHeight: 1.7,
-                                    fontWeight: 300,
-                                    opacity: 0.85,
-                                    margin: 0,
-                                }}
-                            >
-                                Standing out in Manhattan requires sharp neighborhood precision—not generic agency
-                                checklists. Our white-hat <strong>SEO services in Manhattan</strong> help local offices,
-                                clinics, studios, and service providers win the <strong>Google Maps 3-Pack</strong> and
-                                Page-1 organic rankings across Midtown, SoHo, Chelsea, Tribeca, the Financial District,
-                                and Uptown so steady client calls come straight to your team.
-                            </p>
-
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '0.25rem' }}>
-                                <Link
-                                    to="/contact"
-                                    style={{
-                                        backgroundColor: 'var(--accent-color)',
-                                        color: '#ffffff',
-                                        padding: '1rem 1.85rem',
-                                        fontSize: '12px',
-                                        fontWeight: 800,
-                                        letterSpacing: '0.14em',
-                                        textTransform: 'uppercase',
-                                        textDecoration: 'none',
-                                    }}
-                                >
-                                    Get a Free Manhattan Audit ↗
-                                </Link>
-                                <a
-                                    href="#manhattan-services"
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        color: 'var(--text-color)',
-                                        padding: '1rem 1.85rem',
-                                        fontSize: '12px',
-                                        fontWeight: 700,
-                                        letterSpacing: '0.14em',
-                                        textTransform: 'uppercase',
-                                        textDecoration: 'none',
-                                    }}
-                                >
-                                    Explore Manhattan SEO ↓
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        {/* Visual #1: Manhattan Zip-Code & Avenue Growth Dashboard */}
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.97 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.7, delay: 0.1 }}
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#111111',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                                display: 'flex',
-                                flexDirection: 'column',
-                                gap: '1.25rem',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    MANHATTAN ORGANIC &amp; MAPS GROWTH
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>MIDTOWN TO FIDI</span>
-                            </div>
-
-                            <svg
-                                viewBox="0 0 420 175"
-                                role="img"
-                                aria-label="Manhattan SEO growth chart showing rising organic calls across Midtown, Downtown, and Uptown"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="0" y="0" width="420" height="175" rx="6" fill="#1a1a1a" />
-                                <line x1="24" y1="140" x2="396" y2="140" stroke="rgba(255,255,255,0.12)" />
-                                <path
-                                    d="M 28 132 C 100 122, 168 96, 235 66 C 300 38, 348 26, 392 18"
-                                    fill="none"
-                                    stroke="#10b981"
-                                    strokeWidth="3"
-                                    strokeLinecap="round"
-                                />
-                                <circle cx="28" cy="132" r="4" fill="#ff4212" />
-                                <circle cx="168" cy="96" r="4" fill="#ff4212" />
-                                <circle cx="300" cy="38" r="4" fill="#ff4212" />
-                                <circle cx="392" cy="18" r="5" fill="#10b981" />
-                                <text x="28" y="160" fill="rgba(255,255,255,0.55)" fontSize="10">DOWNTOWN</text>
-                                <text x="182" y="160" fill="rgba(255,255,255,0.55)" fontSize="10">MIDTOWN</text>
-                                <text x="332" y="160" fill="#10b981" fontSize="10" fontWeight="700">UPTOWN</text>
-                            </svg>
-
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.75rem' }}>
-                                {[
-                                    { val: '#1–3', label: 'Manhattan Map Pack' },
-                                    { val: '+325%', label: 'Organic Calls' },
-                                    { val: '0%', label: 'Ad Click Waste' },
-                                ].map((m) => (
-                                    <div key={m.label} style={{ border: '1px solid rgba(255,255,255,0.1)', padding: '0.75rem' }}>
-                                        <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ff4212' }}>{m.val}</div>
-                                        <div style={{ fontSize: '11px', opacity: 0.72 }}>{m.label}</div>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
-                    </div>
-                </section>
-
-                {/* ── 2. WHY MANHATTAN BUSINESSES NEED LOCAL SEO + VISUAL #2 ──── */}
-                <section style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderTop: '1px solid var(--border-color)' }}>
-                    <div className="container">
-                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                WHY MANHATTAN SEARCH IS UNIQUE
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                Why Manhattan Companies Invest in Organic SEO Over Steep Paid Clicks
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                Search competition in Manhattan is packed into tight vertical corridors. Whether a
-                                prospective client is searching from a Midtown office tower or a Chelsea loft, they
-                                evaluate top Google Maps listings and Page-1 results in seconds. Here is why{' '}
-                                <strong>Manhattan local SEO</strong> delivers stronger long-term margins:
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {whyManhattanSeoMatters.map((item) => (
-                                <div
-                                    key={item.num}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.75rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        {item.num}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #2: Manhattan Before vs. After 120 Days */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    MANHATTAN SEO: BEFORE VS. AFTER 120 DAYS
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>MIDTOWN, SOHO &amp; FIDI BENCHMARK</span>
-                            </div>
-                            <svg
-                                viewBox="0 0 820 155"
-                                role="img"
-                                aria-label="Before and after Manhattan SEO comparison showing Page 4 to Page 1 and #1 Map Pack growth"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="0" y="0" width="820" height="155" rx="6" fill="#1a1a1a" />
-                                <rect x="20" y="20" width="375" height="115" rx="5" fill="#222" stroke="rgba(255,255,255,0.12)" />
-                                <text x="38" y="46" fill="#ef4444" fontSize="11" fontWeight="800">BEFORE MANHATTAN SEO (DAY 0)</text>
-                                <text x="38" y="72" fill="#ffffff" fontSize="14" fontWeight="700">Page 4 Rankings • Buried in Maps</text>
-                                <text x="38" y="96" fill="rgba(255,255,255,0.65)" fontSize="11">$50–$110/click paid ad burn</text>
-                                <text x="38" y="116" fill="rgba(255,255,255,0.65)" fontSize="11">Conflicting suite numbers across directories</text>
-
-                                <rect x="425" y="20" width="375" height="115" rx="5" fill="#19211d" stroke="#10b981" strokeWidth="1.5" />
-                                <text x="443" y="46" fill="#10b981" fontSize="11" fontWeight="800">AFTER MANHATTAN SEO (MONTH 4)</text>
-                                <text x="443" y="72" fill="#ffffff" fontSize="14" fontWeight="700">#1 Manhattan Maps 3-Pack • Page 1</text>
-                                <text x="443" y="96" fill="rgba(255,255,255,0.8)" fontSize="11">+325% Direct Calls &amp; Consultations</text>
-                                <text x="443" y="116" fill="#ff4212" fontSize="11" fontWeight="700">Suite-Synced Citations &amp; 4.9★ Reviews</text>
-                            </svg>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 3. COMPREHENSIVE MANHATTAN SEO GROWTH DRIVERS ──────────── */}
-                <section
-                    id="manhattan-services"
-                    style={{
-                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-                        borderTop: '1px solid var(--border-color)',
-                        borderBottom: '1px solid var(--border-color)',
-                    }}
-                >
-                    <div className="container">
-                        <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                FULL-STACK MANHATTAN STRATEGY
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                                How Our Manhattan SEO Company Captures High-Density Neighborhood Demand
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                                Professionals searching for a trusted <strong>Manhattan SEO company</strong> or an
-                                experienced <strong>SEO consultant in Manhattan</strong> want measurable consultations
-                                and phone calls—not bloated reports. Our campaigns connect{' '}
-                                <strong>Midtown Manhattan SEO services</strong>,{' '}
-                                <strong>Financial District SEO services</strong>, and{' '}
-                                <strong>SoHo &amp; Tribeca local SEO</strong> with fast technical execution.
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {manhattanGrowthDrivers.map((item) => (
-                                <div
-                                    key={item.title}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.65rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.7rem',
-                                    }}
-                                >
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #3: Manhattan Search-to-Lead Funnel */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                            }}
-                        >
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    MANHATTAN BUYER SEARCH FUNNEL
-                                </span>
-                                <span style={{ fontSize: '11px', opacity: 0.65 }}>NEIGHBORHOOD QUERY TO CONSULTATION</span>
-                            </div>
-                            <svg
-                                viewBox="0 0 820 135"
-                                role="img"
-                                aria-label="Manhattan buyer search funnel from neighborhood queries to Maps 3-Pack and booked consultations"
-                                style={{ width: '100%', height: 'auto', display: 'block' }}
-                            >
-                                <rect x="10" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.18)" />
-                                <text x="97" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Neighborhood Queries</text>
-                                <text x="97" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Midtown, SoHo, Chelsea, FiDi</text>
-
-                                <line x1="185" y1="67" x2="220" y2="67" stroke="#ff4212" strokeWidth="2" />
-
-                                <rect x="220" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="#ff4212" />
-                                <text x="307" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Manhattan Maps 3-Pack</text>
-                                <text x="307" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">GBP + Suite-Synced Pages</text>
-
-                                <line x1="395" y1="67" x2="430" y2="67" stroke="#ff4212" strokeWidth="2" />
-
-                                <rect x="430" y="22" width="175" height="90" rx="6" fill="#1e1e1e" stroke="rgba(255,255,255,0.18)" />
-                                <text x="517" y="56" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="700">Citations &amp; Reviews</text>
-                                <text x="517" y="76" textAnchor="middle" fill="rgba(255,255,255,0.6)" fontSize="10">Instant Client Confidence</text>
-
-                                <line x1="605" y1="67" x2="640" y2="67" stroke="#10b981" strokeWidth="2" />
-
-                                <rect x="640" y="22" width="170" height="90" rx="6" fill="#1e1e1e" stroke="#10b981" />
-                                <text x="725" y="56" textAnchor="middle" fill="#10b981" fontSize="12" fontWeight="700">Booked Leads</text>
-                                <text x="725" y="76" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="10">Direct Calls &amp; Forms</text>
-                            </svg>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 4. MANHATTAN DISTRICTS & NEIGHBORHOODS + VISUAL #4 ──────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <div style={{ maxWidth: '820px', marginBottom: '2.5rem' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            DOWNTOWN, MIDTOWN &amp; UPTOWN
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 1rem 0' }}>
-                            Tailored SEO Across Every Manhattan District
-                        </h2>
-                        <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                            Search habits in the Financial District differ sharply from residential neighborhoods on the
-                            Upper West Side. We align your{' '}
-                            <Link to="/locations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                USA search plan
-                            </Link>{' '}
-                            with each Manhattan corridor:
-                        </p>
-                    </div>
-
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
-                            gap: '1.25rem',
-                            marginBottom: '2.5rem',
-                        }}
-                    >
-                        {manhattanDistricts.map((item) => (
-                            <div
-                                key={item.district}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.6rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    gap: '0.65rem',
-                                }}
-                            >
-                                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: 'var(--accent-color)', margin: 0 }}>
-                                    {item.district}
-                                </h3>
-                                <p style={{ fontSize: '0.88rem', lineHeight: 1.55, fontWeight: 600, margin: 0 }}>
-                                    {item.areas}
-                                </p>
-                                <p style={{ fontSize: '0.88rem', lineHeight: 1.6, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                    {item.focus}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-
-                    {/* Visual #4: Priority Manhattan Neighborhood Map Pack Grid */}
-                    <div
-                        style={{
-                            border: '1px solid var(--border-color)',
-                            backgroundColor: '#141414',
-                            color: '#ffffff',
-                            padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                        }}
-                    >
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212', display: 'block', marginBottom: '1rem' }}>
-                            PRIORITY MANHATTAN NEIGHBORHOOD MAP PACK COVERAGE
-                        </span>
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '0.75rem' }}>
-                            {[
-                                { name: 'Midtown & Flatiron', rank: 'TOP 3 TARGET' },
-                                { name: 'Financial District', rank: 'TOP 3 TARGET' },
-                                { name: 'SoHo & Tribeca', rank: 'TOP 3 TARGET' },
-                                { name: 'Chelsea & NoMad', rank: 'TOP 3 TARGET' },
-                                { name: 'Upper East Side', rank: 'TOP 3 TARGET' },
-                                { name: 'Upper West Side', rank: 'TOP 3 TARGET' },
-                            ].map((n) => (
-                                <div key={n.name} style={{ border: '1px solid rgba(255,255,255,0.14)', padding: '0.95rem', backgroundColor: '#1a1a1a' }}>
-                                    <div style={{ fontSize: '0.95rem', fontWeight: 800 }}>{n.name}</div>
-                                    <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.3rem' }}>{n.rank}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 5. CORE DELIVERABLES + VISUAL #5 ────────────────────────── */}
-                <section
-                    style={{
-                        padding: 'clamp(3.5rem, 7vw, 6rem) 0',
-                        borderTop: '1px solid var(--border-color)',
-                        borderBottom: '1px solid var(--border-color)',
-                    }}
-                >
-                    <div className="container">
-                        <div style={{ maxWidth: '800px', marginBottom: '2.5rem' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                WHAT WE EXECUTE FOR MANHATTAN BRANDS
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0.9rem 0' }}>
-                                6 Core Deliverables in Every Manhattan SEO Campaign
-                            </h2>
-                            <p style={{ fontSize: '0.98rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.82, margin: 0 }}>
-                                Combining{' '}
-                                <Link to="/local-seo" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Local SEO
-                                </Link>
-                                ,{' '}
-                                <Link to="/google-business-profile-optimization" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Google Business Profile management
-                                </Link>
-                                ,{' '}
-                                <Link to="/local-citations" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Local Citations
-                                </Link>
-                                , and{' '}
-                                <Link to="/technical-seo" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                    Technical SEO
-                                </Link>{' '}
-                                tailored to Manhattan’s high-competition search environment.
-                            </p>
-                        </div>
-
-                        <div
-                            style={{
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
-                                gap: '1.5rem',
-                                marginBottom: '2.5rem',
-                            }}
-                        >
-                            {manhattanDeliverables.map((item) => (
-                                <div
-                                    key={item.num}
-                                    style={{
-                                        border: '1px solid var(--border-color)',
-                                        padding: '1.75rem',
-                                        backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                    }}
-                                >
-                                    <span style={{ fontSize: '11px', fontWeight: 800, color: 'var(--accent-color)' }}>
-                                        {item.num}
-                                    </span>
-                                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, margin: 0 }}>
-                                        {item.title}
-                                    </h3>
-                                    <p style={{ fontSize: '0.92rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                        {item.desc}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Visual #5: Manhattan Trust & Suite Citation Card */}
-                        <div
-                            style={{
-                                border: '1px solid var(--border-color)',
-                                backgroundColor: '#141414',
-                                color: '#ffffff',
-                                padding: 'clamp(1.5rem, 3vw, 2.25rem)',
-                                display: 'grid',
-                                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-                                gap: '1.5rem',
-                                alignItems: 'center',
-                            }}
-                        >
-                            <div>
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: '#ff4212' }}>
-                                    MANHATTAN TRUST SIGNALS
-                                </span>
-                                <h3 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '0.5rem 0 0.75rem 0' }}>
-                                    Suite-Accurate Citations &amp; Local Ranking Signals
-                                </h3>
-                                <p style={{ fontSize: '0.94rem', lineHeight: 1.65, opacity: 0.8, margin: 0 }}>
-                                    Exact street and suite Name, Address, and Phone records across Manhattan directories,
-                                    steady 5-star reviews, and clean GBP categories signal credibility to both Google
-                                    and Manhattan buyers.
-                                </p>
-                            </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                                {[
-                                    { label: 'Suite-Level NAP Sync', status: 'VERIFIED' },
-                                    { label: 'Manhattan GBP Categories', status: 'OPTIMIZED' },
-                                    { label: 'Client Review Velocity', status: '4.9★ AVG' },
-                                    { label: 'Mobile Speed & Schema', status: 'PASSING' },
-                                ].map((box) => (
-                                    <div key={box.label} style={{ border: '1px solid rgba(255,255,255,0.12)', padding: '0.9rem', backgroundColor: '#1a1a1a' }}>
-                                        <div style={{ fontSize: '12px', fontWeight: 700 }}>{box.label}</div>
-                                        <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', marginTop: '0.25rem' }}>{box.status}</div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* ── 6. 90-120 DAY MANHATTAN SEO ROADMAP ─────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ marginBottom: '2.5rem' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            STEP-BY-STEP MANHATTAN EXECUTION
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, lineHeight: 1.05, margin: '0.6rem 0 0 0' }}>
-                            How Your Manhattan Rankings Grow in 90–120 Days
-                        </h2>
-                    </div>
-
-                    <div
-                        style={{
-                            display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-                            gap: '1.5rem',
-                        }}
-                    >
-                        {manhattanRoadmap.map((phase) => (
-                            <div
-                                key={phase.period}
-                                style={{
-                                    border: '1px solid var(--border-color)',
-                                    padding: '1.75rem',
-                                    backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                                }}
-                            >
-                                <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.2em', color: 'var(--accent-color)' }}>
-                                    {phase.period}
-                                </span>
-                                <h3 style={{ fontSize: '1.18rem', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
-                                    {phase.title}
-                                </h3>
-                                <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.92rem', lineHeight: 1.6, opacity: 0.82 }}>
-                                    {phase.points.map((pt) => (
-                                        <li key={pt}>{pt}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-
-                {/* ── 6.5 GOOGLE HELPFUL CONTENT & MANHATTAN INTENT ───────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 5.5rem) 0', borderBottom: '1px solid var(--border-color)' }}>
-                    <div style={{ maxWidth: '840px' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                            BUILT FOR MANHATTAN BUYER INTENT
-                        </span>
-                        <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.8rem)', fontWeight: 800, lineHeight: 1.08, margin: '0.6rem 0 1rem 0' }}>
-                            What Separates Top-Ranking Manhattan Pages From Thin Templates
-                        </h2>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Many agencies pitch Manhattan businesses on automated directory blasts or repetitive
-                            neighborhood pages that swap only a street name or zip code. Google’s helpful-content and
-                            spam systems routinely filter out those shortcuts, leaving companies stuck on Page 3.
-                        </p>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Durable visibility in Manhattan comes from matching how busy local buyers actually evaluate
-                            a service. A prospect in SoHo or Midtown checks your service scope, recent reviews, mobile
-                            speed, and contact options within seconds. When your pages answer real questions clearly and
-                            back every claim with verified citations, Google rewards your business with lasting Page-1
-                            rankings.
-                        </p>
-                        <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                            Every technical fix, content update, and local link is tracked transparently inside Google
-                            Search Console and GA4—so you see exact neighborhood call growth and consultation requests
-                            every month.
-                        </p>
-                    </div>
-                </section>
-
-                {/* ── 7. MANHATTAN SEO FAQ ────────────────────────────────────── */}
-                <section className="container" style={{ padding: 'clamp(3.5rem, 7vw, 6rem) 0' }}>
-                    <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, margin: '0 0 2rem 0' }}>
-                        Manhattan SEO <span style={{ color: 'var(--accent-color)' }}>FAQ</span>
-                    </h2>
-                    <div style={{ borderTop: '1px solid var(--border-color)' }}>
-                        {manhattanFaqs.map((item, idx) => {
-                            const isOpen = openFaq === idx;
-                            return (
-                                <div key={item.id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                    <button
-                                        type="button"
-                                        onClick={() => setOpenFaq(isOpen ? null : idx)}
-                                        aria-expanded={isOpen}
-                                        style={{
-                                            width: '100%',
-                                            background: 'transparent',
-                                            border: 'none',
-                                            color: 'inherit',
-                                            padding: '1.4rem 0',
-                                            display: 'flex',
-                                            justifyContent: 'space-between',
-                                            alignItems: 'center',
-                                            gap: '1rem',
-                                            cursor: 'pointer',
-                                            textAlign: 'left',
-                                        }}
-                                    >
-                                        <span style={{ fontSize: '1.08rem', fontWeight: 700 }}>{item.q}</span>
-                                        <span style={{ fontSize: '1.25rem', color: 'var(--accent-color)' }}>
-                                            {isOpen ? '−' : '+'}
-                                        </span>
-                                    </button>
-                                    <AnimatePresence initial={false}>
-                                        {isOpen && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: 'auto', opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                style={{ overflow: 'hidden' }}
-                                            >
-                                                <p style={{ margin: '0 0 1.5rem 0', maxWidth: '760px', lineHeight: 1.7, opacity: 0.8, fontWeight: 300 }}>
-                                                    {item.a}
-                                                </p>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </section>
-
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
-                <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
-                    <div
-                        style={{
-                            border: '1px solid var(--border-color)',
-                            padding: 'clamp(2rem, 5vw, 4rem)',
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            gap: '2rem',
-                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
-                        }}
-                    >
-                        <div style={{ maxWidth: '620px' }}>
-                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.25em', color: 'var(--accent-color)' }}>
-                                READY TO RANK IN MANHATTAN?
-                            </span>
-                            <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn Manhattan Searches Into Steady Calls &amp; Leads
-                            </h2>
-                            <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
-                                Request a free Manhattan SEO audit. You will get a clear breakdown of your Google
-                                Business Profile gaps, neighborhood competition, and a practical 90-day plan to win
-                                more local clients.
-                            </p>
-                        </div>
-                        <Link
-                            to="/contact"
-                            style={{
-                                backgroundColor: 'var(--accent-color)',
-                                color: '#ffffff',
-                                padding: '1.1rem 2.1rem',
-                                fontSize: '12px',
-                                fontWeight: 800,
-                                letterSpacing: '0.14em',
-                                textTransform: 'uppercase',
-                                textDecoration: 'none',
-                            }}
-                        >
-                            Request Free Manhattan Audit ↗
-                        </Link>
-                    </div>
-                </section>
-            </main>
-
-            <Footer theme={theme} />
+      {/* Hero */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-14">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30 mb-6">
+          <Building className="w-3.5 h-3.5" />
+          Midtown • FiDi • SoHo • Uptown Search Authority
         </div>
-    );
+
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-6">
+              Manhattan SEO Services Built for Block-by-Block Map &amp; Organic Dominance
+            </h1>
+            <p className={`text-base sm:text-lg leading-relaxed mb-5 ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
+              In Manhattan, two competitors can sit three avenues apart—yet one collects steady consultations from Google Maps while the other pays $80 to $140 per ad click just to stay visible. Vertical office towers, tight proximity radii, and fierce enterprise competition make Manhattan unlike any other local market in the United States.
+            </p>
+            <p className={`text-base leading-relaxed mb-8 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              I build precision Manhattan SEO campaigns combining suite-accurate citations, E-E-A-T editorial authority, and high-speed technical architecture so your firm wins top-three Map Pack placements and AI search recommendations across every key district.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold transition-all shadow-lg shadow-amber-500/20">
+                Get Your Manhattan SEO Audit <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/on-page-seo" className={`inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold border transition-all ${isDark ? 'border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-amber-500/50' : 'border-zinc-300 bg-white text-zinc-800'}`}>
+                See On-Page Standards
+              </Link>
+            </div>
+          </div>
+
+          {/* Visual 1: Manhattan Geo-Grid Heatmap SVG */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border shadow-2xl ${isDark ? 'bg-[#131722] border-zinc-800' : 'bg-white border-zinc-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+                Manhattan 5x5 Map Pack Geo-Grid (After Optimization)
+              </div>
+              <svg viewBox="0 0 360 220" className="w-full h-auto" role="img" aria-label="Manhattan Map Pack Geo-Grid Rankings">
+                <rect x="0" y="0" width="360" height="220" rx="12" fill="#090b10" />
+                {[0, 1, 2, 3, 4].map((row) =>
+                  [0, 1, 2, 3, 4].map((col) => {
+                    const rank = row === 2 && col === 2 ? 1 : row + col < 4 ? 2 : 3;
+                    const color = rank === 1 ? '#10b981' : rank === 2 ? '#34d399' : '#f59e0b';
+                    return (
+                      <g key={`${row}-${col}`}>
+                        <circle cx={60 + col * 60} cy={34 + row * 38} r="13" fill={color} opacity="0.9" />
+                        <text x={60 + col * 60} y={38 + row * 38} textAnchor="middle" fill="#090b10" fontSize="11" fontWeight="800">
+                          #{rank}
+                        </text>
+                      </g>
+                    );
+                  })
+                )}
+              </svg>
+              <div className="text-xs text-zinc-400 mt-3 flex justify-between">
+                <span>Midtown • Flatiron • Chelsea • FiDi</span>
+                <span className="text-emerald-400 font-semibold">Top-3 Pack</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #1 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#131722]/70 border-zinc-800' : 'bg-white border-zinc-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Why 10-Block Proximity Battles Decide Who Wins Manhattan Search
+            </h2>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+              Unlike suburban counties where a single office covers 20 miles effortlessly, Manhattan’s extreme density forces Google to narrow local Map Pack distance thresholds. A prospect standing near Bryant Park sees a completely different set of top-three listings than someone searching near Union Square, even though the two locations sit barely fifteen blocks apart.
+            </p>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              To push past a tight 10-block bubble, your brand needs unmistakable domain prominence—earned through authoritative NYC backlinks, granular district landing pages, and consistent review velocity that signals category leadership.
+            </p>
+            <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              Competitors who dominate Midtown and FiDi combine fast technical architecture with deep, verifiable E-E-A-T content—proving to both search algorithms and executive buyers that their firm holds genuine Manhattan authority.
+            </p>
+          </div>
+
+          {/* Visual 2: High-CPC vs Organic Chart */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border ${isDark ? 'bg-[#0b0d12] border-zinc-800' : 'bg-zinc-50 border-zinc-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-3">
+                Midtown &amp; FiDi CPC Pressure vs. Organic Pipeline
+              </div>
+              <svg viewBox="0 0 400 175" className="w-full h-auto" role="img" aria-label="Manhattan CPC vs Organic Comparison">
+                <rect x="0" y="0" width="400" height="175" rx="12" fill="#090b10" />
+                <text x="20" y="34" fill="#e4e4e7" fontSize="11">Manhattan Legal / Finance PPC</text>
+                <rect x="20" y="44" width="350" height="14" rx="7" fill="#ef4444" />
+                <text x="20" y="76" fill="#fca5a5" fontSize="10">$85 – $140+ per click (recurring)</text>
+
+                <text x="20" y="112" fill="#e4e4e7" fontSize="11">Owned Organic + Map Pack Asset</text>
+                <rect x="20" y="122" width="145" height="14" rx="7" fill="#10b981" />
+                <text x="20" y="154" fill="#6ee7b7" fontSize="10">Compounding leads with zero per-click fee</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #2: Districts */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-3xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            District-by-District Buyer Intent: FiDi, Midtown, SoHo &amp; Uptown
+          </h2>
+          <p className={`text-base ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+            Manhattan buyers search with neighborhood precision. Aligning your copy and structured data with each district’s commercial profile lifts both click-through rates and consultation quality.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {districts.map((d) => (
+            <div key={d.name} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#131722] border-zinc-800' : 'bg-white border-zinc-200'}`}>
+              <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1.5 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5" /> {d.intent}
+              </div>
+              <h3 className="text-lg font-bold mb-2">{d.name}</h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>{d.copy}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* H2 #3: Suite-Number Conflicts + Visual 3 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#131722]/70 border-zinc-800' : 'bg-white border-zinc-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Overcoming Suite-Number Conflicts and Multi-Tenant Office Buildings on Google Maps
+            </h2>
+            <p className={`text-base leading-relaxed mb-6 ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+              When dozens of businesses share a single Madison Avenue or Broadway address, minor suite formatting mismatches or overlapping GBP categories can silently filter your profile out of Map Pack results.
+            </p>
+            <div className="space-y-3">
+              {suiteFixes.map((fix) => (
+                <div key={fix} className="flex items-start gap-3 text-sm">
+                  <CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <span className={isDark ? 'text-zinc-200' : 'text-zinc-800'}>{fix}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Visual 3: Suite Disambiguation SVG */}
+          <div className="lg:col-span-6">
+            <div className={`p-5 rounded-2xl border ${isDark ? 'bg-[#0b0d12] border-zinc-800' : 'bg-zinc-50 border-zinc-200'}`}>
+              <svg viewBox="0 0 420 190" className="w-full h-auto" role="img" aria-label="Manhattan Multi-Tenant Suite Disambiguation">
+                <rect x="0" y="0" width="420" height="190" rx="12" fill="#090b10" />
+                <text x="20" y="28" fill="#fbbf24" fontSize="11" fontWeight="700">MULTI-TENANT TOWER ENTITY DISAMBIGUATION</text>
+                <rect x="20" y="48" width="170" height="54" rx="8" fill="#18181b" stroke="#ef4444" />
+                <text x="105" y="71" textAnchor="middle" fill="#fca5a5" fontSize="10" fontWeight="700">Unverified Shared Tower</text>
+                <text x="105" y="88" textAnchor="middle" fill="#a1a1aa" fontSize="9">Filtered by Possum / Category Clash</text>
+
+                <rect x="230" y="48" width="170" height="54" rx="8" fill="#18181b" stroke="#10b981" />
+                <text x="315" y="71" textAnchor="middle" fill="#6ee7b7" fontSize="10" fontWeight="700">Suite-Synced Entity</text>
+                <text x="315" y="88" textAnchor="middle" fill="#d4d4d8" fontSize="9">Unique Phone + Exact Ste # + Schema</text>
+
+                <rect x="65" y="122" width="290" height="44" rx="8" fill="#1c1917" stroke="#f59e0b" />
+                <text x="210" y="148" textAnchor="middle" fill="#fef3c7" fontSize="11" fontWeight="700">Clean Map Pack Eligibility Across Manhattan</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #4: Verticals + H2 #5: Technical Stack + Visual 4 */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-3xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            High-Stakes Manhattan Verticals: Legal, Medical, Finance &amp; Luxury B2B
+          </h2>
+          <p className={`text-base ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+            Where client lifetime value is measured in thousands or tens of thousands of dollars, organic authority delivers unmatched return on investment.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-6 mb-14">
+          {verticals.map((v) => (
+            <div key={v.title} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#131722] border-zinc-800' : 'bg-white border-zinc-200'}`}>
+              <ShieldCheck className="w-6 h-6 text-amber-400 mb-3" />
+              <h3 className="text-lg font-bold mb-2">{v.title}</h3>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>{v.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7">
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              Technical Speed, Schema &amp; Editorial Authority That Survive Core Updates
+            </h2>
+            <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+              Every Google core update rewards sites with fast rendering, clean crawl paths, and genuine expertise. We eliminate bloated scripts, tighten canonicals, and pair author credibility with validated LocalBusiness and Service structured data.
+            </p>
+            <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              In competitive Manhattan verticals like corporate law, cosmetic medicine, and financial advisory, thin AI-generated filler gets filtered out quickly. We craft original, authoritative service hubs that answer complex buyer questions, showcase real credentials, and convert discerning decision-makers into booked consultations.
+            </p>
+            <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+              Our internal linking architecture connects high-level practice or service pillars directly to Midtown, Downtown, SoHo, and Uptown context pages so PageRank flows cleanly without creating duplicate-content traps.
+            </p>
+          </div>
+          {/* Visual 4: E-E-A-T Stack */}
+          <div className="lg:col-span-5">
+            <div className={`p-5 rounded-2xl border space-y-2.5 text-xs ${isDark ? 'bg-[#131722] border-zinc-800' : 'bg-white border-zinc-200'}`}>
+              <div className="font-bold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+                <Layers className="w-4 h-4" /> Manhattan E-E-A-T &amp; Schema Stack
+              </div>
+              {['Verified Organization & LocalBusiness JSON-LD', 'Practitioner / Strategist Author Signals', 'Core Web Vitals < 1.8s LCP Mobile Speed', 'Editorial NYC Backlinks & Digital PR'].map((row) => (
+                <div key={row} className="p-2.5 rounded-lg bg-[#0b0d12] border border-zinc-800 text-zinc-200 font-medium">
+                  {row}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #6: AI Overviews + H2 #7: Measuring ROI + Visual 5 */}
+      <section className={`py-14 border-y ${isDark ? 'bg-[#131722]/70 border-zinc-800' : 'bg-white border-zinc-200'}`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+                <Bot className="w-4 h-4" /> Generative Engine Optimization (GEO)
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+                How Manhattan Brands Earn Citations Inside AI Overviews &amp; Answer Engines
+              </h2>
+              <p className={`text-base leading-relaxed ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+                Executive buyers and consumers now ask ChatGPT and Google AI Overviews for curated Manhattan shortlists. By publishing concise, factual answers backed by strong NYC third-party citations, your firm positions itself to be named directly in AI-generated recommendations.
+              </p>
+            </div>
+            <div className="lg:col-span-5">
+              <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+                Measuring Manhattan ROI Beyond Vanity Impressions
+              </h2>
+              <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                Every monthly report tracks UTM-attributed GBP calls, consultation form submissions, and block-level Map Pack geo-grid progress across Midtown, FiDi, SoHo, and Uptown.
+              </p>
+            </div>
+          </div>
+
+          {/* Visual 5: 12-Week Manhattan Timeline */}
+          <div className="grid md:grid-cols-3 gap-6">
+            {timeline.map((t) => (
+              <div key={t.step} className={`p-6 rounded-2xl border ${isDark ? 'bg-[#0b0d12] border-zinc-800' : 'bg-zinc-50 border-zinc-200'}`}>
+                <div className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-2 flex items-center gap-1.5">
+                  <TrendingUp className="w-4 h-4" /> {t.step}
+                </div>
+                <h3 className="text-lg font-bold mb-2">{t.title}</h3>
+                <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>{t.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #8: Competitor Breakdown */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16">
+        <div className={`p-8 rounded-3xl border ${isDark ? 'bg-[#131722] border-zinc-800' : 'bg-white border-zinc-200'}`}>
+          <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+            Competitor Breakdown: What Top-3 Manhattan Firms Do Differently
+          </h2>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+            When you audit the firms holding positions one through three in Midtown, FiDi, SoHo, and the Upper East Side, three consistent advantages stand out. First, their websites load rapidly on mobile without bloated third-party scripts, giving impatient Manhattan executives immediate access to practice credentials, case outcomes, and booking links. Second, their Google Business Profiles maintain spotless suite-level NAP consistency, active Q&amp;A sections, and steady customer reviews that reference specific Manhattan neighborhoods and services.
+          </p>
+          <p className={`text-base leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            Third—and most overlooked—top-ranking Manhattan competitors do not rely on a single generic homepage to rank for twenty services. They build dedicated, authoritative landing pages for each high-margin specialty and pair them with high-authority NYC backlinks from legal journals, medical associations, real estate publications, and local chambers. That combination satisfies Google’s strict E-E-A-T standards while also feeding clear entity signals into ChatGPT, Perplexity, and Google AI Overviews.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            Rather than guessing which keywords will move your pipeline, we map both high-volume Manhattan head terms and lower-competition, high-intent district modifiers—so your firm captures early consultation inquiries while steadily climbing for the most lucrative search terms in New York City.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            Every Manhattan campaign includes forensic technical diagnostics, Core Web Vitals optimization for busy mobile professionals, suite-level citation synchronization across 70+ directories, and white-hat NYC digital PR outreach. We also audit competing Map Pack profiles in Midtown, FiDi, SoHo, and Uptown to remove keyword-stuffed spam listings that violate Google Business Profile guidelines.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            Just as critically, we structure every service hub with clear, factual answer blocks and validated LocalBusiness, Service, and FAQPage JSON-LD schema—giving Google AI Overviews, ChatGPT, and Perplexity verified data to recommend your Manhattan practice when high-value buyers ask for top local specialists. You never sign a restrictive annual lock-in contract; every deliverable is tied transparently to Search Console growth, UTM call tracking, and real consultation bookings.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            Before launching any Manhattan campaign, we run a complete competitive gap analysis against the top three Map Pack and organic leaders in your exact district—whether that means competing along Madison Avenue, Wall Street, Broadway in SoHo, or Upper East Side medical corridors. We inspect their backlink velocity, internal linking structure, review cadence, and suite-level citation footprint so we know precisely what it takes to overtake them.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            From there, we prioritize high-impact wins first: eliminating crawl waste, fixing suite-number conflicts that suppress Google Maps visibility, tightening mobile Core Web Vitals, and launching authoritative, human-written service pages that convert discerning Manhattan buyers into booked consultations.
+          </p>
+          <p className={`text-sm leading-relaxed mb-6 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            Whether your firm needs to protect brand reputation, capture high-intent commercial keywords, or expand Map Pack reach beyond a ten-block radius, our Manhattan SEO framework delivers measurable, sustainable pipeline growth.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            In addition to on-page authority and Google Business Profile optimization, we build structured internal linking pathways between your primary Manhattan service pages and supporting educational resources—helping Google understand your topical depth across corporate law, medical specialties, financial advisory, or luxury B2B consulting. Every link, heading, and schema property works together to strengthen crawl efficiency, lift conversion rates, and position your firm as a clear category leader in New York’s most competitive commercial borough.
+          </p>
+          <p className={`text-sm leading-relaxed mb-4 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            Whether you are launching a new Manhattan practice in Midtown East, expanding a multi-partner firm in the Financial District, or trying to outrank national lead-generation directories in SoHo and the Upper East Side, consistent monthly execution turns organic search into a predictable source of high-value consultations. You receive full Search Console transparency, call-tracking attribution, and direct access to your strategist every step of the way.
+          </p>
+          <p className={`text-sm leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            By pairing clean technical foundations with suite-verified citations, district-specific content hubs, and white-hat NYC digital PR, your Manhattan brand builds compounding authority that outperforms paid search auctions year after year.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            Request your free Manhattan SEO audit today to review your current Google Maps geo-grid, suite-level citation health, and highest-ROI keyword opportunities across Midtown, FiDi, SoHo, and Uptown.
+          </p>
+          <p className={`text-sm leading-relaxed mt-3 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+            You walk away with a clear, prioritized 90-day roadmap engineered specifically for Manhattan’s competitive search and AI landscape.
+          </p>
+          <div className="grid md:grid-cols-3 gap-4 text-xs">
+            <div className="p-4 rounded-xl bg-[#0b0d12] border border-zinc-800">
+              <div className="text-amber-400 font-bold uppercase mb-1">High-Volume Targets</div>
+              <div className="text-zinc-300">Manhattan SEO services, Midtown law &amp; medical head terms, FiDi financial advisory queries</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#0b0d12] border border-zinc-800">
+              <div className="text-amber-400 font-bold uppercase mb-1">Low-Competition Wins</div>
+              <div className="text-zinc-300">Micro-district modifiers (Tribeca, Flatiron, Upper West Side) + niche procedure or B2B specs</div>
+            </div>
+            <div className="p-4 rounded-xl bg-[#0b0d12] border border-zinc-800">
+              <div className="text-amber-400 font-bold uppercase mb-1">Conversion Edge</div>
+              <div className="text-zinc-300">Practitioner bios, transparent consultation CTAs, and validated LocalBusiness JSON-LD</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2 #9: FAQ */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-10">
+          Manhattan SEO Strategy Questions Answered
+        </h2>
+        <div className="space-y-4">
+          {faqs.map((f, idx) => {
+            const open = openFaq === idx;
+            return (
+              <div key={f.q} className={`rounded-2xl border overflow-hidden ${isDark ? 'bg-[#131722] border-zinc-800' : 'bg-white border-zinc-200'}`}>
+                <button type="button" onClick={() => setOpenFaq(open ? null : idx)} className="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold">
+                  <span>{f.q}</span>
+                  {open ? <ChevronUp className="w-5 h-5 text-amber-400 shrink-0" /> : <ChevronDown className="w-5 h-5 text-zinc-400 shrink-0" />}
+                </button>
+                {open && <div className={`px-6 pb-5 text-sm leading-relaxed ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>{f.a}</div>}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* H2 #9: CTA */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-br from-amber-500 to-orange-600 text-zinc-950 text-center shadow-2xl">
+          <Sparkles className="w-10 h-10 mx-auto mb-4 text-zinc-900" />
+          <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">
+            Outrank National Competitors in Manhattan
+          </h2>
+          <p className="text-base sm:text-lg text-zinc-900/90 max-w-2xl mx-auto mb-8 font-medium">
+            Request your free Manhattan SEO &amp; Map Pack audit to uncover suite-level bottlenecks, keyword gaps, and a clear 90-day growth plan.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link to="/contact" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-zinc-950 text-white font-bold hover:bg-zinc-900 transition-all">
+              Request Free Manhattan Audit <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link to="/seo-services-in-new-york" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/30 hover:bg-white/45 text-zinc-950 font-bold border border-zinc-950/20 transition-all">
+              See All NYC Services
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 };
 
 export default ManhattanSEO;

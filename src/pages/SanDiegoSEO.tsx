@@ -789,7 +789,75 @@ const SanDiegoSEO: React.FC<SanDiegoSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
+                {/* ── 8. SAN DIEGO AEO / GEO & KEYWORD STRATEGY + VISUAL #5 ────── */}
+                <section className="container" style={{ paddingBottom: 'clamp(3rem, 6vw, 5rem)' }}>
+                    <div
+                        style={{
+                            border: '1px solid var(--border-color)',
+                            padding: 'clamp(1.75rem, 4vw, 3rem)',
+                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                            gap: '2rem',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <div>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: 'var(--accent-color)' }}>
+                                SOCAL AI SEARCH &amp; COMPETITOR PLAYBOOK
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                Competing Against San Diego Tech Brands &amp; Winning AI Citations
+                            </h2>
+                            <p style={{ fontSize: '0.96rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, marginBottom: '1rem' }}>
+                                San Diego is home to aggressive SaaS startups, multi-location clinics, and established digital agencies—meaning generic websites rarely crack the top three. Top-performing San Diego domains win by combining fast Core Web Vitals, clean neighborhood silos from La Jolla to Carlsbad, and steady customer review velocity.
+                            </p>
+                            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.82, marginBottom: '1rem' }}>
+                                We pair high-volume county keywords (such as &ldquo;San Diego SEO,&rdquo; &ldquo;San Diego local SEO services,&rdquo; and &ldquo;SEO agency San Diego&rdquo;) with faster-ranking, low-competition coastal and North County phrases—while formatting answer-first content and Service schema so ChatGPT, Perplexity, and Google AI Overviews surface your brand in local shortlists.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Just as importantly, our San Diego campaigns are engineered around real buyer psychology across Southern California. Whether a homeowner in Encinitas is comparing solar or remodeling contractors, or a patient in La Jolla is vetting cosmetic and dental specialists, clean mobile UX, verified 4.9★+ reviews, and transparent consultation paths turn organic impressions into booked revenue.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Every month you receive direct strategist support, live Search Console metrics, UTM call attribution, and 7x7 Map Pack geo-grid updates across Downtown, La Jolla, North County, and South Bay—with 100% white-hat execution and zero long-term contracts.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Before launching, we benchmark your domain and Google Business Profile against the top three San Diego competitors in your exact vertical—identifying technical bottlenecks, missing coastal or North County corridor signals, and high-converting keyword gaps that can deliver early pipeline wins while broader county authority compounds.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Request your free San Diego SEO audit today to see where your website stands across Southern California and how we can capture more exclusive local calls.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                With clean technical architecture, coastal and North County corridor authority, authentic customer reviews, and AI-ready structured schema, your San Diego business builds lasting organic visibility that outperforms paid search auctions year after year.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Whether you operate a multi-location medical practice in La Jolla, a home-service fleet covering Carlsbad and Poway, or a B2B company in Downtown San Diego, our 100% white-hat approach pairs high-volume county keywords with fast-win neighborhood queries so you see steady momentum from month one.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Get your free San Diego SEO audit today and discover the exact technical, citation, and content improvements that will unlock top-three Map Pack calls across Southern California.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.7, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                From coastal neighborhoods like La Jolla and Pacific Beach to inland hubs in Poway, Escondido, and Chula Vista, white-hat local SEO gives your business a durable competitive edge in both Google Search and AI-powered recommendations.
+                            </p>
+                        </div>
+
+                        {/* Visual #5: San Diego Coastal & Inland Keyword Matrix SVG */}
+                        <div>
+                            <svg viewBox="0 0 400 180" role="img" aria-label="San Diego SEO Keyword and AI Readiness Matrix" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px' }}>
+                                <rect x="0" y="0" width="400" height="180" rx="6" fill="#131620" />
+                                <text x="18" y="26" fill="#38bdf8" fontSize="10" fontWeight="800">SAN DIEGO COUNTY KEYWORD &amp; GEO MATRIX</text>
+                                <rect x="18" y="42" width="364" height="34" rx="4" fill="#1e2433" />
+                                <text x="28" y="63" fill="#ffffff" fontSize="10" fontWeight="700">Coastal &amp; Metro Core: Downtown, La Jolla, UTC</text>
+                                <rect x="18" y="86" width="364" height="34" rx="4" fill="#1e2433" />
+                                <text x="28" y="107" fill="#10b981" fontSize="10" fontWeight="700">North &amp; East County Wins: Carlsbad, Encinitas, Poway</text>
+                                <rect x="18" y="130" width="364" height="34" rx="4" fill="#1e2433" />
+                                <text x="28" y="151" fill="#38bdf8" fontSize="10" fontWeight="700">AI Search Citations: Verified Schema + Local Proof</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 9. CTA BANNER ───────────────────────────────────────────── */}
                 <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
                     <div
                         style={{
@@ -808,7 +876,7 @@ const SanDiegoSEO: React.FC<SanDiegoSEOProps> = ({ theme }) => {
                                 READY TO RANK IN SAN DIEGO, CA?
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn SoCal Searches Into Steady Calls &amp; Leads
+                                Build Durable Organic Growth Across San Diego County
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
                                 Request a free San Diego SEO audit. You will get a clear breakdown of your Google

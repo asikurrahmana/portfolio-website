@@ -788,7 +788,66 @@ const TexasSEO: React.FC<TexasSEOProps> = ({ theme }) => {
                     </div>
                 </section>
 
-                {/* ── 8. CTA BANNER ───────────────────────────────────────────── */}
+                {/* ── 8. TEXAS AEO / GEO & KEYWORD STRATEGY + VISUAL #5 ───────── */}
+                <section className="container" style={{ paddingBottom: 'clamp(3rem, 6vw, 5rem)' }}>
+                    <div
+                        style={{
+                            border: '1px solid var(--border-color)',
+                            padding: 'clamp(1.75rem, 4vw, 3rem)',
+                            backgroundColor: 'rgba(var(--text-color-rgb), 0.02)',
+                            display: 'grid',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                            gap: '2rem',
+                            alignItems: 'center',
+                        }}
+                    >
+                        <div>
+                            <span style={{ fontSize: '10px', fontWeight: 800, letterSpacing: '0.22em', color: 'var(--accent-color)' }}>
+                                TEXAS AI SEARCH &amp; COMPETITIVE KEYWORD PLAN
+                            </span>
+                            <h2 style={{ fontSize: 'clamp(1.5rem, 3vw, 2.2rem)', fontWeight: 800, margin: '0.5rem 0 1rem 0' }}>
+                                Capturing Texas AI Overviews &amp; High-Intent Metro Keywords
+                            </h2>
+                            <p style={{ fontSize: '0.96rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.85, marginBottom: '1rem' }}>
+                                Top-ranking Texas agencies and multi-city service brands win because they pair statewide authority with metro-specific clarity. Rather than stuffing city names into one template, we build distinct regional hubs for Houston, Dallas-Fort Worth, Austin, and San Antonio—backed by fast mobile speed and consistent Texas directory citations.
+                            </p>
+                            <p style={{ fontSize: '0.94rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.82, marginBottom: '1rem' }}>
+                                We combine high-volume Texas head terms (like &ldquo;Texas SEO services&rdquo; and &ldquo;Dallas SEO company&rdquo;) with faster-ranking suburban and trade modifiers across Katy, Frisco, Round Rock, and New Braunfels—while formatting answer-first blocks and Service JSON-LD schema so ChatGPT, Perplexity, and Google AI Overviews cite your business directly.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Every monthly sprint is backed by live Search Console tracking, call-attribution metrics, and 7x7 Map Pack geo-grid monitoring across your priority Texas metros—giving your team clear visibility into organic pipeline growth without long-term lock-in contracts or risky link schemes.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Whether your crews operate across Greater Houston, Dallas-Fort Worth, Austin, or San Antonio, our Texas SEO framework aligns technical speed, regional citations, and persuasive local copy so your brand captures exclusive inbound calls and quote requests every single week.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                Request your free Texas SEO audit today to uncover metro-level keyword gaps, Google Business Profile opportunities, and a practical 90-day roadmap to outrank your statewide and local competitors.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.8, marginBottom: '1rem' }}>
+                                With 100% white-hat execution, transparent Search Console reporting, and zero long-term contracts, your Texas business builds permanent organic visibility that lowers acquisition costs across every major metro.
+                            </p>
+                            <p style={{ fontSize: '0.92rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.8, margin: 0 }}>
+                                Start today with a clear technical, GBP, and competitor gap analysis tailored to your Houston, DFW, Austin, or San Antonio service footprint.
+                            </p>
+                        </div>
+
+                        {/* Visual #5: Texas Keyword & AI Readiness SVG */}
+                        <div>
+                            <svg viewBox="0 0 400 175" role="img" aria-label="Texas SEO Keyword and AI Readiness Matrix" style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '6px' }}>
+                                <rect x="0" y="0" width="400" height="175" rx="6" fill="#0f172a" />
+                                <text x="18" y="26" fill="#f59e0b" fontSize="10" fontWeight="800">TEXAS METRO KEYWORD &amp; AI VISIBILITY STACK</text>
+                                <rect x="18" y="42" width="364" height="32" rx="4" fill="#1e293b" />
+                                <text x="28" y="62" fill="#ffffff" fontSize="10" fontWeight="700">1. High-Volume Metro Hubs (Houston, DFW, Austin, SA)</text>
+                                <rect x="18" y="84" width="364" height="32" rx="4" fill="#1e293b" />
+                                <text x="28" y="104" fill="#34d399" fontSize="10" fontWeight="700">2. Low-Competition Suburb &amp; Trade Modifiers</text>
+                                <rect x="18" y="126" width="364" height="32" rx="4" fill="#1e293b" />
+                                <text x="28" y="146" fill="#38bdf8" fontSize="10" fontWeight="700">3. AEO / GEO Schema for AI Overviews &amp; ChatGPT</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+
+                {/* ── 9. CTA BANNER ───────────────────────────────────────────── */}
                 <section className="container" style={{ paddingBottom: 'clamp(4rem, 8vw, 7rem)' }}>
                     <div
                         style={{
@@ -807,7 +866,7 @@ const TexasSEO: React.FC<TexasSEOProps> = ({ theme }) => {
                                 READY TO RANK ACROSS TEXAS?
                             </span>
                             <h2 style={{ fontSize: 'clamp(1.6rem, 3.5vw, 2.5rem)', fontWeight: 800, margin: '0.6rem 0 0.75rem 0' }}>
-                                Turn Texas Searches Into Steady Calls &amp; Booked Jobs
+                                Own Page One Across Every Texas Metro You Serve
                             </h2>
                             <p style={{ fontSize: '1rem', lineHeight: 1.65, fontWeight: 300, opacity: 0.8, margin: 0 }}>
                                 Request a free Texas SEO audit. You will get a clear breakdown of your Google Business
