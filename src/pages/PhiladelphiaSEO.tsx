@@ -113,33 +113,33 @@ const phillyRolloutPhases = [
 const phillyFaqs = [
     {
         id: '01',
-        q: 'How soon do Greater Philadelphia businesses notice momentum from local SEO?',
-        a: 'Once technical crawl errors are cleared and your Philadelphia Google Business Profile is aligned, Map Pack impressions and phone actions typically climb within the first 45 to 60 days, while broader Center City and Main Line rankings mature over three to six months.',
+        q: 'How long do SEO services in Philadelphia, PA take to bring more calls?',
+        a: 'Philadelphia businesses usually notice initial Google Maps call and impression lifts within 30 to 60 days once GBP categories and citations are cleaned up. High-competition organic terms across Center City, Fishtown, and the Main Line typically compound over three to five months.',
     },
     {
         id: '02',
-        q: 'Is it realistic to rank across both Center City and Main Line suburbs?',
-        a: 'Yes—though proximity rules mean your Map Pack listing performs strongest near your physical Philly office. Reaching Ardmore, Bryn Mawr, and King of Prussia organically depends on building dedicated suburban corridor pages and earning Pennsylvania authority links.',
+        q: 'Can one Philadelphia business rank in both Center City and the Main Line suburbs?',
+        a: 'Yes. Although Google Maps weights proximity strongest around your verified Philadelphia office, dedicated Main Line and suburban corridor pages—backed by local citations and regional authority—help service providers rank organically across Greater Philly.',
     },
     {
         id: '03',
-        q: 'How do you keep multi-neighborhood Philly pages compliant with Google quality updates?',
-        a: 'We write each corridor hub from scratch around real local buyer needs—covering rowhome renovation quirks in South Philly or commercial expectations in Center City—so no two URLs share boilerplate copy.',
+        q: 'How do you avoid Google penalties when targeting multiple Philly neighborhoods?',
+        a: 'Rather than duplicating boilerplate copy with swapped suburb names, we author distinct corridor hubs reflecting real Greater Philadelphia neighborhoods, housing stock, and commercial buyer expectations.',
     },
     {
         id: '04',
-        q: 'Can Philadelphia trades and service fleets rank without a walk-in retail office?',
-        a: 'Yes. Dispatch-based contractors, roofers, and remodelers operating out of a shop or private office can configure Google Business Profile as a compliant Service Area Business targeting Montgomery, Bucks, and Delaware Counties.',
+        q: 'Do you work with service-area contractors in Philadelphia without a storefront?',
+        a: 'Yes. Contractors, plumbers, and mobile crews operating from a dispatch office or home base must follow Google’s service-area business guidelines. We configure your profile accurately so you qualify for local visibility without suspension risks.',
     },
     {
         id: '05',
-        q: 'What makes local SEO a smarter bet than relying purely on Philly PPC campaigns?',
-        a: 'Legal, healthcare, and contractor ad auctions across Southeastern Pennsylvania grow more expensive each year, and lead flow stops whenever campaigns pause. Organic search builds permanent equity on your domain.',
+        q: 'Why invest in Philadelphia local SEO instead of running Google Ads alone?',
+        a: 'Greater Philadelphia ad auctions for attorneys, healthcare clinics, and home trades grow more expensive every year, and inquiries dry up the instant ad spend pauses. Organic search builds long-term metro equity that lowers your cost per client.',
     },
     {
         id: '06',
-        q: 'How do we verify lead growth from a Philadelphia SEO investment?',
-        a: 'Monthly reporting pairs Search Console non-branded traffic with tracked phone calls, quote form completions, and geo-grid ranking snapshots across your priority Philadelphia neighborhoods.',
+        q: 'How do we measure ROI from a Philadelphia SEO campaign?',
+        a: 'We track consultation forms, tap-to-call events, Google Business Profile direction clicks, and neighborhood keyword movement across Southeast Pennsylvania inside monthly Search Console and GA4 reports.',
     },
 ];
 
@@ -719,18 +719,18 @@ const PhiladelphiaSEO: React.FC<PhiladelphiaSEOProps> = ({ theme }) => {
                             Building Durable Rankings Across Greater Philadelphia
                         </h2>
                         <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: '0 0 1rem 0' }}>
-                            Sustainable visibility across Pennsylvania comes from aligning every page with real buyer
-                            questions rather than shortcuts. Connecting clean{' '}
+                            Long-term search visibility across Southeast Pennsylvania comes from addressing real Philly
+                            customer questions clearly rather than relying on thin templates. Combining structured{' '}
                             <Link to="/seo-services-in-usa" style={{ color: 'var(--accent-color)', textDecoration: 'underline' }}>
-                                USA SEO architecture
+                                US search foundations
                             </Link>{' '}
-                            with fast mobile performance, verified Pennsylvania citations, and authentic customer
-                            reviews ensures your rankings hold steady through Google updates.
+                            with fast mobile rendering, synchronized Pennsylvania directory records, and steady client
+                            reviews protects your rankings through core updates.
                         </p>
                         <p style={{ fontSize: '1rem', lineHeight: 1.75, fontWeight: 300, opacity: 0.84, margin: 0 }}>
-                            Every technical fix, content update, and local link is tracked transparently in Google
-                            Search Console and GA4—so you see exact Greater Philadelphia call growth and estimate
-                            requests every month.
+                            Every speed improvement, corridor page, and regional citation is documented transparently in
+                            Google Search Console and GA4—showing exact Greater Philadelphia phone calls and quote
+                            leads each month.
                         </p>
                     </div>
                 </section>

@@ -103,33 +103,33 @@ const jaxVsAds = [
 const jaxFaqs = [
     {
         id: '01',
-        q: 'When do Jacksonville companies start seeing more calls from local SEO?',
-        a: 'After fixing Florida directory mismatches and tuning your Google Business Profile categories, Duval County call and direction clicks usually rise within four to eight weeks, while competitive First Coast organic keywords build over three to six months.',
+        q: 'How long do SEO services in Jacksonville, FL take to bring more calls?',
+        a: 'Most Jacksonville businesses see early Google Maps visibility and call growth within 30 to 60 days after Google Business Profile tuning and citation cleanup. Competitive Page-1 organic rankings across Duval County, Mandarin, and the Beaches typically build steadily over 90 to 120 days.',
     },
     {
         id: '02',
-        q: 'Why does ranking across all of Jacksonville require a different strategy?',
-        a: 'Because Jacksonville covers over 840 square miles, a single office location cannot rely on proximity alone to reach Mandarin, Southside, and the Beaches. Distinct corridor pages and regional Northeast Florida links bridge that geographic gap.',
+        q: 'Why is ranking across all of Jacksonville harder than in smaller cities?',
+        a: 'Jacksonville is the largest city by land area in the continental United States. A single Google Business Profile address naturally ranks strongest nearby, so reaching Southside, Mandarin, and Jacksonville Beach requires structured service-area pages, local reviews, and regional authority.',
     },
     {
         id: '03',
-        q: 'Should we build separate pages for Jacksonville Beach, Mandarin, and Orange Park?',
-        a: 'When your crew actively works in those communities, yes—provided each page delivers genuinely useful neighborhood context rather than swapped city names.',
+        q: 'Do you create separate pages for Jacksonville Beach, Mandarin, and Orange Park?',
+        a: 'Yes—when your team genuinely serves those areas and each page offers unique, helpful local details. We never publish repetitive doorway templates with only the neighborhood name swapped.',
     },
     {
         id: '04',
-        q: 'Can field-service contractors in Jacksonville rank without a public storefront?',
-        a: 'Certainly. Mobile trades like HVAC, roofing, and plumbing can operate as verified Service Area Businesses in Google Business Profile, keeping home addresses private while ranking across Duval and St. Johns Counties.',
+        q: 'Can you optimize a Jacksonville service-area business without a walk-in storefront?',
+        a: 'Yes. Mobile crews, HVAC technicians, and movers dispatching from a home office or warehouse must follow strict Google service-area verification guidelines. We hide street addresses where required and structure Duval County coverage cleanly so your profile stays compliant.',
     },
     {
         id: '05',
-        q: 'How does First Coast local SEO compare to buying Google Ads every month?',
-        a: 'Paid search clicks in Jacksonville’s legal, medical, and home-service auctions climb steadily and stop delivering the instant you pause spend. Organic search earns compounding traffic that lowers blended lead costs.',
+        q: 'Why invest in Jacksonville local SEO instead of relying only on Google Ads?',
+        a: 'Paid search clicks across Duval County trades, medical clinics, and law firms keep getting pricier, and phone calls vanish as soon as campaigns are paused. Search engine optimization creates lasting First Coast rankings that compound your return over time.',
     },
     {
         id: '06',
-        q: 'What metrics prove that Jacksonville SEO is generating real business?',
-        a: 'We track quote-form submissions, tap-to-call clicks, Google Business Profile phone actions, and 7x7 geo-grid Map Pack positions across your target Duval County ZIP codes.',
+        q: 'How do we track ROI from Jacksonville SEO services?',
+        a: 'We set up GA4 conversion tracking for quote forms and click-to-call taps, monitor Google Business Profile call and direction insights, and report ranking progress across your priority First Coast zip codes every month.',
     },
 ];
 
