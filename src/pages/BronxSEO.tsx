@@ -10,7 +10,6 @@ import {
   MapPin,
   PhoneCall,
   ShieldAlert,
-  ShieldCheck,
   Smartphone,
   TrendingUp,
 } from 'lucide-react';

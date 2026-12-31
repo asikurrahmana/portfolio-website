@@ -15,7 +15,6 @@ import {
   MapPin,
   Search,
   ShieldCheck,
-  TrendingUp,
 } from 'lucide-react';
 
 interface NewYorkSEOProps {

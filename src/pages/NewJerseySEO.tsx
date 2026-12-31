@@ -12,7 +12,6 @@ import {
   MapPin,
   PhoneCall,
   Route,
-  ShieldCheck,
   TrendingUp,
 } from 'lucide-react';
 

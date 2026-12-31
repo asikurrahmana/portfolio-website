@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Award,
   Bot,
-  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Home,
